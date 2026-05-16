@@ -101,19 +101,37 @@ export default function Home() {
             }
         });
 
-        // Video Scale Animation
-        gsap.to('.video-wrapper', {
-            width: '60vw',
-            height: '80vh',
-            borderRadius: '24px',
-            ease: 'none',
-            scrollTrigger: {
-                trigger: '.video-section',
-                start: 'top top',
-                end: '+=150%',
-                scrub: true,
-                pin: true
-            }
+        // Video Scale Animation - Responsive
+        let mm = gsap.matchMedia();
+        mm.add("(min-width: 768px)", () => {
+            gsap.to('.video-wrapper', {
+                width: '60vw',
+                height: '80vh',
+                borderRadius: '24px',
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '.video-section',
+                    start: 'top top',
+                    end: '+=150%',
+                    scrub: true,
+                    pin: true
+                }
+            });
+        });
+        mm.add("(max-width: 767px)", () => {
+            gsap.to('.video-wrapper', {
+                width: '100%',
+                height: '70vh',
+                borderRadius: '0px',
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '.video-section',
+                    start: 'center center',
+                    end: '+=100%',
+                    scrub: true,
+                    pin: true
+                }
+            });
         });
 
         // Footer Animation
@@ -185,25 +203,16 @@ export default function Home() {
                 </section>
 
                 {/* Portfolio Sections */}
-                <div id="studio" className="portfolio-container" style={{ minHeight: '100vh', padding: '15vh 5vw', display: 'flex', alignItems: 'center' }}>
-                    <div style={{ display: 'flex', width: '100%', gap: '3vw', height: '70vh' }}>
+                <div id="studio" className="portfolio-container px-4 md:px-[5vw] py-20 md:py-[15vh] min-h-screen flex items-center">
+                    <div className="flex flex-col md:flex-row w-full gap-8 md:gap-[3vw] h-auto md:h-[70vh]">
                         {projects.map((project, index) => {
-                            let alignSelf = 'center';
-                            if (index === 0) alignSelf = 'flex-end';
-                            else if (index === 1) alignSelf = 'center';
-                            else if (index === 2) alignSelf = 'flex-start';
-                            else if (index === 3) alignSelf = 'flex-end'; // Wave pattern
+                            let alignClass = 'md:self-center';
+                            if (index === 0) alignClass = 'md:self-end';
+                            else if (index === 1) alignClass = 'md:self-center';
+                            else if (index === 2) alignClass = 'md:self-start';
+                            else if (index === 3) alignClass = 'md:self-end'; // Wave pattern
                             return (
-                            <Link href={`/projects/${project.id}`} key={project.id} className="project-card" style={{ 
-                                flex: 1, 
-                                alignSelf: alignSelf, 
-                                height: '75%', 
-                                position: 'relative',
-                                cursor: 'none', // Hide default cursor over the card since the button follows it
-                                overflow: 'hidden',
-                                display: 'block',
-                                textDecoration: 'none'
-                            }}
+                            <Link href={`/projects/${project.id}`} key={project.id} className={`project-card flex-1 h-[40vh] md:h-[75%] w-full md:w-auto relative overflow-hidden block no-underline cursor-none rounded-xl md:rounded-none ${alignClass}`}
                             onMouseMove={(e) => {
                                 const btn = e.currentTarget.querySelector('.view-btn');
                                 if (!btn) return;
@@ -254,7 +263,7 @@ export default function Home() {
                                 </h2>
 
                                 {/* VIEW Button Overlay */}
-                                <div className="view-btn">VIEW</div>
+                                <div className="view-btn hidden md:block">VIEW</div>
                             </Link>
                             );
                         })}
@@ -262,35 +271,17 @@ export default function Home() {
                 </div>
 
                 {/* Enlarge Video Section */}
-                <section className="video-section" style={{
-                    height: '100vh',
-                    width: '100%',
-                    backgroundColor: 'transparent',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    overflow: 'hidden',
-                    position: 'relative'
-                }}>
+                <section className="video-section h-auto md:h-screen w-full bg-transparent flex flex-col md:flex-row items-center justify-center overflow-hidden relative gap-12 md:gap-0 py-20 md:py-0">
                     
                     {/* Left Text */}
-                    <div style={{ position: 'absolute', left: '4vw', top: '50%', transform: 'translateY(-50%)', width: '20vw', zIndex: 10 }}>
-                        <h2 style={{ fontSize: 'clamp(1.5rem, 2.2vw, 3rem)', fontWeight: 400, lineHeight: 1.2, margin: 0, color: 'var(--text-primary)' }}>
-                            A place where precision<br/>and creativity connect.
+                    <div className="md:absolute md:left-[4vw] md:top-1/2 md:-translate-y-1/2 w-full px-8 md:px-0 md:w-[20vw] z-10 text-center md:text-left">
+                        <h2 className="text-[clamp(1.5rem,2.2vw,3rem)] font-normal leading-[1.2] m-0 text-[var(--text-primary)]">
+                            A place where precision<br className="hidden md:block"/>and creativity connect.
                         </h2>
                     </div>
 
                     {/* Center Video */}
-                    <div className="video-wrapper" style={{
-                        width: '30vw',
-                        height: '40vh',
-                        borderRadius: '24px',
-                        overflow: 'hidden',
-                        position: 'relative',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center'
-                    }}>
+                    <div className="video-wrapper w-[90vw] md:w-[30vw] h-[50vh] md:h-[40vh] rounded-[24px] overflow-hidden relative flex items-center justify-center">
                         <video 
                             autoPlay 
                             muted 
@@ -303,10 +294,10 @@ export default function Home() {
                     </div>
 
                     {/* Right Text */}
-                    <div style={{ position: 'absolute', right: '4vw', top: '50%', transform: 'translateY(-50%)', width: '20vw', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'flex-end', textAlign: 'right', zIndex: 10 }}>
+                    <div className="md:absolute md:right-[4vw] md:top-1/2 md:-translate-y-1/2 w-full px-8 md:px-0 md:w-[20vw] flex flex-col justify-center items-center md:items-end text-center md:text-right z-10">
                         <div>
-                            <h4 style={{ fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: '1rem', color: 'var(--text-secondary)', fontWeight: 700 }}>Address</h4>
-                            <p style={{ fontSize: '1rem', lineHeight: 1.6, margin: 0, color: 'var(--text-primary)' }}>
+                            <h4 className="text-[0.85rem] uppercase tracking-[0.15em] mb-4 text-[var(--text-secondary)] font-bold">Address</h4>
+                            <p className="text-[1rem] leading-[1.6] m-0 text-[var(--text-primary)]">
                                 Orbital 25 Business Park, Unit 11<br/>
                                 Watford WD18 9DA, UK
                             </p>

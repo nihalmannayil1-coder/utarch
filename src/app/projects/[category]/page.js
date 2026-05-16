@@ -124,16 +124,16 @@ export default async function CategoryPage({ params }) {
             </header>
 
             {/* Main Featured Image */}
-            <section style={{ padding: '0 5vw', marginTop: '5vh' }}>
-                <div style={{ width: '100%', height: '70vh', position: 'relative', overflow: 'hidden', borderRadius: '16px' }}>
+            <section className="px-4 md:px-[5vw] mt-[5vh]">
+                <div className="w-full h-[50vh] md:h-[70vh] relative overflow-hidden rounded-xl">
                     <Image src={data.img} alt={data.title} fill priority style={{ objectFit: 'cover' }} sizes="(max-width: 768px) 100vw, 90vw" />
                 </div>
             </section>
 
             {/* Related Images Gallery */}
-            <section style={{ padding: '10vh 5vw', marginBottom: '10vh' }}>
-                <h3 style={{ fontSize: '1.5rem', fontWeight: 300, marginBottom: '3rem', textTransform: 'uppercase' }}>Related Views</h3>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '2rem' }}>
+            <section className="px-4 md:px-[5vw] py-16 md:py-[10vh] mb-[5vh] md:mb-[10vh]">
+                <h3 className="text-2xl md:text-[1.5rem] font-light mb-8 md:mb-12 uppercase">Related Views</h3>
+                <div className="grid grid-cols-2 md:grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-4 md:gap-8">
                     {data.gallery ? (
                         data.gallery.map((imgSrc, index) => (
                             <div key={index} style={{ 

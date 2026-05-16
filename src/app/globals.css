@@ -375,3 +375,35 @@ h1, h2, h3, h4 {
     position: relative;
     padding-bottom: 5px;
 }
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0.8rem 1.5rem;
+        width: 95% !important;
+        top: 1rem;
+    }
+    .nav-links {
+        gap: 1.5rem;
+    }
+    .nav-link {
+        font-size: 0.85rem;
+    }
+    .logo {
+        font-size: 1.2rem;
+    }
+    .footer-title {
+        font-size: clamp(3rem, 15vw, 10rem);
+    }
+    .project-info {
+        padding: 1.5rem;
+    }
+    .project-title {
+        font-size: clamp(2rem, 10vw, 6rem);
+    }
+    .hero-title {
+        font-size: clamp(3rem, 12vw, 14rem);
+    }
+}
