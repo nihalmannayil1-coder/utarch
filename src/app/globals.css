@@ -397,6 +397,13 @@ h1, h2, h3, h4 {
     .footer-title {
         font-size: clamp(3rem, 15vw, 10rem);
     }
+    .footer-email {
+        font-size: clamp(0.9rem, 4.5vw, 1.5rem);
+        letter-spacing: 0.05em;
+        max-width: 90vw;
+        overflow-wrap: break-word;
+        text-align: center;
+    }
     .project-info {
         padding: 1.5rem;
     }
