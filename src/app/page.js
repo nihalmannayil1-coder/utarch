@@ -314,7 +314,7 @@ export default function Home() {
                         urbantroparchitects@gmail.com
                     </a>
                     <div className="footer-bottom" style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem' }}>
-                        <a href="tel:+917356518438" className="footer-email" style={{ fontSize: '1.2rem', paddingBottom: 0 }}>
+                        <a href="tel:+917356518438" className="footer-email" style={{ paddingBottom: 0 }}>
                             +91 7356518438
                         </a>
                         <div style={{ display: 'flex', gap: '2rem', marginTop: '2rem' }}>

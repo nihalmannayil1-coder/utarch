@@ -53,12 +53,12 @@ export default function Contact() {
                         <div className="contact-info" style={{ display: 'flex', flexDirection: 'column', gap: '2rem', alignItems: 'center' }}>
                             <div>
                                 <p style={{ textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--text-secondary)', fontSize: '0.8rem', marginBottom: '0.5rem' }}>General Inquiries</p>
-                                <a href="mailto:urbantroparchitects@gmail.com" className="footer-email" style={{ fontSize: '1.2rem' }}>urbantroparchitects@gmail.com</a>
+                                <a href="mailto:urbantroparchitects@gmail.com" className="footer-email">urbantroparchitects@gmail.com</a>
                             </div>
 
                             <div style={{ marginTop: '1rem', textAlign: 'center', color: 'var(--text-secondary)', fontWeight: 300, lineHeight: 1.8 }}>
                                 <p style={{ textTransform: 'uppercase', letterSpacing: '0.2em', fontSize: '0.8rem', marginBottom: '0.5rem' }}>Direct Line</p>
-                                <a href="tel:+917356518438" className="footer-email" style={{ fontSize: '1.2rem', paddingBottom: 0 }}>
+                                <a href="tel:+917356518438" className="footer-email" style={{ paddingBottom: 0 }}>
                                     +91 7356518438
                                 </a>
                             </div>
