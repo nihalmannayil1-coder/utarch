@@ -398,10 +398,12 @@ h1, h2, h3, h4 {
         font-size: clamp(3rem, 15vw, 10rem);
     }
     .footer-email {
-        font-size: clamp(0.9rem, 4.5vw, 1.5rem);
+        font-size: clamp(0.8rem, 4vw, 1.2rem);
         letter-spacing: 0.05em;
+        width: 100%;
         max-width: 90vw;
-        overflow-wrap: break-word;
+        display: block;
+        word-break: break-all;
         text-align: center;
     }
     .project-info {
