@@ -204,7 +204,7 @@ export default function Home() {
 
                 {/* Portfolio Sections */}
                 <div id="studio" className="portfolio-container px-4 md:px-[5vw] py-20 md:py-[15vh] min-h-screen flex items-center">
-                    <div className="flex flex-col md:flex-row w-full gap-8 md:gap-[3vw] h-auto md:h-[70vh]">
+                    <div className="flex flex-col md:flex-row w-full gap-24 md:gap-[3vw] h-auto md:h-[70vh]">
                         {projects.map((project, index) => {
                             let alignClass = 'md:self-center';
                             if (index === 0) alignClass = 'md:self-end';
@@ -271,7 +271,7 @@ export default function Home() {
                 </div>
 
                 {/* Enlarge Video Section */}
-                <section className="video-section h-auto md:h-screen w-full bg-transparent flex flex-col md:flex-row items-center justify-center overflow-hidden relative gap-12 md:gap-0 py-20 md:py-0">
+                <section className="video-section h-auto md:h-screen w-full bg-transparent flex flex-col md:flex-row items-center justify-center overflow-hidden relative gap-24 md:gap-0 py-20 md:py-0">
                     
                     {/* Left Text */}
                     <div className="md:absolute md:left-[4vw] md:top-1/2 md:-translate-y-1/2 w-full px-8 md:px-0 md:w-[20vw] z-10 text-center md:text-left">
