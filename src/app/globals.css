@@ -421,12 +421,13 @@ h1, h2, h3, h4 {
         font-size: clamp(3rem, 12vw, 6rem);
     }
     .footer-email {
-        font-size: clamp(1rem, 4.5vw, 1.25rem) !important;
+        font-size: clamp(0.85rem, 5vw, 1.4rem) !important;
         letter-spacing: 0.05em;
         text-align: center;
         display: inline-block;
-        max-width: 92vw;
-        word-break: keep-all;
+        max-width: 95vw;
+        word-break: break-all;
+        overflow-wrap: break-word;
     }
     .project-info {
         padding: 1.5rem;
