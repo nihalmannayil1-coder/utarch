@@ -99,25 +99,26 @@ export default async function CategoryPage({ params }) {
     return (
         <main style={{ minHeight: '100vh', backgroundColor: 'transparent', color: '#000' }}>
             {/* Header / Nav */}
-            <nav style={{ padding: '2rem 5vw', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <Link href="/" style={{ textDecoration: 'none', color: 'inherit', fontWeight: '500', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            {/* Header / Nav */}
+            <nav className="px-4 md:px-[5vw] py-6 md:py-8 flex justify-between items-center" style={{ color: 'inherit' }}>
+                <Link href="/" className="flex items-center gap-2 font-medium" style={{ textDecoration: 'none', color: 'inherit', fontSize: 'clamp(0.85rem, 1.5vw, 1rem)' }}>
                     <span>←</span> BACK TO STUDIO
                 </Link>
-                <div style={{ textTransform: 'lowercase', fontWeight: 500, fontSize: '1.2rem' }}>
+                <div style={{ textTransform: 'lowercase', fontWeight: 500, fontSize: 'clamp(1rem, 2vw, 1.2rem)' }}>
                     urbantrop<span style={{fontWeight: 300}}>.</span>
                 </div>
             </nav>
 
             {/* Hero Section */}
-            <header style={{ padding: '5vh 5vw' }}>
-                <h1 style={{ fontSize: 'clamp(3rem, 8vw, 8rem)', textTransform: 'uppercase', margin: 0, fontWeight: 200, lineHeight: 0.9 }}>
+            <header className="px-4 md:px-[5vw] py-6 md:py-[4vh]">
+                <h1 style={{ fontSize: 'clamp(2.5rem, 7vw, 7rem)', textTransform: 'uppercase', margin: 0, fontWeight: 200, lineHeight: 0.95 }}>
                     {data.title}
                 </h1>
-                <div style={{ marginTop: '2rem', display: 'flex', gap: '4rem', alignItems: 'flex-start', flexWrap: 'wrap' }}>
-                    <p style={{ maxWidth: '400px', fontSize: '1.1rem', lineHeight: 1.6, color: '#444' }}>
+                <div className="mt-6 flex flex-col md:flex-row gap-4 md:gap-16 items-start">
+                    <p style={{ maxWidth: '500px', fontSize: 'clamp(1rem, 1.8vw, 1.15rem)', lineHeight: 1.6, color: '#333', margin: 0 }}>
                         {data.concept}
                     </p>
-                    <div style={{ fontSize: '0.9rem', color: '#888', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                    <div style={{ fontSize: 'clamp(0.8rem, 1.5vw, 0.9rem)', color: '#888', textTransform: 'uppercase', letterSpacing: '0.05em', marginTop: '0.2rem' }}>
                         {data.meta}
                     </div>
                 </div>

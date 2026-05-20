@@ -18,6 +18,7 @@ export default function Home() {
     const { scrollYProgress } = useScroll();
     const [isScrolled, setIsScrolled] = useState(false);
     const [isInitialLoad, setIsInitialLoad] = useState(true);
+    const [isMobile, setIsMobile] = useState(false);
 
     useEffect(() => {
         if (sessionStorage.getItem('preloaderPlayed')) {
@@ -38,8 +39,18 @@ export default function Home() {
                 setIsScrolled(false);
             }
         };
+
+        const checkMobile = () => {
+            setIsMobile(window.innerWidth < 768);
+        };
+        checkMobile();
+
         window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
+        window.addEventListener('resize', checkMobile);
+        return () => {
+            window.removeEventListener('scroll', handleScroll);
+            window.removeEventListener('resize', checkMobile);
+        };
     }, []);
 
     const projects = [
@@ -119,19 +130,20 @@ export default function Home() {
             });
         });
         mm.add("(max-width: 767px)", () => {
-            gsap.to('.video-wrapper', {
-                width: '100%',
-                height: '70vh',
-                borderRadius: '0px',
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: '.video-section',
-                    start: 'center center',
-                    end: '+=100%',
-                    scrub: true,
-                    pin: true
+            gsap.fromTo('.video-wrapper', 
+                { scale: 0.85, borderRadius: '16px' },
+                {
+                    scale: 1,
+                    borderRadius: '0px',
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: '.video-section',
+                        start: 'top bottom',
+                        end: 'bottom bottom',
+                        scrub: true,
+                    }
                 }
-            });
+            );
         });
 
         // Footer Animation
@@ -162,13 +174,13 @@ export default function Home() {
 
             {/* Floating Navigation */}
             <motion.nav 
-                className="navbar"
+                className={`navbar ${isScrolled ? "navbar-scrolled" : ""}`}
                 initial={{ x: "-150vw", opacity: 0 }}
                 animate={{ 
                     x: "-50%", 
                     opacity: 1,
-                    y: isScrolled ? 10 : 0,
-                    width: isScrolled ? "60%" : "90%"
+                    y: isScrolled ? (isMobile ? 8 : 10) : 0,
+                    width: isScrolled ? (isMobile ? "92%" : "60%") : (isMobile ? "92%" : "90%")
                 }}
                 transition={{ 
                     x: { type: "spring", stiffness: 60, damping: 20, delay: isInitialLoad ? 2.2 : 0 },
@@ -178,9 +190,9 @@ export default function Home() {
                 }}
             >
                 <Link href="/#hero" style={{ textDecoration: 'none', color: 'inherit' }}>
-                    <div className="logo" style={{ textTransform: 'lowercase' }}>
-                        <span style={{ fontSize: '1.4em', fontWeight: 500, display: 'block', marginBottom: '-0.1em' }}>urbantrop</span>
-                        architecture.
+                    <div className="logo">
+                        <span className="logo-brand">urbantrop</span>
+                        <span className="logo-sub">architecture.</span>
                     </div>
                 </Link>
                 <div className="nav-links">

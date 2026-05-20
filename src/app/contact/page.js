@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -8,6 +8,33 @@ import { motion } from "framer-motion";
 
 export default function Contact() {
     const container = useRef(null);
+    const [isMobile, setIsMobile] = useState(false);
+    const [isScrolled, setIsScrolled] = useState(false);
+
+    useEffect(() => {
+        const checkMobile = () => {
+            setIsMobile(window.innerWidth < 768);
+        };
+        checkMobile();
+
+        const handleScroll = () => {
+            if (window.scrollY > 50) {
+                setIsScrolled(true);
+            } else {
+                setIsScrolled(false);
+            }
+        };
+        if (window.scrollY > 50) {
+            setIsScrolled(true);
+        }
+
+        window.addEventListener('resize', checkMobile);
+        window.addEventListener('scroll', handleScroll);
+        return () => {
+            window.removeEventListener('resize', checkMobile);
+            window.removeEventListener('scroll', handleScroll);
+        };
+    }, []);
 
     useGSAP(() => {
         const tl = gsap.timeline();
@@ -23,15 +50,20 @@ export default function Contact() {
 
             {/* Floating Navigation */}
             <motion.nav 
-                className="navbar"
+                className={`navbar ${isScrolled ? "navbar-scrolled" : ""}`}
                 initial={{ x: "-150vw", opacity: 0 }}
-                animate={{ x: "-50%", opacity: 1 }}
+                animate={{ 
+                    x: "-50%", 
+                    opacity: 1,
+                    y: isScrolled ? (isMobile ? 8 : 10) : 0,
+                    width: isScrolled ? (isMobile ? "92%" : "60%") : (isMobile ? "92%" : "90%")
+                }}
                 transition={{ type: "spring", stiffness: 60, damping: 20, delay: 0.5 }}
             >
                 <Link href="/#hero" style={{ textDecoration: 'none', color: 'inherit' }}>
-                    <div className="logo" style={{ textTransform: 'lowercase' }}>
-                        <span style={{ fontSize: '1.4em', fontWeight: 500, display: 'block', marginBottom: '-0.1em' }}>urbantrop</span>
-                        architecture.
+                    <div className="logo">
+                        <span className="logo-brand">urbantrop</span>
+                        <span className="logo-sub">architecture.</span>
                     </div>
                 </Link>
                 <div className="nav-links">
@@ -45,13 +77,13 @@ export default function Contact() {
                 <section className="hero" style={{ flexDirection: 'column', justifyContent: 'center' }}>
                     
                     <div className="hero-content" style={{ zIndex: 1 }}>
-                        <h1 className="hero-title contact-title" style={{ fontSize: 'clamp(3rem, 6vw, 6rem)', marginBottom: '3rem' }}>
+                        <h1 className="hero-title contact-title" style={{ fontSize: 'clamp(2.5rem, 6vw, 6rem)', marginBottom: '3rem' }}>
                             <span className="line"><span className="word">Let's</span></span>
                             <span className="line"><span className="word">Collaborate.</span></span>
                         </h1>
                         
                         <div className="contact-info" style={{ display: 'flex', flexDirection: 'column', gap: '2rem', alignItems: 'center' }}>
-                            <div>
+                            <div style={{ textAlign: 'center' }}>
                                 <p style={{ textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--text-secondary)', fontSize: '0.8rem', marginBottom: '0.5rem' }}>General Inquiries</p>
                                 <a href="mailto:urbantroparchitects@gmail.com" className="footer-email">urbantroparchitects@gmail.com</a>
                             </div>
