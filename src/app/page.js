@@ -329,8 +329,9 @@ export default function Home() {
                         <a href="tel:+917356518438" className="footer-email" style={{ paddingBottom: 0 }}>
                             +91 7356518438
                         </a>
-                        <div style={{ display: 'flex', gap: '2rem', marginTop: '2rem' }}>
+                        <div className="flex flex-col md:flex-row gap-2 md:gap-8 mt-8 items-center text-center text-[0.8rem] md:text-[0.9rem] opacity-75 tracking-wider">
                             <span>© 2026 URBANTROP</span>
+                            <span className="hidden md:inline">•</span>
                             <span>Spatial Design Architecture</span>
                         </div>
                     </div>
