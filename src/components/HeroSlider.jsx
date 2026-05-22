@@ -194,60 +194,7 @@ export default function HeroSlider() {
                 );
             })}
 
-            {/* Custom SVG Double-Curve Overlay */}
-            <svg
-                viewBox="0 0 1440 900"
-                preserveAspectRatio="none"
-                style={{
-                    position: "absolute",
-                    top: 0,
-                    left: 0,
-                    width: "100%",
-                    height: "100%",
-                    zIndex: 5,
-                    pointerEvents: "none"
-                }}
-            >
-                {/* Upper Curving White Line */}
-                <motion.path
-                    d="M 0,250 C 180,180 320,30 480,30 C 680,30 760,880 960,880 C 1120,880 1280,220 1440,300"
-                    stroke="rgba(255, 255, 255, 0.95)"
-                    strokeWidth="3.5"
-                    fill="none"
-                    animate={{
-                        d: [
-                            "M 0,250 C 180,180 320,30 480,30 C 680,30 760,880 960,880 C 1120,880 1280,220 1440,300",
-                            "M 0,220 C 200,200 300,60 460,60 C 660,60 780,850 980,850 C 1140,850 1260,250 1440,330",
-                            "M 0,250 C 180,180 320,30 480,30 C 680,30 760,880 960,880 C 1120,880 1280,220 1440,300"
-                        ]
-                    }}
-                    transition={{
-                        duration: 12,
-                        repeat: Infinity,
-                        ease: "easeInOut"
-                    }}
-                />
 
-                {/* Lower Curving White Line */}
-                <motion.path
-                    d="M 0,820 C 180,820 300,420 480,420 C 660,420 780,850 960,850 C 1140,850 1280,600 1440,700"
-                    stroke="rgba(255, 255, 255, 0.95)"
-                    strokeWidth="3.5"
-                    fill="none"
-                    animate={{
-                        d: [
-                            "M 0,820 C 180,820 300,420 480,420 C 660,420 780,850 960,850 C 1140,850 1280,600 1440,700",
-                            "M 0,840 C 160,790 320,440 500,440 C 680,440 750,820 940,820 C 1120,820 1300,570 1440,680",
-                            "M 0,820 C 180,820 300,420 480,420 C 660,420 780,850 960,850 C 1140,850 1280,600 1440,700"
-                        ]
-                    }}
-                    transition={{
-                        duration: 15,
-                        repeat: Infinity,
-                        ease: "easeInOut"
-                    }}
-                />
-            </svg>
         </div>
     );
 }
