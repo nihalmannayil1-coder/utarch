@@ -54,10 +54,10 @@ export default function HeroSlider() {
         <div 
             style={{ 
                 position: "relative", 
-                width: isMobile ? "92%" : "90%", 
+                width: isMobile ? "94%" : "92%", 
                 maxWidth: "1400px",
-                height: isMobile ? "55vh" : "60vh", 
-                marginTop: isMobile ? "10vh" : "14vh", 
+                height: isMobile ? "60vh" : "65vh", 
+                marginTop: isMobile ? "8vh" : "12vh", 
                 overflow: "hidden", 
                 backgroundColor: "#FFFFFF", // serves as solid white lines between panels
                 display: "flex",

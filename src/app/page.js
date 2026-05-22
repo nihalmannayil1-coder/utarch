@@ -217,7 +217,7 @@ export default function Home() {
 
             <main>
                 {/* Hero Section */}
-                <section id="hero" className="hero" style={{ height: '82vh', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFFFFF' }}>
+                <section id="hero" className="hero" style={{ height: '87vh', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFFFFF' }}>
                     <HeroSlider />
                 </section>
 
