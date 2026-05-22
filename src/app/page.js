@@ -91,12 +91,10 @@ export default function Home() {
         if (!sessionStorage.getItem('preloaderPlayedGsap')) {
             tl.to('.progress-bar', { width: '100%', duration: 1.5, ease: 'power3.inOut' })
               .to('.preloader-text', { opacity: 1, duration: 0.5, ease: 'power2.out' }, "-=0.5")
-              .to('.preloader', { yPercent: -100, duration: 1, ease: 'power4.inOut', delay: 0.5 })
-              .from('.hero-title .word', { y: '110%', duration: 1, stagger: 0.1, ease: 'power4.out' }, "-=0.5");
+              .to('.preloader', { yPercent: -100, duration: 1, ease: 'power4.inOut', delay: 0.5 });
             sessionStorage.setItem('preloaderPlayedGsap', 'true');
         } else {
             gsap.set('.preloader', { display: 'none' });
-            gsap.set('.hero-title .word', { y: '0%' });
         }
 
         // New Gallery Animation
@@ -219,7 +217,7 @@ export default function Home() {
 
             <main>
                 {/* Hero Section */}
-                <section id="hero" className="hero">
+                <section id="hero" className="hero" style={{ height: '82vh', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFFFFF' }}>
                     <HeroSlider />
                 </section>
 

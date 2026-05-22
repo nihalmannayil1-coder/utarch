@@ -53,17 +53,17 @@ export default function HeroSlider() {
     return (
         <div 
             style={{ 
-                position: "absolute", 
-                top: 0, 
-                left: 0, 
-                width: "100%", 
-                height: "100%", 
-                zIndex: 0, 
+                position: "relative", 
+                width: isMobile ? "92%" : "90%", 
+                maxWidth: "1400px",
+                height: isMobile ? "55vh" : "60vh", 
+                marginTop: isMobile ? "10vh" : "14vh", 
                 overflow: "hidden", 
                 backgroundColor: "#FFFFFF", // serves as solid white lines between panels
                 display: "flex",
                 flexDirection: isMobile ? "column" : "row",
-                gap: isMobile ? "2px" : "4px"
+                gap: isMobile ? "4px" : "12px",
+                borderRadius: "4px"
             }}
         >
             {/* 3 Split Interactive Panels */}
