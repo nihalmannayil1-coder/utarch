@@ -112,6 +112,19 @@ export default function Home() {
             }
         });
 
+        // Services Animation
+        gsap.from('#services .group', {
+            y: 60,
+            opacity: 0,
+            duration: 1.2,
+            stagger: 0.15,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: '#services',
+                start: 'top 75%',
+            }
+        });
+
         // Video Scale Animation - Responsive
         let mm = gsap.matchMedia();
         mm.add("(min-width: 768px)", () => {
@@ -197,8 +210,10 @@ export default function Home() {
                 </Link>
                 <div className="nav-links">
                     <Link href="/#hero" className="nav-link">Home</Link>
-                    <Link href="#studio" className="nav-link">Studio</Link>
-                    <Link href="/contact" className="nav-link">Contact</Link>
+                    <Link href="/#about" className="nav-link">About</Link>
+                    <Link href="/#projects" className="nav-link">Projects</Link>
+                    <Link href="/#services" className="nav-link">Services</Link>
+                    <Link href="/contact" className="nav-link">Contacts</Link>
                 </div>
             </motion.nav>
 
@@ -209,7 +224,7 @@ export default function Home() {
                 </section>
 
                 {/* Portfolio Sections */}
-                <div id="studio" className="portfolio-container px-4 md:px-[5vw] py-20 md:py-[15vh] min-h-screen flex items-center">
+                <div id="projects" className="portfolio-container px-4 md:px-[5vw] py-20 md:py-[15vh] min-h-screen flex items-center">
                     <div className="flex flex-col md:flex-row w-full gap-24 md:gap-[3vw] h-auto md:h-[70vh]">
                         {projects.map((project, index) => {
                             let alignClass = 'md:self-center';
@@ -276,8 +291,63 @@ export default function Home() {
                     </div>
                 </div>
 
+                {/* Services Section */}
+                <section id="services" className="px-4 md:px-[5vw] py-20 md:py-[15vh] min-h-screen flex flex-col md:flex-row items-center justify-between gap-12 md:gap-24">
+                    {/* Left Column: Header */}
+                    <div className="w-full md:w-[35%] flex flex-col items-start">
+                        <span className="text-[0.85rem] uppercase tracking-[0.2em] text-[var(--text-secondary)] font-bold mb-4">Core Competencies</span>
+                        <h2 className="text-[clamp(2.5rem,4vw,5rem)] font-light leading-[1.05] mb-8 text-[var(--text-primary)]">
+                            Our<br />Services.
+                        </h2>
+                        <p className="text-[1.05rem] font-light leading-[1.8] text-[var(--text-secondary)] max-w-[400px]">
+                            We design structures and volumes that harmonize human activity with context, sculpting environments where form meets purpose.
+                        </p>
+                    </div>
+
+                    {/* Right Column: Grid */}
+                    <div className="w-full md:w-[60%] grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-[3vw]">
+                        {[
+                            {
+                                num: "01",
+                                title: "Architectural Design",
+                                desc: "Bespoke commercial and residential structures defined by strong geometric identity and clean structural logic."
+                            },
+                            {
+                                num: "02",
+                                title: "Interior Architecture",
+                                desc: "Sculpting internal volumes, bespoke lighting plans, and warm timber-to-concrete details."
+                            },
+                            {
+                                num: "03",
+                                title: "Urban & Spatial Strategy",
+                                desc: "Responding to density and micro-environments. Delivering breathing spatial solutions within metropolitan grids."
+                            },
+                            {
+                                num: "04",
+                                title: "Landscape Integration",
+                                desc: "Blending architectural structures seamlessly with their biological surroundings and natural topographies."
+                            }
+                        ].map((service, index) => (
+                            <div 
+                                key={index} 
+                                className="group flex flex-col p-8 rounded-xl border border-transparent hover:border-[rgba(144,26,23,0.1)] hover:bg-[rgba(144,26,23,0.02)] transition-all duration-500 cursor-default"
+                            >
+                                <span className="text-[0.95rem] font-light tracking-[0.1em] text-[var(--text-secondary)] mb-6 block group-hover:text-[var(--text-primary)] transition-colors duration-300">
+                                    {service.num}
+                                </span>
+                                <h3 className="text-[1.5rem] font-normal text-[var(--text-primary)] mb-4 tracking-normal group-hover:translate-x-2 transition-transform duration-300">
+                                    {service.title}
+                                </h3>
+                                <p className="text-[0.95rem] font-light leading-relaxed text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] opacity-85 transition-colors duration-300">
+                                    {service.desc}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
                 {/* Enlarge Video Section */}
-                <section className="video-section h-auto md:h-screen w-full bg-transparent flex flex-col md:flex-row items-center justify-center overflow-hidden relative gap-24 md:gap-0 py-20 md:py-0">
+                <section id="about" className="video-section h-auto md:h-screen w-full bg-transparent flex flex-col md:flex-row items-center justify-center overflow-hidden relative gap-24 md:gap-0 py-20 md:py-0">
                     
                     {/* Left Text */}
                     <div className="md:absolute md:left-[4vw] md:top-1/2 md:-translate-y-1/2 w-full px-8 md:px-0 md:w-[20vw] z-10 text-center md:text-left">
