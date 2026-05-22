@@ -179,8 +179,8 @@ export default function Home() {
                 animate={{ 
                     x: "-50%", 
                     opacity: 1,
-                    y: isScrolled ? (isMobile ? 8 : 10) : 0,
-                    width: isScrolled ? (isMobile ? "92%" : "60%") : (isMobile ? "92%" : "90%")
+                    y: 0,
+                    width: isMobile ? "92%" : "90%"
                 }}
                 transition={{ 
                     x: { type: "spring", stiffness: 60, damping: 20, delay: isInitialLoad ? 2.2 : 0 },
