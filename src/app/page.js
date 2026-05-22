@@ -206,12 +206,6 @@ export default function Home() {
                 {/* Hero Section */}
                 <section id="hero" className="hero">
                     <HeroSlider />
-                    <div className="hero-content">
-                        <h1 className="hero-title" style={{ fontSize: 'clamp(3rem, 8vw, 8rem)', color: '#000000' }}>
-                            <span className="line"><span className="word" style={{ textTransform: 'uppercase' }}>Where Ideas</span></span>
-                            <span className="line"><span className="word" style={{ textTransform: 'uppercase' }}>Become Landmarks.</span></span>
-                        </h1>
-                    </div>
                 </section>
 
                 {/* Portfolio Sections */}
