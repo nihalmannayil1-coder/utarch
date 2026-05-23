@@ -276,36 +276,27 @@ export default function Home() {
                 </div>
 
                 {/* Enlarge Video Section */}
-                <section id="about" className="video-section h-auto md:h-screen w-full bg-transparent flex flex-col md:flex-row items-center justify-center overflow-hidden relative gap-24 md:gap-0 py-20 md:py-0">
+                <section id="about" className="video-section h-auto md:h-screen w-full bg-transparent flex flex-col md:flex-row items-center justify-between overflow-hidden relative py-20 md:py-0 px-4 md:px-[5vw]">
                     
                     {/* Left Text */}
-                    <div className="md:absolute md:left-[4vw] md:top-1/2 md:-translate-y-1/2 w-full px-8 md:px-0 md:w-[20vw] z-10 text-center md:text-left">
+                    <div className="w-full md:w-[32%] flex flex-col justify-center items-start z-10 text-left">
                         <h2 className="text-[clamp(1.5rem,2.2vw,3rem)] font-normal leading-[1.2] m-0 text-[var(--text-primary)]">
                             A place where precision<br className="hidden md:block"/>and creativity connect.
                         </h2>
                     </div>
 
-                    {/* Center Video */}
-                    <div className="video-wrapper w-[90vw] md:w-[30vw] h-[50vh] md:h-[40vh] rounded-[24px] overflow-hidden relative flex items-center justify-center">
-                        <video 
-                            autoPlay 
-                            muted 
-                            loop 
-                            playsInline
-                            style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.9 }}
-                        >
-                            <source src="/videos/showroom.mp4" type="video/mp4" />
-                        </video>
-                    </div>
-
-                    {/* Right Text */}
-                    <div className="md:absolute md:right-[4vw] md:top-1/2 md:-translate-y-1/2 w-full px-8 md:px-0 md:w-[20vw] flex flex-col justify-center items-center md:items-end text-center md:text-right z-10">
-                        <div>
-                            <h4 className="text-[0.85rem] uppercase tracking-[0.15em] mb-4 text-[var(--text-secondary)] font-bold">Address</h4>
-                            <p className="text-[1rem] leading-[1.6] m-0 text-[var(--text-primary)]">
-                                Orbital 25 Business Park, Unit 11<br/>
-                                Watford WD18 9DA, UK
-                            </p>
+                    {/* Right Video Container */}
+                    <div className="w-full md:w-[65%] flex items-center justify-center md:justify-end relative z-10">
+                        <div className="video-wrapper w-[90vw] md:w-[30vw] h-[50vh] md:h-[40vh] rounded-[24px] overflow-hidden relative flex items-center justify-center">
+                            <video 
+                                autoPlay 
+                                muted 
+                                loop 
+                                playsInline
+                                style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.9 }}
+                            >
+                                <source src="/videos/showroom.mp4" type="video/mp4" />
+                            </video>
                         </div>
                     </div>
                 </section>
