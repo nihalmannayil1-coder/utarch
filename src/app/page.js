@@ -91,12 +91,10 @@ export default function Home() {
         if (!sessionStorage.getItem('preloaderPlayedGsap')) {
             tl.to('.progress-bar', { width: '100%', duration: 1.5, ease: 'power3.inOut' })
               .to('.preloader-text', { opacity: 1, duration: 0.5, ease: 'power2.out' }, "-=0.5")
-              .to('.preloader', { yPercent: -100, duration: 1, ease: 'power4.inOut', delay: 0.5 })
-              .from('.hero-title .word', { y: '110%', duration: 1, stagger: 0.1, ease: 'power4.out' }, "-=0.5");
+              .to('.preloader', { yPercent: -100, duration: 1, ease: 'power4.inOut', delay: 0.5 });
             sessionStorage.setItem('preloaderPlayedGsap', 'true');
         } else {
             gsap.set('.preloader', { display: 'none' });
-            gsap.set('.hero-title .word', { y: '0%' });
         }
 
         // New Gallery Animation
@@ -179,8 +177,8 @@ export default function Home() {
                 animate={{ 
                     x: "-50%", 
                     opacity: 1,
-                    y: isScrolled ? (isMobile ? 8 : 10) : 0,
-                    width: isScrolled ? (isMobile ? "92%" : "60%") : (isMobile ? "92%" : "90%")
+                    y: 0,
+                    width: isMobile ? "92%" : "90%"
                 }}
                 transition={{ 
                     x: { type: "spring", stiffness: 60, damping: 20, delay: isInitialLoad ? 2.2 : 0 },
@@ -197,25 +195,20 @@ export default function Home() {
                 </Link>
                 <div className="nav-links">
                     <Link href="/#hero" className="nav-link">Home</Link>
-                    <Link href="#studio" className="nav-link">Studio</Link>
-                    <Link href="/contact" className="nav-link">Contact</Link>
+                    <Link href="/#projects" className="nav-link">Projects</Link>
+                    <Link href="/#about" className="nav-link">About</Link>
+                    <Link href="/contact" className="nav-link">Contacts</Link>
                 </div>
             </motion.nav>
 
             <main>
                 {/* Hero Section */}
-                <section id="hero" className="hero">
+                <section id="hero" className="hero" style={{ height: '87vh', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFFFFF' }}>
                     <HeroSlider />
-                    <div className="hero-content">
-                        <h1 className="hero-title" style={{ fontSize: 'clamp(3rem, 8vw, 8rem)', color: '#000000' }}>
-                            <span className="line"><span className="word" style={{ textTransform: 'uppercase' }}>Where Ideas</span></span>
-                            <span className="line"><span className="word" style={{ textTransform: 'uppercase' }}>Become Landmarks.</span></span>
-                        </h1>
-                    </div>
                 </section>
 
                 {/* Portfolio Sections */}
-                <div id="studio" className="portfolio-container px-4 md:px-[5vw] py-20 md:py-[15vh] min-h-screen flex items-center">
+                <div id="projects" className="portfolio-container px-4 md:px-[5vw] py-20 md:py-[15vh] min-h-screen flex items-center">
                     <div className="flex flex-col md:flex-row w-full gap-24 md:gap-[3vw] h-auto md:h-[70vh]">
                         {projects.map((project, index) => {
                             let alignClass = 'md:self-center';
@@ -283,36 +276,27 @@ export default function Home() {
                 </div>
 
                 {/* Enlarge Video Section */}
-                <section className="video-section h-auto md:h-screen w-full bg-transparent flex flex-col md:flex-row items-center justify-center overflow-hidden relative gap-24 md:gap-0 py-20 md:py-0">
+                <section id="about" className="video-section h-auto md:h-screen w-full bg-transparent flex flex-col md:flex-row items-center justify-between overflow-hidden relative py-20 md:py-0 px-4 md:px-[5vw]">
                     
                     {/* Left Text */}
-                    <div className="md:absolute md:left-[4vw] md:top-1/2 md:-translate-y-1/2 w-full px-8 md:px-0 md:w-[20vw] z-10 text-center md:text-left">
+                    <div className="w-full md:w-[32%] flex flex-col justify-center items-start z-10 text-left">
                         <h2 className="text-[clamp(1.5rem,2.2vw,3rem)] font-normal leading-[1.2] m-0 text-[var(--text-primary)]">
                             A place where precision<br className="hidden md:block"/>and creativity connect.
                         </h2>
                     </div>
 
-                    {/* Center Video */}
-                    <div className="video-wrapper w-[90vw] md:w-[30vw] h-[50vh] md:h-[40vh] rounded-[24px] overflow-hidden relative flex items-center justify-center">
-                        <video 
-                            autoPlay 
-                            muted 
-                            loop 
-                            playsInline
-                            style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.9 }}
-                        >
-                            <source src="/videos/showroom.mp4" type="video/mp4" />
-                        </video>
-                    </div>
-
-                    {/* Right Text */}
-                    <div className="md:absolute md:right-[4vw] md:top-1/2 md:-translate-y-1/2 w-full px-8 md:px-0 md:w-[20vw] flex flex-col justify-center items-center md:items-end text-center md:text-right z-10">
-                        <div>
-                            <h4 className="text-[0.85rem] uppercase tracking-[0.15em] mb-4 text-[var(--text-secondary)] font-bold">Address</h4>
-                            <p className="text-[1rem] leading-[1.6] m-0 text-[var(--text-primary)]">
-                                Orbital 25 Business Park, Unit 11<br/>
-                                Watford WD18 9DA, UK
-                            </p>
+                    {/* Right Video Container */}
+                    <div className="w-full md:w-[65%] flex items-center justify-center md:justify-end relative z-10">
+                        <div className="video-wrapper w-[90vw] md:w-[30vw] h-[50vh] md:h-[40vh] rounded-[24px] overflow-hidden relative flex items-center justify-center">
+                            <video 
+                                autoPlay 
+                                muted 
+                                loop 
+                                playsInline
+                                style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.9 }}
+                            >
+                                <source src="/videos/showroom.mp4" type="video/mp4" />
+                            </video>
                         </div>
                     </div>
                 </section>

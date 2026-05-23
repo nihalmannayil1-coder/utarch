@@ -55,8 +55,8 @@ export default function Contact() {
                 animate={{ 
                     x: "-50%", 
                     opacity: 1,
-                    y: isScrolled ? (isMobile ? 8 : 10) : 0,
-                    width: isScrolled ? (isMobile ? "92%" : "60%") : (isMobile ? "92%" : "90%")
+                    y: 0,
+                    width: isMobile ? "92%" : "90%"
                 }}
                 transition={{ type: "spring", stiffness: 60, damping: 20, delay: 0.5 }}
             >
@@ -68,8 +68,9 @@ export default function Contact() {
                 </Link>
                 <div className="nav-links">
                     <Link href="/#hero" className="nav-link">Home</Link>
-                    <Link href="/#studio" className="nav-link">Studio</Link>
-                    <Link href="/contact" className="nav-link">Contact</Link>
+                    <Link href="/#projects" className="nav-link">Projects</Link>
+                    <Link href="/#about" className="nav-link">About</Link>
+                    <Link href="/contact" className="nav-link">Contacts</Link>
                 </div>
             </motion.nav>
 
