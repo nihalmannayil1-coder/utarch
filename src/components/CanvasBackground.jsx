@@ -45,6 +45,14 @@ export default function CanvasBackground() {
             }
 
             // 2. Draw Topographic Contour Lines
+            const getDistortion = (r, angle, tVal) => {
+                // Lower spatial & temporal frequencies create grander, sleeker, and more cinematic breathing sweeps
+                const dist1 = Math.sin(angle * 1.6 + tVal * 0.4 + r * 0.0006) * (r * 0.045 + 14);
+                const dist2 = Math.cos(angle * 0.8 - tVal * 0.25 + r * 0.0003) * (r * 0.02 + 8);
+                const dist3 = Math.sin(angle * 3.0 + tVal * 0.6) * 3.5;
+                return dist1 + dist2 + dist3;
+            };
+
             let contourIndex = 0;
             for (let r = 60; r < maxRadius; r += step) {
                 const isIndexContour = contourIndex % 5 === 0;
@@ -59,12 +67,7 @@ export default function CanvasBackground() {
                 for (let i = 0; i <= numPoints; i++) {
                     const angle = (i / numPoints) * Math.PI * 0.5; // Only need to sweep from 0 to 90 degrees to cover bottom-left to top-right
                     
-                    // Multi-frequency wave calculation for natural soil/terrain shapes
-                    const dist1 = Math.sin(angle * 3.5 + time + r * 0.001) * (r * 0.05 + 10);
-                    const dist2 = Math.cos(angle * 1.8 - time * 0.6 + r * 0.002) * (r * 0.03 + 6);
-                    const dist3 = Math.sin(angle * 6.0 + time * 1.2) * 3;
-                    
-                    const distortion = dist1 + dist2 + dist3;
+                    const distortion = getDistortion(r, angle, time);
                     const radius = Math.max(10, r + distortion);
                     
                     const x = cx + Math.cos(angle) * radius;
@@ -80,13 +83,9 @@ export default function CanvasBackground() {
 
                 // 3. Draw Elevation Labels on Index Contours (e.g. +105.0m, +110.0m)
                 if (isIndexContour && r >= 200) {
-                    // Lock text labels along a beautiful diagonal sweep
                     const labelAngle = Math.PI * 0.22;
                     
-                    const dist1 = Math.sin(labelAngle * 3.5 + time + r * 0.001) * (r * 0.05 + 10);
-                    const dist2 = Math.cos(labelAngle * 1.8 - time * 0.6 + r * 0.002) * (r * 0.03 + 6);
-                    const dist3 = Math.sin(labelAngle * 6.0 + time * 1.2) * 3;
-                    const distortion = dist1 + dist2 + dist3;
+                    const distortion = getDistortion(r, labelAngle, time);
                     const radius = Math.max(10, r + distortion);
                     
                     const textX = cx + Math.cos(labelAngle) * radius;
@@ -129,7 +128,7 @@ export default function CanvasBackground() {
             for (let i = 0; i <= secPoints; i++) {
                 const t = i / secPoints;
                 const x = t * width;
-                const y = height * 0.35 + t * height * 0.45 + Math.sin(t * Math.PI + time * 0.15) * 40;
+                const y = height * 0.35 + t * height * 0.45 + Math.sin(t * Math.PI + time * 0.08) * 28;
                 
                 if (i === 0) {
                     ctx.moveTo(x, y);
