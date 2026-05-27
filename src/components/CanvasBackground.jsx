@@ -30,7 +30,7 @@ export default function CanvasBackground() {
             const step = isMobile ? 35 : 45; // Density of contour lines
 
             // 1. Draw static survey ticks/coordinate crosshairs for architectural blueprint structure
-            ctx.strokeStyle = 'rgba(144, 26, 23, 0.025)';
+            ctx.strokeStyle = 'rgba(144, 26, 23, 0.06)';
             ctx.lineWidth = 0.8;
             const tickSpacing = isMobile ? 180 : 300;
             for (let tx = tickSpacing; tx < width; tx += tickSpacing) {
@@ -50,7 +50,7 @@ export default function CanvasBackground() {
                 const isIndexContour = contourIndex % 5 === 0;
                 
                 // Index contours are bolder and darker to represent major elevation steps
-                ctx.strokeStyle = isIndexContour ? 'rgba(144, 26, 23, 0.08)' : 'rgba(144, 26, 23, 0.035)';
+                ctx.strokeStyle = isIndexContour ? 'rgba(144, 26, 23, 0.22)' : 'rgba(144, 26, 23, 0.11)';
                 ctx.lineWidth = isIndexContour ? 1.1 : 0.65;
                 
                 ctx.beginPath();
@@ -96,7 +96,7 @@ export default function CanvasBackground() {
                     if (textX > 50 && textX < width - 50 && textY > 50 && textY < height - 50) {
                         ctx.save();
                         ctx.font = "300 8px 'Nohemi', sans-serif";
-                        ctx.fillStyle = "rgba(144, 26, 23, 0.4)";
+                        ctx.fillStyle = "rgba(144, 26, 23, 0.65)";
                         ctx.textAlign = "center";
                         ctx.textBaseline = "middle";
 
@@ -109,7 +109,7 @@ export default function CanvasBackground() {
                         ctx.fillRect(textX - textWidth/2 - 4, textY - 6, textWidth + 8, 12);
 
                         // Draw architectural label
-                        ctx.fillStyle = "rgba(144, 26, 23, 0.4)";
+                        ctx.fillStyle = "rgba(144, 26, 23, 0.65)";
                         ctx.fillText(labelText, textX, textY);
                         ctx.restore();
                     }
@@ -119,7 +119,7 @@ export default function CanvasBackground() {
 
             // 4. Draw Dashed Red Survey Datum / Section plane
             ctx.save();
-            ctx.strokeStyle = 'rgba(144, 26, 23, 0.16)';
+            ctx.strokeStyle = 'rgba(144, 26, 23, 0.35)';
             ctx.lineWidth = 1.0;
             ctx.setLineDash([12, 4, 3, 4]); // Chain-dashed line
             ctx.beginPath();
@@ -141,7 +141,7 @@ export default function CanvasBackground() {
 
             // Label the Section Boundary
             ctx.font = "500 7px 'Nohemi', sans-serif";
-            ctx.fillStyle = "rgba(144, 26, 23, 0.45)";
+            ctx.fillStyle = "rgba(144, 26, 23, 0.70)";
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
             ctx.setLineDash([]); // Reset dash for text background mask
@@ -151,14 +151,14 @@ export default function CanvasBackground() {
             const label1Y = height * 0.35 + 0.1 * height * 0.45 + Math.sin(0.1 * Math.PI + time * 0.15) * 40;
             ctx.fillStyle = "#FFFFFF";
             ctx.fillRect(label1X - 32, label1Y - 6, 64, 12);
-            ctx.fillStyle = "rgba(144, 26, 23, 0.45)";
+            ctx.fillStyle = "rgba(144, 26, 23, 0.70)";
             ctx.fillText("SURVEY DATUM A", label1X, label1Y);
 
             const label2X = width * 0.9;
             const label2Y = height * 0.35 + 0.9 * height * 0.45 + Math.sin(0.9 * Math.PI + time * 0.15) * 40;
             ctx.fillStyle = "#FFFFFF";
             ctx.fillRect(label2X - 32, label2Y - 6, 64, 12);
-            ctx.fillStyle = "rgba(144, 26, 23, 0.45)";
+            ctx.fillStyle = "rgba(144, 26, 23, 0.70)";
             ctx.fillText("SURVEY DATUM A", label2X, label2Y);
             
             ctx.restore();
