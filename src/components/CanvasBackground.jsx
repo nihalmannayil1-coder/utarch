@@ -30,7 +30,7 @@ export default function CanvasBackground() {
             const step = isMobile ? 35 : 45; // Density of contour lines
 
             // 1. Draw static survey ticks/coordinate crosshairs for architectural blueprint structure
-            ctx.strokeStyle = 'rgba(144, 26, 23, 0.025)';
+            ctx.strokeStyle = 'rgba(144, 26, 23, 0.06)';
             ctx.lineWidth = 0.8;
             const tickSpacing = isMobile ? 180 : 300;
             for (let tx = tickSpacing; tx < width; tx += tickSpacing) {
@@ -45,12 +45,24 @@ export default function CanvasBackground() {
             }
 
             // 2. Draw Topographic Contour Lines
+            const getDistortion = (r, angle, tVal) => {
+                // Beautifully sweeping curves that move in a smooth, visible cinematic flow
+                const dist1 = Math.sin(angle * 1.5 + tVal * 1.0 + r * 0.001) * (r * 0.05 + 12);
+                const dist2 = Math.cos(angle * 0.8 - tVal * 0.7 + r * 0.0005) * (r * 0.02 + 8);
+                const dist3 = Math.sin(angle * 2.5 + tVal * 1.5) * 3;
+                return dist1 + dist2 + dist3;
+            };
+
+            const getDatumY = (tVal, t) => {
+                return height * 0.35 + t * height * 0.45 + Math.sin(t * Math.PI + tVal * 0.35) * 28;
+            };
+
             let contourIndex = 0;
             for (let r = 60; r < maxRadius; r += step) {
                 const isIndexContour = contourIndex % 5 === 0;
                 
                 // Index contours are bolder and darker to represent major elevation steps
-                ctx.strokeStyle = isIndexContour ? 'rgba(144, 26, 23, 0.08)' : 'rgba(144, 26, 23, 0.035)';
+                ctx.strokeStyle = isIndexContour ? 'rgba(144, 26, 23, 0.22)' : 'rgba(144, 26, 23, 0.11)';
                 ctx.lineWidth = isIndexContour ? 1.1 : 0.65;
                 
                 ctx.beginPath();
@@ -59,12 +71,7 @@ export default function CanvasBackground() {
                 for (let i = 0; i <= numPoints; i++) {
                     const angle = (i / numPoints) * Math.PI * 0.5; // Only need to sweep from 0 to 90 degrees to cover bottom-left to top-right
                     
-                    // Multi-frequency wave calculation for natural soil/terrain shapes
-                    const dist1 = Math.sin(angle * 3.5 + time + r * 0.001) * (r * 0.05 + 10);
-                    const dist2 = Math.cos(angle * 1.8 - time * 0.6 + r * 0.002) * (r * 0.03 + 6);
-                    const dist3 = Math.sin(angle * 6.0 + time * 1.2) * 3;
-                    
-                    const distortion = dist1 + dist2 + dist3;
+                    const distortion = getDistortion(r, angle, time);
                     const radius = Math.max(10, r + distortion);
                     
                     const x = cx + Math.cos(angle) * radius;
@@ -80,13 +87,9 @@ export default function CanvasBackground() {
 
                 // 3. Draw Elevation Labels on Index Contours (e.g. +105.0m, +110.0m)
                 if (isIndexContour && r >= 200) {
-                    // Lock text labels along a beautiful diagonal sweep
                     const labelAngle = Math.PI * 0.22;
                     
-                    const dist1 = Math.sin(labelAngle * 3.5 + time + r * 0.001) * (r * 0.05 + 10);
-                    const dist2 = Math.cos(labelAngle * 1.8 - time * 0.6 + r * 0.002) * (r * 0.03 + 6);
-                    const dist3 = Math.sin(labelAngle * 6.0 + time * 1.2) * 3;
-                    const distortion = dist1 + dist2 + dist3;
+                    const distortion = getDistortion(r, labelAngle, time);
                     const radius = Math.max(10, r + distortion);
                     
                     const textX = cx + Math.cos(labelAngle) * radius;
@@ -96,7 +99,7 @@ export default function CanvasBackground() {
                     if (textX > 50 && textX < width - 50 && textY > 50 && textY < height - 50) {
                         ctx.save();
                         ctx.font = "300 8px 'Nohemi', sans-serif";
-                        ctx.fillStyle = "rgba(144, 26, 23, 0.4)";
+                        ctx.fillStyle = "rgba(144, 26, 23, 0.65)";
                         ctx.textAlign = "center";
                         ctx.textBaseline = "middle";
 
@@ -109,7 +112,7 @@ export default function CanvasBackground() {
                         ctx.fillRect(textX - textWidth/2 - 4, textY - 6, textWidth + 8, 12);
 
                         // Draw architectural label
-                        ctx.fillStyle = "rgba(144, 26, 23, 0.4)";
+                        ctx.fillStyle = "rgba(144, 26, 23, 0.65)";
                         ctx.fillText(labelText, textX, textY);
                         ctx.restore();
                     }
@@ -119,7 +122,7 @@ export default function CanvasBackground() {
 
             // 4. Draw Dashed Red Survey Datum / Section plane
             ctx.save();
-            ctx.strokeStyle = 'rgba(144, 26, 23, 0.16)';
+            ctx.strokeStyle = 'rgba(144, 26, 23, 0.35)';
             ctx.lineWidth = 1.0;
             ctx.setLineDash([12, 4, 3, 4]); // Chain-dashed line
             ctx.beginPath();
@@ -129,7 +132,7 @@ export default function CanvasBackground() {
             for (let i = 0; i <= secPoints; i++) {
                 const t = i / secPoints;
                 const x = t * width;
-                const y = height * 0.35 + t * height * 0.45 + Math.sin(t * Math.PI + time * 0.15) * 40;
+                const y = getDatumY(time, t);
                 
                 if (i === 0) {
                     ctx.moveTo(x, y);
@@ -141,30 +144,30 @@ export default function CanvasBackground() {
 
             // Label the Section Boundary
             ctx.font = "500 7px 'Nohemi', sans-serif";
-            ctx.fillStyle = "rgba(144, 26, 23, 0.45)";
+            ctx.fillStyle = "rgba(144, 26, 23, 0.70)";
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
             ctx.setLineDash([]); // Reset dash for text background mask
             
             // Draw labels at both ends
             const label1X = width * 0.1;
-            const label1Y = height * 0.35 + 0.1 * height * 0.45 + Math.sin(0.1 * Math.PI + time * 0.15) * 40;
+            const label1Y = getDatumY(time, 0.1);
             ctx.fillStyle = "#FFFFFF";
             ctx.fillRect(label1X - 32, label1Y - 6, 64, 12);
-            ctx.fillStyle = "rgba(144, 26, 23, 0.45)";
+            ctx.fillStyle = "rgba(144, 26, 23, 0.70)";
             ctx.fillText("SURVEY DATUM A", label1X, label1Y);
 
             const label2X = width * 0.9;
-            const label2Y = height * 0.35 + 0.9 * height * 0.45 + Math.sin(0.9 * Math.PI + time * 0.15) * 40;
+            const label2Y = getDatumY(time, 0.9);
             ctx.fillStyle = "#FFFFFF";
             ctx.fillRect(label2X - 32, label2Y - 6, 64, 12);
-            ctx.fillStyle = "rgba(144, 26, 23, 0.45)";
+            ctx.fillStyle = "rgba(144, 26, 23, 0.70)";
             ctx.fillText("SURVEY DATUM A", label2X, label2Y);
             
             ctx.restore();
 
-            // Increment time for slow breathing movement (extremely subtle and elegant)
-            time += 0.0018;
+            // Increment time for flowing movement (sleek, visible, and elegant)
+            time += 0.008;
             animationFrameId = requestAnimationFrame(draw);
         };
 
