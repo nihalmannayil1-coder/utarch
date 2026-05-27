@@ -271,8 +271,8 @@ export default function Home() {
             stagger: 0.1,
             ease: 'power3.out',
             scrollTrigger: {
-                trigger: '#services',
-                start: 'top 75%',
+                trigger: '.services-grid-trigger',
+                start: 'top 85%',
             }
         });
 
@@ -321,6 +321,11 @@ export default function Home() {
                 toggleActions: 'play none none reverse'
             }
         });
+
+        // Ensure all ScrollTrigger coordinates are recalculated after React hydration/rendering
+        setTimeout(() => {
+            ScrollTrigger.refresh();
+        }, 200);
     }, { scope: container });
 
     return (
@@ -443,7 +448,7 @@ export default function Home() {
                 </div>
 
                 {/* Services Section */}
-                <section id="services" className="px-4 md:px-[5vw] py-20 md:py-[15vh] min-h-screen flex flex-col items-center relative bg-transparent">
+                <section id="services" className="services-grid-trigger px-4 md:px-[5vw] py-20 md:py-[15vh] min-h-screen flex flex-col items-center relative bg-transparent">
                     {/* Header */}
                     <div className="w-full flex flex-col items-start mb-16 md:mb-24">
                         <span className="text-[0.85rem] uppercase tracking-[0.2em] text-[var(--text-secondary)] font-bold mb-4">Core Competencies</span>
@@ -456,24 +461,24 @@ export default function Home() {
                     </div>
 
                     {/* Services Grid */}
-                    <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 md:gap-10">
+                    <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-12 max-w-[1400px]">
                         {services.map((service, index) => (
                             <div 
                                 key={index} 
-                                className="service-card group flex flex-col justify-between p-8 rounded-2xl border border-[rgba(144,26,23,0.06)] hover:border-[rgba(144,26,23,0.18)] bg-white/40 hover:bg-white/70 backdrop-blur-md hover:shadow-[0_12px_40px_rgba(144,26,23,0.06)] hover:-translate-y-2 transition-all duration-500 cursor-default min-h-[420px]"
+                                className="service-card group flex flex-col justify-between p-10 md:p-12 rounded-[24px] border border-[rgba(144,26,23,0.15)] bg-[#1C0504] hover:bg-[#250908] hover:shadow-[0_20px_50px_rgba(28,5,4,0.3)] hover:-translate-y-2 transition-all duration-500 cursor-default min-h-[520px]"
                             >
-                                <div>
-                                    <span className="text-[0.95rem] font-light tracking-[0.15em] text-[var(--text-secondary)] mb-6 block group-hover:text-[var(--text-primary)] transition-colors duration-300">
+                                <div className="flex flex-col items-center">
+                                    <span className="text-[1.1rem] font-semibold tracking-[0.25em] text-[#B35C5A] mb-4 block text-center uppercase">
                                         {(index + 1).toString().padStart(2, '0')}
                                     </span>
-                                    <h3 className="text-[1.3rem] font-medium text-[var(--text-primary)] mb-4 tracking-normal leading-[1.3]">
+                                    <h3 className="text-[1.5rem] md:text-[1.8rem] font-medium text-white mb-6 text-center tracking-normal leading-[1.3] uppercase">
                                         {service.title}
                                     </h3>
-                                    <p className="text-[0.95rem] font-light leading-relaxed text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] opacity-90 transition-colors duration-300">
+                                    <p className="text-[1.05rem] md:text-[1.12rem] font-light leading-relaxed text-[#F3D2D1] opacity-90 text-center max-w-[500px]">
                                         {service.desc}
                                     </p>
                                 </div>
-                                <div className="w-full h-[120px] flex items-center justify-center mt-8 text-[var(--text-primary)] opacity-70 group-hover:opacity-100 transition-opacity duration-300">
+                                <div className="w-full bg-white rounded-xl p-6 flex items-center justify-center mt-10 shadow-sm h-[200px] text-[#901A17] hover:scale-[1.02] transition-transform duration-500">
                                     {service.icon}
                                 </div>
                             </div>
