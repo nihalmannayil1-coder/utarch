@@ -46,11 +46,15 @@ export default function CanvasBackground() {
 
             // 2. Draw Topographic Contour Lines
             const getDistortion = (r, angle, tVal) => {
-                // Lower spatial & temporal frequencies create grander, sleeker, and more cinematic breathing sweeps
-                const dist1 = Math.sin(angle * 1.6 + tVal * 0.4 + r * 0.0006) * (r * 0.045 + 14);
-                const dist2 = Math.cos(angle * 0.8 - tVal * 0.25 + r * 0.0003) * (r * 0.02 + 8);
-                const dist3 = Math.sin(angle * 3.0 + tVal * 0.6) * 3.5;
+                // Beautifully sweeping curves that move in a smooth, visible cinematic flow
+                const dist1 = Math.sin(angle * 1.5 + tVal * 1.0 + r * 0.001) * (r * 0.05 + 12);
+                const dist2 = Math.cos(angle * 0.8 - tVal * 0.7 + r * 0.0005) * (r * 0.02 + 8);
+                const dist3 = Math.sin(angle * 2.5 + tVal * 1.5) * 3;
                 return dist1 + dist2 + dist3;
+            };
+
+            const getDatumY = (tVal, t) => {
+                return height * 0.35 + t * height * 0.45 + Math.sin(t * Math.PI + tVal * 0.35) * 28;
             };
 
             let contourIndex = 0;
@@ -128,7 +132,7 @@ export default function CanvasBackground() {
             for (let i = 0; i <= secPoints; i++) {
                 const t = i / secPoints;
                 const x = t * width;
-                const y = height * 0.35 + t * height * 0.45 + Math.sin(t * Math.PI + time * 0.08) * 28;
+                const y = getDatumY(time, t);
                 
                 if (i === 0) {
                     ctx.moveTo(x, y);
@@ -147,14 +151,14 @@ export default function CanvasBackground() {
             
             // Draw labels at both ends
             const label1X = width * 0.1;
-            const label1Y = height * 0.35 + 0.1 * height * 0.45 + Math.sin(0.1 * Math.PI + time * 0.15) * 40;
+            const label1Y = getDatumY(time, 0.1);
             ctx.fillStyle = "#FFFFFF";
             ctx.fillRect(label1X - 32, label1Y - 6, 64, 12);
             ctx.fillStyle = "rgba(144, 26, 23, 0.70)";
             ctx.fillText("SURVEY DATUM A", label1X, label1Y);
 
             const label2X = width * 0.9;
-            const label2Y = height * 0.35 + 0.9 * height * 0.45 + Math.sin(0.9 * Math.PI + time * 0.15) * 40;
+            const label2Y = getDatumY(time, 0.9);
             ctx.fillStyle = "#FFFFFF";
             ctx.fillRect(label2X - 32, label2Y - 6, 64, 12);
             ctx.fillStyle = "rgba(144, 26, 23, 0.70)";
@@ -162,8 +166,8 @@ export default function CanvasBackground() {
             
             ctx.restore();
 
-            // Increment time for slow breathing movement (extremely subtle and elegant)
-            time += 0.0018;
+            // Increment time for flowing movement (sleek, visible, and elegant)
+            time += 0.008;
             animationFrameId = requestAnimationFrame(draw);
         };
 
