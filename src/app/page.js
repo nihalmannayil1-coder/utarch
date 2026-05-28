@@ -53,37 +53,6 @@ export default function Home() {
         };
     }, []);
 
-    const projects = [
-        {
-            id: 'exteriora',
-            title: 'Exteriora',
-            concept: 'A brutalist reinterpretation of modern living spaces. Raw concrete meets warm timber.',
-            meta: 'Residential • 2026',
-            img: '/images/exteriora_lexus.jpg'
-        },
-        {
-            id: 'atrium',
-            title: 'Atrium',
-            concept: 'Ephemeral structures designed to capture and scatter natural light.',
-            meta: 'Cultural • 2025',
-            img: '/images/atrium.jpg'
-        },
-        {
-            id: 'culina',
-            title: 'Culina',
-            concept: 'A seamless blend of minimalist geometry and the surrounding natural landscape.',
-            meta: 'Residential • 2025',
-            img: '/images/culina.png'
-        },
-        {
-            id: 'cubiculum',
-            title: 'Cubiculum',
-            concept: 'Sculpting space out of density. A breathing core within the metropolitan grid.',
-            meta: 'Commercial • 2024',
-            img: '/images/cubiculum.jpg'
-        }
-
-    ];
 
     useGSAP(() => {
         const tl = gsap.timeline();
@@ -98,18 +67,7 @@ export default function Home() {
             gsap.set('.preloader', { display: 'none' });
         }
 
-        // New Gallery Animation
-        gsap.from('.project-card', {
-            y: 100,
-            opacity: 0,
-            duration: 1.2,
-            stagger: 0.15,
-            ease: 'power3.out',
-            scrollTrigger: {
-                trigger: '.portfolio-container',
-                start: 'top 70%',
-            }
-        });
+
 
 
 
@@ -204,7 +162,7 @@ export default function Home() {
                 <div className="nav-links">
                     <Link href="/#hero" className="nav-link">Home</Link>
                     <Link href="/#about" className="nav-link">About</Link>
-                    <Link href="/#projects" className="nav-link">Projects</Link>
+                    <Link href="/projects" className="nav-link">Projects</Link>
 
                     <Link href="/contact" className="nav-link">Contacts</Link>
                 </div>
@@ -216,73 +174,7 @@ export default function Home() {
                     <HeroSlider />
                 </section>
 
-                {/* Portfolio Sections */}
-                <div id="projects" className="portfolio-container px-4 md:px-[5vw] py-20 md:py-[15vh] min-h-screen flex items-center">
-                    <div className="flex flex-col md:flex-row w-full gap-24 md:gap-[3vw] h-auto md:h-[70vh]">
-                        {projects.map((project, index) => {
-                            let alignClass = 'md:self-center';
-                            if (index === 0) alignClass = 'md:self-end';
-                            else if (index === 1) alignClass = 'md:self-center';
-                            else if (index === 2) alignClass = 'md:self-start';
-                            else if (index === 3) alignClass = 'md:self-end'; // Wave pattern
-                            return (
-                            <Link href={`/projects/${project.id}`} key={project.id} className={`project-card flex-1 h-[40vh] md:h-[75%] w-full md:w-auto relative overflow-hidden block no-underline cursor-none rounded-xl md:rounded-none ${alignClass}`}
-                            onMouseMove={(e) => {
-                                const btn = e.currentTarget.querySelector('.view-btn');
-                                if (!btn) return;
-                                const rect = e.currentTarget.getBoundingClientRect();
-                                const x = e.clientX - rect.left;
-                                const y = e.clientY - rect.top;
-                                btn.style.left = `${x}px`;
-                                btn.style.top = `${y}px`;
-                            }}>
-                                <img src={project.img} alt={project.title} style={{ 
-                                    width: '100%', 
-                                    height: '100%', 
-                                    objectFit: 'cover',
-                                    filter: 'brightness(0.9)',
-                                    transition: 'filter 0.5s ease, transform 0.5s ease'
-                                }} 
-                                onMouseEnter={(e) => { e.currentTarget.style.filter = 'brightness(1.05)'; e.currentTarget.style.transform = 'scale(1.05)'; }}
-                                onMouseLeave={(e) => { e.currentTarget.style.filter = 'brightness(0.9)'; e.currentTarget.style.transform = 'scale(1)'; }}
-                                />
-                                
-                                {/* Gradient Overlay for Theme & Legibility */}
-                                <div style={{
-                                    position: 'absolute',
-                                    top: 0,
-                                    left: 0,
-                                    width: '100%',
-                                    height: '100%',
-                                    background: 'linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.6))',
-                                    pointerEvents: 'none',
-                                    zIndex: 5
-                                }} />
-                                
-                                <h2 style={{
-                                    position: 'absolute',
-                                    top: '50%',
-                                    left: '50%',
-                                    transform: 'translate(-50%, -50%)',
-                                    color: '#FFFFFF',
-                                    fontSize: 'clamp(1.5rem, 2.5vw, 3.5rem)',
-                                    fontWeight: 300,
-                                    margin: 0,
-                                    whiteSpace: 'nowrap',
-                                    zIndex: 10,
-                                    pointerEvents: 'none',
-                                    textShadow: '0 4px 20px rgba(0,0,0,0.3)'
-                                }}>
-                                    {project.title.replace('Project ', '')}
-                                </h2>
 
-                                {/* VIEW Button Overlay */}
-                                <div className="view-btn hidden md:block">VIEW</div>
-                            </Link>
-                            );
-                        })}
-                    </div>
-                </div>
 
 
 
