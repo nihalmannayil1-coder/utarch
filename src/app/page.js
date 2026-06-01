@@ -67,9 +67,29 @@ export default function Home() {
             gsap.set('.preloader', { display: 'none' });
         }
 
+        // About Section Scroll Animation
+        gsap.from('.about-content > *', {
+            y: 50,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.15,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: '.about-section',
+                start: 'top 80%',
+            }
+        });
 
-
-
+        gsap.from('.about-image-wrapper', {
+            y: 80,
+            opacity: 0,
+            duration: 1.2,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: '.about-section',
+                start: 'top 80%',
+            }
+        });
 
         // Video Scale Animation - Responsive
         let mm = gsap.matchMedia();
@@ -174,11 +194,42 @@ export default function Home() {
                     <HeroSlider />
                 </section>
 
+                {/* About Section */}
+                <section id="about" className="about-section w-full py-24 md:py-[15vh] bg-transparent flex flex-col md:flex-row items-center justify-between overflow-hidden relative" style={{ paddingLeft: '8vw', paddingRight: '8vw' }}>
+                    <div className="about-content w-full md:w-[48%] flex flex-col justify-center items-start text-left z-10">
+                        <span className="text-[0.85rem] tracking-[0.2em] text-[var(--text-secondary)] font-bold mb-6" style={{ textTransform: 'lowercase' }}>who are we ?</span>
+                        <p className="text-[1.35rem] md:text-[1.7rem] font-light leading-relaxed text-[var(--text-primary)] mb-6 uppercase">
+                            Sculpting spaces that engage the senses and redefine contemporary living.
+                        </p>
+                        <p className="text-[1.05rem] font-light leading-[1.8] text-[var(--text-secondary)] max-w-[550px] mb-8" style={{ paddingLeft: '8%' }}>
+                            An important aspect of an architectural firm is effective management, which ensures project efficiency, regulatory compliance, and seamless coordination with clients and authorities. This includes managing design processes, securing permits, and maintaining clear communication throughout a project’s lifecycle. Strong management enables firms to deliver high-quality architecture on time and within budget, reinforcing their reputation and sustainability.
+                        </p>
+                        <Link href="/contact" className="nav-link" style={{ marginLeft: '8%', fontSize: '0.9rem', paddingBottom: '2px', borderBottom: '1px solid var(--accent-maroon)', letterSpacing: '0.15em' }}>
+                            WORK WITH US
+                        </Link>
+                    </div>
 
+                    {/* Right Column: Visual Showcase */}
+                    <div className="about-image-container w-full md:w-[42%] flex items-center justify-center relative z-10">
+                        <div className="about-image-wrapper w-full aspect-[4/5] rounded-[24px] overflow-hidden relative shadow-lg">
+                            <img 
+                                src="/images/villa_dusk_1778170857371.png" 
+                                alt="Urbantrop modern architectural pavilion dusk" 
+                                style={{ 
+                                    width: '100%', 
+                                    height: '100%', 
+                                    objectFit: 'cover',
+                                    filter: 'brightness(0.95)',
+                                    transition: 'transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)'
+                                }}
+                                onMouseEnter={(e) => { e.currentTarget.style.transform = 'scale(1.03)'; }}
+                                onMouseLeave={(e) => { e.currentTarget.style.transform = 'scale(1)'; }}
+                            />
+                        </div>
+                    </div>
+                </section>
 
-
-
-                <section id="about" className="video-section h-auto md:h-screen w-full bg-transparent flex flex-col md:flex-row items-center justify-between overflow-hidden relative py-20 md:py-0 px-4 md:px-[5vw]">
+                <section id="vision" className="video-section h-auto md:h-screen w-full bg-transparent flex flex-col md:flex-row items-center justify-between overflow-hidden relative py-20 md:py-0 px-4 md:px-[5vw]">
                     
                     {/* Left Text */}
                     <div className="w-full md:w-[32%] flex flex-col justify-center items-start z-10 text-left">

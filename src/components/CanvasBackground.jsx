@@ -141,29 +141,6 @@ export default function CanvasBackground() {
                 }
             }
             ctx.stroke();
-
-            // Label the Section Boundary
-            ctx.font = "500 7px 'Nohemi', sans-serif";
-            ctx.fillStyle = "rgba(144, 26, 23, 0.70)";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.setLineDash([]); // Reset dash for text background mask
-            
-            // Draw labels at both ends
-            const label1X = width * 0.1;
-            const label1Y = getDatumY(time, 0.1);
-            ctx.fillStyle = "#FFFFFF";
-            ctx.fillRect(label1X - 32, label1Y - 6, 64, 12);
-            ctx.fillStyle = "rgba(144, 26, 23, 0.70)";
-            ctx.fillText("SURVEY DATUM A", label1X, label1Y);
-
-            const label2X = width * 0.9;
-            const label2Y = getDatumY(time, 0.9);
-            ctx.fillStyle = "#FFFFFF";
-            ctx.fillRect(label2X - 32, label2Y - 6, 64, 12);
-            ctx.fillStyle = "rgba(144, 26, 23, 0.70)";
-            ctx.fillText("SURVEY DATUM A", label2X, label2Y);
-            
             ctx.restore();
 
             // Increment time for flowing movement (sleek, visible, and elegant)
