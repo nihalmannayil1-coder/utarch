@@ -214,7 +214,7 @@ export default function Home() {
 
                     {/* Right Column: Visual Showcase */}
                     <div className="about-image-container w-full md:w-[42%] flex items-center justify-center relative z-10">
-                        <div className="about-image-wrapper w-full aspect-[4/5] rounded-[24px] overflow-hidden relative shadow-lg">
+                        <div className="about-image-wrapper w-full aspect-[4/3] rounded-[24px] overflow-hidden relative shadow-lg">
                             <img 
                                 src="/images/villa_dusk_1778170857371.png" 
                                 alt="Urbantrop modern architectural pavilion dusk" 
