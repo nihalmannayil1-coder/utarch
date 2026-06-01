@@ -147,7 +147,10 @@ export default function Home() {
         <div ref={container}>
             {/* Preloader */}
             <div className="preloader" ref={preloaderRef}>
-                <div className="preloader-text">URBANTROP</div>
+                <div className="preloader-text flex flex-col items-center justify-center text-center" style={{ textTransform: 'lowercase', letterSpacing: 'normal' }}>
+                    <span className="font-medium tracking-[0.05em] text-[1.8rem] leading-none mb-1">urbantrop</span>
+                    <span className="font-light opacity-80 text-[0.95rem] tracking-[0.05em] leading-none">architecture.</span>
+                </div>
                 <div className="progress-bar-container">
                     <div className="progress-bar"></div>
                 </div>
