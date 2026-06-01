@@ -272,7 +272,7 @@ export default function Home() {
                     </div>
                 </section>
 
-                <section id="vision" className="video-section h-auto md:h-screen w-full bg-transparent flex flex-col md:flex-row items-center justify-between overflow-hidden relative py-20 md:py-0 px-4 md:px-[5vw]">
+                <section id="vision" className="video-section h-auto md:h-screen w-full bg-transparent flex flex-col md:flex-row items-center justify-between overflow-hidden relative py-20 md:py-0" style={{ paddingLeft: '8vw', paddingRight: '8vw' }}>
                     
                     {/* Left Text */}
                     <div className="w-full md:w-[32%] flex flex-col justify-center items-start z-10 text-left">
