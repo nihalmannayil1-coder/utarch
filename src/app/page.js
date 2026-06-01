@@ -187,17 +187,17 @@ export default function Home() {
                     <HeroSlider />
                 </section>
 
-                {/* About Section */}
+                 {/* About Section */}
                 <section id="about" className="about-section w-full py-24 md:py-[15vh] bg-transparent flex justify-center items-center overflow-hidden relative" style={{ paddingLeft: '8vw', paddingRight: '8vw' }}>
-                    <div className="about-content w-full md:w-[70%] max-w-[850px] flex flex-col justify-center items-start text-left z-10">
-                        <span className="text-[1.05rem] md:text-[1.2rem] tracking-[0.2em] text-[var(--text-secondary)] font-medium mb-6" style={{ textTransform: 'lowercase' }}>who are we ?</span>
-                        <p className="text-[1.75rem] md:text-[2.25rem] font-light leading-snug text-[var(--text-primary)] mb-8 uppercase">
+                    <div className="about-content w-full md:w-[85%] max-w-[1100px] flex flex-col justify-center items-start text-left z-10">
+                        <span className="text-[1.15rem] md:text-[1.35rem] tracking-[0.25em] text-[var(--text-secondary)] font-medium mb-8" style={{ textTransform: 'lowercase' }}>who are we ?</span>
+                        <p className="text-[2rem] md:text-[3rem] font-light leading-tight text-[var(--text-primary)] mb-10 uppercase tracking-[0.02em]">
                             Sculpting spaces that engage the senses and redefine contemporary living.
                         </p>
-                        <p className="text-[1.15rem] md:text-[1.25rem] font-light leading-[1.8] text-[var(--text-secondary)] max-w-[750px] mb-10" style={{ paddingLeft: '8%' }}>
+                        <p className="text-[1.25rem] md:text-[1.38rem] font-light leading-[1.8] text-[var(--text-secondary)] max-w-[950px] mb-12" style={{ paddingLeft: '6%' }}>
                             An important aspect of an architectural firm is effective management, which ensures project efficiency, regulatory compliance, and seamless coordination with clients and authorities. This includes managing design processes, securing permits, and maintaining clear communication throughout a project’s lifecycle. Strong management enables firms to deliver high-quality architecture on time and within budget, reinforcing their reputation and sustainability.
                         </p>
-                        <Link href="/contact" className="nav-link" style={{ marginLeft: '8%', fontSize: '1.05rem', paddingBottom: '3px', borderBottom: '1px solid var(--accent-maroon)', letterSpacing: '0.15em' }}>
+                        <Link href="/contact" className="nav-link" style={{ marginLeft: '6%', fontSize: '1.15rem', paddingBottom: '4px', borderBottom: '1px solid var(--accent-maroon)', letterSpacing: '0.15em' }}>
                             WORK WITH US
                         </Link>
                     </div>
