@@ -277,7 +277,7 @@ export default function Home() {
                     {/* Left Text */}
                     <div className="w-full md:w-[32%] flex flex-col justify-center items-start z-10 text-left">
                         <h2 className="text-[clamp(1.5rem,2.2vw,3rem)] font-normal leading-[1.2] m-0 text-[var(--text-primary)]">
-                            A place where precision<br className="hidden md:block"/>and creativity connect.
+                            Where plans become<br className="hidden md:block"/>landmarks.
                         </h2>
                     </div>
 
