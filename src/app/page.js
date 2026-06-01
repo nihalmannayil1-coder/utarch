@@ -200,14 +200,14 @@ export default function Home() {
                 {/* About Section */}
                 <section id="about" className="about-section w-full py-24 md:py-[15vh] bg-transparent flex flex-col md:flex-row items-center justify-between overflow-hidden relative" style={{ paddingLeft: '8vw', paddingRight: '8vw' }}>
                     <div className="about-content w-full md:w-[48%] flex flex-col justify-center items-start text-left z-10">
-                        <span className="text-[0.85rem] tracking-[0.2em] text-[var(--text-secondary)] font-bold mb-6" style={{ textTransform: 'lowercase' }}>who are we ?</span>
-                        <p className="text-[1.35rem] md:text-[1.7rem] font-light leading-relaxed text-[var(--text-primary)] mb-6 uppercase">
+                        <span className="text-[1.05rem] md:text-[1.2rem] tracking-[0.2em] text-[var(--text-secondary)] font-medium mb-6" style={{ textTransform: 'lowercase' }}>who are we ?</span>
+                        <p className="text-[1.75rem] md:text-[2.25rem] font-light leading-snug text-[var(--text-primary)] mb-8 uppercase">
                             Sculpting spaces that engage the senses and redefine contemporary living.
                         </p>
-                        <p className="text-[1.05rem] font-light leading-[1.8] text-[var(--text-secondary)] max-w-[550px] mb-8" style={{ paddingLeft: '8%' }}>
+                        <p className="text-[1.15rem] md:text-[1.25rem] font-light leading-[1.8] text-[var(--text-secondary)] max-w-[620px] mb-10" style={{ paddingLeft: '8%' }}>
                             An important aspect of an architectural firm is effective management, which ensures project efficiency, regulatory compliance, and seamless coordination with clients and authorities. This includes managing design processes, securing permits, and maintaining clear communication throughout a project’s lifecycle. Strong management enables firms to deliver high-quality architecture on time and within budget, reinforcing their reputation and sustainability.
                         </p>
-                        <Link href="/contact" className="nav-link" style={{ marginLeft: '8%', fontSize: '0.9rem', paddingBottom: '2px', borderBottom: '1px solid var(--accent-maroon)', letterSpacing: '0.15em' }}>
+                        <Link href="/contact" className="nav-link" style={{ marginLeft: '8%', fontSize: '1.05rem', paddingBottom: '3px', borderBottom: '1px solid var(--accent-maroon)', letterSpacing: '0.15em' }}>
                             WORK WITH US
                         </Link>
                     </div>
