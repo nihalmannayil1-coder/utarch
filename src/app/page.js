@@ -8,6 +8,7 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion, useScroll, useTransform } from "framer-motion";
 import HeroSlider from "@/components/HeroSlider";
+import SplitType from "split-type";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -67,18 +68,85 @@ export default function Home() {
             gsap.set('.preloader', { display: 'none' });
         }
 
-        // About Section Scroll Animation
-        gsap.from('.about-content > *', {
-            y: 50,
-            opacity: 0,
-            duration: 1,
-            stagger: 0.15,
-            ease: 'power3.out',
-            scrollTrigger: {
-                trigger: '.about-section',
-                start: 'top 80%',
+        // About Section Scroll Animation (Premium Staggered Text Reveal)
+        const headingElement = document.querySelector('.about-heading');
+        let headingSplit = null;
+
+        if (headingElement) {
+            headingSplit = new SplitType(headingElement, { types: 'lines', lineClass: 'about-heading-line-parent' });
+            
+            // Wrap each line in an overflow-hidden parent to create the mask for y: 100% -> y: 0% reveal!
+            headingSplit.lines.forEach(line => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'about-heading-line-wrapper';
+                wrapper.style.overflow = 'hidden';
+                wrapper.style.display = 'block';
+                line.parentNode.insertBefore(wrapper, line);
+                wrapper.appendChild(line);
+            });
+
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            
+            const aboutTimeline = gsap.timeline({
+                scrollTrigger: {
+                    trigger: '.about-section',
+                    start: 'top 75%', // triggers when 25-30% of the section enters the viewport
+                    once: true, // animate only once on first view
+                }
+            });
+
+            if (prefersReducedMotion) {
+                gsap.set('.about-subhead', { opacity: 1 });
+                gsap.set(headingSplit.lines, { opacity: 1, yPercent: 0 });
+                gsap.set('.about-briefing', { opacity: 1, y: 0 });
+                gsap.set('.about-cta', { opacity: 1, y: 0 });
+                gsap.set('.about-cta-underline', { width: '100%' });
+            } else {
+                // Set initial states to prevent flash of unstyled content
+                gsap.set('.about-subhead', { opacity: 0, y: 15 });
+                gsap.set(headingSplit.lines, { opacity: 0, yPercent: 100 });
+                gsap.set('.about-briefing', { opacity: 0, y: 25 });
+                gsap.set('.about-cta', { opacity: 0, y: 15 });
+                gsap.set('.about-cta-underline', { width: '0%' });
+
+                aboutTimeline
+                    // 1. Subhead reveal
+                    .to('.about-subhead', { 
+                        opacity: 1, 
+                        y: 0, 
+                        duration: 0.6, 
+                        ease: 'power2.out' 
+                    })
+                    // 2. Heading line-by-line reveal
+                    .to(headingSplit.lines, {
+                        opacity: 1,
+                        yPercent: 0,
+                        duration: 0.9,
+                        stagger: 0.2, // 150-250ms stagger
+                        ease: 'power3.out'
+                    }, "-=0.3")
+                    // 3. Paragraph content fade-up
+                    .to('.about-briefing', {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.8,
+                        ease: 'power2.out'
+                    }, "-=0.5")
+                    // 4. CTA button fade-up
+                    .to('.about-cta', {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.5,
+                        ease: 'power2.out'
+                    }, "-=0.3")
+                    // 5. Underline grows left to right
+                    .to('.about-cta-underline', {
+                        width: '100%',
+                        duration: 0.5,
+                        ease: 'power2.out'
+                    }, "-=0.1");
             }
-        });
+        }
 
 
         // Video Scale Animation - Responsive
@@ -190,15 +258,16 @@ export default function Home() {
                  {/* About Section */}
                 <section id="about" className="about-section w-full py-24 md:py-[15vh] bg-transparent flex justify-center items-center overflow-hidden relative" style={{ paddingLeft: '8vw', paddingRight: '8vw' }}>
                     <div className="about-content w-full md:w-[85%] max-w-[1100px] flex flex-col justify-center items-start text-left z-10">
-                        <span className="text-[1.15rem] md:text-[1.35rem] tracking-[0.25em] text-[var(--text-secondary)] font-medium mb-8" style={{ textTransform: 'lowercase' }}>who are we ?</span>
-                        <p className="text-[2rem] md:text-[3rem] font-light leading-tight text-[var(--text-primary)] mb-10 uppercase tracking-[0.02em]">
+                        <span className="about-subhead text-[1.15rem] md:text-[1.35rem] tracking-[0.25em] text-[var(--text-secondary)] font-medium mb-8" style={{ textTransform: 'lowercase' }}>who are we ?</span>
+                        <p className="about-heading text-[2rem] md:text-[3rem] font-light leading-tight text-[var(--text-primary)] mb-10 uppercase tracking-[0.02em]">
                             Sculpting spaces that engage the senses and redefine contemporary living.
                         </p>
-                        <p className="text-[1.25rem] md:text-[1.38rem] font-light leading-[1.8] text-[var(--text-secondary)] max-w-[950px] mb-12" style={{ paddingLeft: '6%' }}>
+                        <p className="about-briefing text-[1.25rem] md:text-[1.38rem] font-light leading-[1.8] text-[var(--text-secondary)] max-w-[950px] mb-12" style={{ paddingLeft: '6%' }}>
                             An important aspect of an architectural firm is effective management, which ensures project efficiency, regulatory compliance, and seamless coordination with clients and authorities. This includes managing design processes, securing permits, and maintaining clear communication throughout a project’s lifecycle. Strong management enables firms to deliver high-quality architecture on time and within budget, reinforcing their reputation and sustainability.
                         </p>
-                        <Link href="/contact" className="nav-link" style={{ marginLeft: '6%', fontSize: '1.15rem', paddingBottom: '4px', borderBottom: '1px solid var(--accent-maroon)', letterSpacing: '0.15em' }}>
-                            WORK WITH US
+                        <Link href="/contact" className="nav-link about-cta flex flex-col relative" style={{ marginLeft: '6%', fontSize: '1.15rem', paddingBottom: '4px', letterSpacing: '0.15em', textDecoration: 'none' }}>
+                            <span>WORK WITH US</span>
+                            <span className="about-cta-underline absolute bottom-0 left-0 w-0 h-[1px] bg-[var(--accent-maroon)]"></span>
                         </Link>
                     </div>
                 </section>
