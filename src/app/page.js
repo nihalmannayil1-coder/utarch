@@ -16,7 +16,7 @@ export default function Home() {
     const container = useRef(null);
     const preloaderRef = useRef(null);
 
-    const sectionRef = useRef(null);
+    const gridRef = useRef(null);
     const targetX = useRef(-1000);
     const targetY = useRef(-1000);
     const currentX = useRef(-1000);
@@ -35,9 +35,9 @@ export default function Home() {
                 currentY.current += (targetY.current - currentY.current) * lerpFactor;
             }
 
-            if (sectionRef.current) {
-                sectionRef.current.style.setProperty('--mouse-x', `${currentX.current}px`);
-                sectionRef.current.style.setProperty('--mouse-y', `${currentY.current}px`);
+            if (gridRef.current) {
+                gridRef.current.style.setProperty('--mouse-x', `${currentX.current}px`);
+                gridRef.current.style.setProperty('--mouse-y', `${currentY.current}px`);
             }
 
             rafId.current = requestAnimationFrame(updatePhysics);
@@ -53,16 +53,16 @@ export default function Home() {
     }, []);
 
     const handleMouseMove = (e) => {
-        if (!sectionRef.current) return;
-        const rect = sectionRef.current.getBoundingClientRect();
+        if (!gridRef.current) return;
+        const rect = gridRef.current.getBoundingClientRect();
         targetX.current = e.clientX - rect.left;
         targetY.current = e.clientY - rect.top;
     };
 
     const handleMouseEnter = (e) => {
         setIsHovering(true);
-        if (!sectionRef.current) return;
-        const rect = sectionRef.current.getBoundingClientRect();
+        if (!gridRef.current) return;
+        const rect = gridRef.current.getBoundingClientRect();
         const startX = e.clientX - rect.left;
         const startY = e.clientY - rect.top;
         targetX.current = startX;
@@ -363,7 +363,6 @@ export default function Home() {
                   {/* About Section */}
                 <section 
                     id="about" 
-                    ref={sectionRef}
                     className={`about-section w-full py-24 md:py-[15vh] bg-transparent flex justify-center items-center overflow-hidden relative ${isHovering ? "is-hovering" : ""}`} 
                     style={{ paddingLeft: '8vw', paddingRight: '8vw' }}
                     onMouseMove={handleMouseMove}
@@ -371,7 +370,7 @@ export default function Home() {
                     onMouseLeave={() => setIsHovering(false)}
                 >
                     <div className="about-content w-full md:w-[85%] max-w-[1100px] flex flex-col justify-center items-start text-left z-10">
-                        <div className="about-layers-grid w-full">
+                        <div className="about-layers-grid w-full relative" ref={gridRef}>
                             {/* Layer 1: Visible outside the lens */}
                             <div className="about-layer-1 flex flex-col justify-center items-start text-left w-full">
                                 <span className="about-subhead text-[1.15rem] md:text-[1.35rem] tracking-[0.25em] text-[var(--text-secondary)] font-medium mb-8" style={{ textTransform: 'lowercase' }}>who are we ?</span>
@@ -393,6 +392,9 @@ export default function Home() {
                                     We are architects, planners, and problem-solvers united by a passion for shaping exceptional environments. By combining technical expertise with visionary thinking, we craft spaces that respond to contemporary needs while creating lasting value for people, businesses, and communities.
                                 </p>
                             </div>
+
+                            {/* Glass Lens Cursor Follower */}
+                            <div className="about-glass-lens"></div>
                         </div>
 
                         <Link href="/contact" className="nav-link about-cta flex flex-col relative" style={{ marginLeft: '6%', fontSize: '1.15rem', paddingBottom: '4px', letterSpacing: '0.15em', textDecoration: 'none' }}>
@@ -400,9 +402,6 @@ export default function Home() {
                             <span className="about-cta-underline absolute bottom-0 left-0 w-0 h-[1px] bg-[var(--accent-maroon)]"></span>
                         </Link>
                     </div>
-
-                    {/* Glass Lens Cursor Follower */}
-                    <div className="about-glass-lens"></div>
                 </section>
 
                 <section id="vision" className="video-section h-auto md:h-screen w-full bg-transparent flex flex-col md:flex-row items-center justify-between overflow-hidden relative py-20 md:py-0" style={{ paddingLeft: '8vw', paddingRight: '8vw' }}>
