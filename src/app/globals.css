@@ -439,3 +439,77 @@ h1, h2, h3, h4 {
         font-size: clamp(2.2rem, 9vw, 6rem);
     }
 }
+
+/* --- About Section Hover Transition --- */
+.about-section {
+    cursor: pointer;
+}
+
+.about-subhead-wrapper {
+    display: inline-flex;
+    align-items: center;
+}
+
+.about-grid-container {
+    display: grid;
+    position: relative;
+    width: 100%;
+}
+
+.about-grid-inline {
+    display: inline-grid;
+    position: relative;
+}
+
+.about-grid-cell {
+    grid-area: 1 / 1 / 2 / 2;
+    transition: transform 0.75s cubic-bezier(0.65, 0, 0.35, 1),
+                opacity 0.75s cubic-bezier(0.65, 0, 0.35, 1),
+                filter 0.75s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* State A (Visible by default) */
+.about-state-a {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+    pointer-events: auto;
+}
+
+/* State A transitions out on hover */
+.about-section:hover .about-state-a {
+    opacity: 0;
+    transform: translateY(-25px);
+    filter: blur(4px);
+    pointer-events: none;
+}
+
+/* State B (Hidden by default) */
+.about-state-b {
+    opacity: 0;
+    transform: translateY(25px);
+    filter: blur(8px);
+    pointer-events: none;
+}
+
+/* State B transitions in on hover */
+.about-section:hover .about-state-b {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+    pointer-events: auto;
+}
+
+/* Accent Line Animation */
+.about-accent-line {
+    display: inline-block;
+    height: 1px;
+    background-color: var(--accent-maroon);
+    width: 32px;
+    transition: width 0.75s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.about-section:hover .about-accent-line {
+    width: 64px;
+}
+

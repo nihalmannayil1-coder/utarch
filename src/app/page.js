@@ -307,13 +307,42 @@ export default function Home() {
                  {/* About Section */}
                 <section id="about" className="about-section w-full py-24 md:py-[15vh] bg-transparent flex justify-center items-center overflow-hidden relative" style={{ paddingLeft: '8vw', paddingRight: '8vw' }}>
                     <div className="about-content w-full md:w-[85%] max-w-[1100px] flex flex-col justify-center items-start text-left z-10">
-                        <span className="about-subhead text-[1.15rem] md:text-[1.35rem] tracking-[0.25em] text-[var(--text-secondary)] font-medium mb-8" style={{ textTransform: 'lowercase' }}>who are we ?</span>
-                        <p className="about-heading text-[2rem] md:text-[3rem] font-light leading-tight text-[var(--text-primary)] mb-10 uppercase tracking-[0.02em]">
-                            Transforming visionary ideas into extraordinary spaces.
-                        </p>
-                        <p className="about-briefing text-[1.25rem] md:text-[1.38rem] font-light leading-[1.8] text-[var(--text-secondary)] max-w-[950px] mb-12" style={{ paddingLeft: '6%' }}>
-                            We believe architecture is more than the creation of buildings—it is the art of shaping experiences. Through thoughtful design, sustainable practices, and a passion for excellence, we craft spaces that inspire connection, enhance everyday life, and stand as lasting expressions of our clients&apos; aspirations.
-                        </p>
+                        {/* Subhead with Accent Line */}
+                        <div className="about-subhead-wrapper flex items-center gap-4 mb-8">
+                            <div className="about-grid-inline">
+                                <span className="about-grid-cell about-state-a about-subhead text-[1.15rem] md:text-[1.35rem] tracking-[0.25em] text-[var(--text-secondary)] font-medium m-0" style={{ textTransform: 'lowercase' }}>who are we ?</span>
+                                <span className="about-grid-cell about-state-b about-subhead-b text-[1.15rem] md:text-[1.35rem] tracking-[0.25em] text-[var(--text-secondary)] font-medium m-0" style={{ textTransform: 'lowercase' }}>what are we ?</span>
+                            </div>
+                            <span className="about-accent-line"></span>
+                        </div>
+
+                        {/* Heading */}
+                        <div className="about-grid-container w-full mb-10">
+                            <div className="about-grid-cell about-state-a">
+                                <p className="about-heading text-[2rem] md:text-[3rem] font-light leading-tight text-[var(--text-primary)] m-0 uppercase tracking-[0.02em]">
+                                    Transforming visionary ideas into extraordinary spaces.
+                                </p>
+                            </div>
+                            <div className="about-grid-cell about-state-b">
+                                <p className="about-heading-b text-[2rem] md:text-[3rem] font-light leading-tight text-[var(--text-primary)] m-0 uppercase tracking-[0.02em]">
+                                    A Creative Force Driven By Design, Precision, And Purpose.
+                                </p>
+                            </div>
+                        </div>
+
+                        {/* Briefing */}
+                        <div className="about-grid-container w-full mb-12" style={{ paddingLeft: '6%' }}>
+                            <div className="about-grid-cell about-state-a">
+                                <p className="about-briefing text-[1.25rem] md:text-[1.38rem] font-light leading-[1.8] text-[var(--text-secondary)] max-w-[950px] m-0">
+                                    We believe architecture is more than the creation of buildings—it is the art of shaping experiences. Through thoughtful design, sustainable practices, and a passion for excellence, we craft spaces that inspire connection, enhance everyday life, and stand as lasting expressions of our clients&apos; aspirations.
+                                </p>
+                            </div>
+                            <div className="about-grid-cell about-state-b">
+                                <p className="about-briefing-b text-[1.25rem] md:text-[1.38rem] font-light leading-[1.8] text-[var(--text-secondary)] max-w-[950px] m-0">
+                                    We are architects, planners, and problem-solvers united by a passion for shaping exceptional environments. By combining technical expertise with visionary thinking, we craft spaces that respond to contemporary needs while creating lasting value for people, businesses, and communities.
+                                </p>
+                            </div>
+                        </div>
                         <Link href="/contact" className="nav-link about-cta flex flex-col relative" style={{ marginLeft: '6%', fontSize: '1.15rem', paddingBottom: '4px', letterSpacing: '0.15em', textDecoration: 'none' }}>
                             <span>WORK WITH US</span>
                             <span className="about-cta-underline absolute bottom-0 left-0 w-0 h-[1px] bg-[var(--accent-maroon)]"></span>
