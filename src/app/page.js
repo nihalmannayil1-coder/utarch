@@ -16,6 +16,62 @@ export default function Home() {
     const container = useRef(null);
     const preloaderRef = useRef(null);
 
+    const sectionRef = useRef(null);
+    const targetX = useRef(-1000);
+    const targetY = useRef(-1000);
+    const currentX = useRef(-1000);
+    const currentY = useRef(-1000);
+    const rafId = useRef(null);
+    const [isHovering, setIsHovering] = useState(false);
+
+    useEffect(() => {
+        const updatePhysics = () => {
+            const lerpFactor = 0.085;
+            if (currentX.current === -1000) {
+                currentX.current = targetX.current;
+                currentY.current = targetY.current;
+            } else {
+                currentX.current += (targetX.current - currentX.current) * lerpFactor;
+                currentY.current += (targetY.current - currentY.current) * lerpFactor;
+            }
+
+            if (sectionRef.current) {
+                sectionRef.current.style.setProperty('--mouse-x', `${currentX.current}px`);
+                sectionRef.current.style.setProperty('--mouse-y', `${currentY.current}px`);
+            }
+
+            rafId.current = requestAnimationFrame(updatePhysics);
+        };
+
+        rafId.current = requestAnimationFrame(updatePhysics);
+
+        return () => {
+            if (rafId.current) {
+                cancelAnimationFrame(rafId.current);
+            }
+        };
+    }, []);
+
+    const handleMouseMove = (e) => {
+        if (!sectionRef.current) return;
+        const rect = sectionRef.current.getBoundingClientRect();
+        targetX.current = e.clientX - rect.left;
+        targetY.current = e.clientY - rect.top;
+    };
+
+    const handleMouseEnter = (e) => {
+        setIsHovering(true);
+        if (!sectionRef.current) return;
+        const rect = sectionRef.current.getBoundingClientRect();
+        const startX = e.clientX - rect.left;
+        const startY = e.clientY - rect.top;
+        targetX.current = startX;
+        targetY.current = startY;
+        currentX.current = startX;
+        currentY.current = startY;
+    };
+
+
     const { scrollYProgress } = useScroll();
     const [isScrolled, setIsScrolled] = useState(false);
     const [isInitialLoad, setIsInitialLoad] = useState(true);
@@ -304,50 +360,49 @@ export default function Home() {
                     <HeroSlider />
                 </section>
 
-                 {/* About Section */}
-                <section id="about" className="about-section w-full py-24 md:py-[15vh] bg-transparent flex justify-center items-center overflow-hidden relative" style={{ paddingLeft: '8vw', paddingRight: '8vw' }}>
+                  {/* About Section */}
+                <section 
+                    id="about" 
+                    ref={sectionRef}
+                    className={`about-section w-full py-24 md:py-[15vh] bg-transparent flex justify-center items-center overflow-hidden relative ${isHovering ? "is-hovering" : ""}`} 
+                    style={{ paddingLeft: '8vw', paddingRight: '8vw' }}
+                    onMouseMove={handleMouseMove}
+                    onMouseEnter={handleMouseEnter}
+                    onMouseLeave={() => setIsHovering(false)}
+                >
                     <div className="about-content w-full md:w-[85%] max-w-[1100px] flex flex-col justify-center items-start text-left z-10">
-                        {/* Subhead with Accent Line */}
-                        <div className="about-subhead-wrapper flex items-center gap-4 mb-8">
-                            <div className="about-grid-inline">
-                                <span className="about-grid-cell about-state-a about-subhead text-[1.15rem] md:text-[1.35rem] tracking-[0.25em] text-[var(--text-secondary)] font-medium m-0" style={{ textTransform: 'lowercase' }}>who are we ?</span>
-                                <span className="about-grid-cell about-state-b about-subhead-b text-[1.15rem] md:text-[1.35rem] tracking-[0.25em] text-[var(--text-secondary)] font-medium m-0" style={{ textTransform: 'lowercase' }}>what are we ?</span>
-                            </div>
-                            <span className="about-accent-line"></span>
-                        </div>
-
-                        {/* Heading */}
-                        <div className="about-grid-container w-full mb-10">
-                            <div className="about-grid-cell about-state-a">
-                                <p className="about-heading text-[2rem] md:text-[3rem] font-light leading-tight text-[var(--text-primary)] m-0 uppercase tracking-[0.02em]">
+                        <div className="about-layers-grid w-full">
+                            {/* Layer 1: Visible outside the lens */}
+                            <div className="about-layer-1 flex flex-col justify-center items-start text-left w-full">
+                                <span className="about-subhead text-[1.15rem] md:text-[1.35rem] tracking-[0.25em] text-[var(--text-secondary)] font-medium mb-8" style={{ textTransform: 'lowercase' }}>who are we ?</span>
+                                <p className="about-heading text-[2rem] md:text-[3rem] font-light leading-tight text-[var(--text-primary)] mb-10 uppercase tracking-[0.02em]">
                                     Transforming visionary ideas into extraordinary spaces.
                                 </p>
-                            </div>
-                            <div className="about-grid-cell about-state-b">
-                                <p className="about-heading-b text-[2rem] md:text-[3rem] font-light leading-tight text-[var(--text-primary)] m-0 uppercase tracking-[0.02em]">
-                                    A Creative Force Driven By Design, Precision, And Purpose.
-                                </p>
-                            </div>
-                        </div>
-
-                        {/* Briefing */}
-                        <div className="about-grid-container w-full mb-12" style={{ paddingLeft: '6%' }}>
-                            <div className="about-grid-cell about-state-a">
-                                <p className="about-briefing text-[1.25rem] md:text-[1.38rem] font-light leading-[1.8] text-[var(--text-secondary)] max-w-[950px] m-0">
+                                <p className="about-briefing text-[1.25rem] md:text-[1.38rem] font-light leading-[1.8] text-[var(--text-secondary)] max-w-[950px] mb-12" style={{ paddingLeft: '6%' }}>
                                     We believe architecture is more than the creation of buildings—it is the art of shaping experiences. Through thoughtful design, sustainable practices, and a passion for excellence, we craft spaces that inspire connection, enhance everyday life, and stand as lasting expressions of our clients&apos; aspirations.
                                 </p>
                             </div>
-                            <div className="about-grid-cell about-state-b">
-                                <p className="about-briefing-b text-[1.25rem] md:text-[1.38rem] font-light leading-[1.8] text-[var(--text-secondary)] max-w-[950px] m-0">
+
+                            {/* Layer 2: Visible inside the lens */}
+                            <div className="about-layer-2 flex flex-col justify-center items-start text-left w-full">
+                                <span className="about-subhead-b text-[1.15rem] md:text-[1.35rem] tracking-[0.25em] text-[var(--text-secondary)] font-medium mb-8" style={{ textTransform: 'lowercase' }}>what are we ?</span>
+                                <p className="about-heading-b text-[2rem] md:text-[3rem] font-light leading-tight text-[var(--text-primary)] mb-10 uppercase tracking-[0.02em]">
+                                    A Creative Force Driven By Design, Precision, And Purpose.
+                                </p>
+                                <p className="about-briefing-b text-[1.25rem] md:text-[1.38rem] font-light leading-[1.8] text-[var(--text-secondary)] max-w-[950px] mb-12" style={{ paddingLeft: '6%' }}>
                                     We are architects, planners, and problem-solvers united by a passion for shaping exceptional environments. By combining technical expertise with visionary thinking, we craft spaces that respond to contemporary needs while creating lasting value for people, businesses, and communities.
                                 </p>
                             </div>
                         </div>
+
                         <Link href="/contact" className="nav-link about-cta flex flex-col relative" style={{ marginLeft: '6%', fontSize: '1.15rem', paddingBottom: '4px', letterSpacing: '0.15em', textDecoration: 'none' }}>
                             <span>WORK WITH US</span>
                             <span className="about-cta-underline absolute bottom-0 left-0 w-0 h-[1px] bg-[var(--accent-maroon)]"></span>
                         </Link>
                     </div>
+
+                    {/* Glass Lens Cursor Follower */}
+                    <div className="about-glass-lens"></div>
                 </section>
 
                 <section id="vision" className="video-section h-auto md:h-screen w-full bg-transparent flex flex-col md:flex-row items-center justify-between overflow-hidden relative py-20 md:py-0" style={{ paddingLeft: '8vw', paddingRight: '8vw' }}>
