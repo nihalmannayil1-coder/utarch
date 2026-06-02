@@ -148,6 +148,49 @@ export default function Home() {
             }
         }
 
+        // Vision Section Scroll Animation (Premium Staggered Text Reveal)
+        const visionHeadingElement = document.querySelector('.vision-heading');
+        let visionHeadingSplit = null;
+
+        if (visionHeadingElement) {
+            visionHeadingSplit = new SplitType(visionHeadingElement, { types: 'lines', lineClass: 'vision-heading-line-parent' });
+            
+            // Wrap each line in an overflow-hidden parent to create the mask for y: 100% -> y: 0% reveal!
+            visionHeadingSplit.lines.forEach(line => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'vision-heading-line-wrapper';
+                wrapper.style.overflow = 'hidden';
+                wrapper.style.display = 'block';
+                line.parentNode.insertBefore(wrapper, line);
+                wrapper.appendChild(line);
+            });
+
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            
+            const visionTimeline = gsap.timeline({
+                scrollTrigger: {
+                    trigger: '.video-section',
+                    start: 'top 75%', // triggers when 25-30% of the section enters the viewport
+                    once: true, // animate only once on first view
+                }
+            });
+
+            if (prefersReducedMotion) {
+                gsap.set(visionHeadingSplit.lines, { opacity: 1, yPercent: 0 });
+            } else {
+                // Set initial states to prevent flash of unstyled content
+                gsap.set(visionHeadingSplit.lines, { opacity: 0, yPercent: 100 });
+
+                visionTimeline.to(visionHeadingSplit.lines, {
+                    opacity: 1,
+                    yPercent: 0,
+                    duration: 0.9,
+                    stagger: 0.2, // sequential line reveal
+                    ease: 'power3.out'
+                });
+            }
+        }
+
 
         // Video Scale Animation - Responsive
         let mm = gsap.matchMedia();
@@ -194,6 +237,12 @@ export default function Home() {
                 toggleActions: 'play none none reverse'
             }
         });
+
+        // Cleanup split-type instances on unmount/refresh
+        return () => {
+            if (headingSplit) headingSplit.revert();
+            if (visionHeadingSplit) visionHeadingSplit.revert();
+        };
 
         // Ensure all ScrollTrigger coordinates are recalculated after React hydration/rendering
         setTimeout(() => {
@@ -276,7 +325,7 @@ export default function Home() {
                     
                     {/* Left Text */}
                     <div className="w-full md:w-[32%] flex flex-col justify-center items-start z-10 text-left">
-                        <h2 className="text-[clamp(1.5rem,2.2vw,3rem)] font-normal leading-[1.2] m-0 text-[var(--text-primary)]">
+                        <h2 className="vision-heading text-[clamp(1.5rem,2.2vw,3rem)] font-normal leading-[1.2] m-0 text-[var(--text-primary)]">
                             Where plans become<br className="hidden md:block"/>landmarks.
                         </h2>
                     </div>
