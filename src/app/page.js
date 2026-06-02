@@ -309,10 +309,10 @@ export default function Home() {
                     <div className="about-content w-full md:w-[85%] max-w-[1100px] flex flex-col justify-center items-start text-left z-10">
                         <span className="about-subhead text-[1.15rem] md:text-[1.35rem] tracking-[0.25em] text-[var(--text-secondary)] font-medium mb-8" style={{ textTransform: 'lowercase' }}>who are we ?</span>
                         <p className="about-heading text-[2rem] md:text-[3rem] font-light leading-tight text-[var(--text-primary)] mb-10 uppercase tracking-[0.02em]">
-                            Sculpting spaces that engage the senses and redefine contemporary living.
+                            Transforming visionary ideas into extraordinary spaces.
                         </p>
                         <p className="about-briefing text-[1.25rem] md:text-[1.38rem] font-light leading-[1.8] text-[var(--text-secondary)] max-w-[950px] mb-12" style={{ paddingLeft: '6%' }}>
-                            An important aspect of an architectural firm is effective management, which ensures project efficiency, regulatory compliance, and seamless coordination with clients and authorities. This includes managing design processes, securing permits, and maintaining clear communication throughout a project’s lifecycle. Strong management enables firms to deliver high-quality architecture on time and within budget, reinforcing their reputation and sustainability.
+                            We believe architecture is more than the creation of buildings—it is the art of shaping experiences. Through thoughtful design, sustainable practices, and a passion for excellence, we craft spaces that inspire connection, enhance everyday life, and stand as lasting expressions of our clients&apos; aspirations.
                         </p>
                         <Link href="/contact" className="nav-link about-cta flex flex-col relative" style={{ marginLeft: '6%', fontSize: '1.15rem', paddingBottom: '4px', letterSpacing: '0.15em', textDecoration: 'none' }}>
                             <span>WORK WITH US</span>
@@ -349,7 +349,7 @@ export default function Home() {
                 {/* Footer */}
                 <footer className="footer">
                     <Link href="/contact" style={{ textDecoration: 'none' }}>
-                        <h2 className="footer-title">Let's Build.</h2>
+                        <h2 className="footer-title">Let&apos;s Build.</h2>
                     </Link>
                     <a href="mailto:urbantroparchitects@gmail.com" className="footer-email">
                         urbantroparchitects@gmail.com
