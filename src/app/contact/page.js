@@ -70,7 +70,7 @@ export default function Contact() {
                     <Link href="/#hero" className="nav-link">Home</Link>
                     <Link href="/#about" className="nav-link">About</Link>
                     <Link href="/projects" className="nav-link">Projects</Link>
-
+                    <Link href="/services" className="nav-link">Services</Link>
                     <Link href="/contact" className="nav-link">Contacts</Link>
                 </div>
             </motion.nav>
