@@ -439,3 +439,75 @@ h1, h2, h3, h4 {
         font-size: clamp(2.2rem, 9vw, 6rem);
     }
 }
+
+/* --- About Section Fluid Glass Lens Cursor Reveal --- */
+.about-layers-grid {
+    display: grid;
+    position: relative;
+    width: 100%;
+}
+
+.about-layer-1 {
+    grid-area: 1 / 1 / 2 / 2;
+    transition: opacity 0.4s ease;
+}
+
+.about-layer-2 {
+    grid-area: 1 / 1 / 2 / 2;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Glass Lens Cursor Follower */
+.about-glass-lens {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 20;
+    opacity: 0;
+    transform: translate(calc(var(--mouse-x, -500px) - 140px), calc(var(--mouse-y, -500px) - 140px));
+    transition: opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    
+    /* Liquid glass design */
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(144, 26, 23, 0.15); /* maroon theme */
+    box-shadow: 
+      0 15px 35px -10px rgba(144, 26, 23, 0.12),
+      inset 0 0 20px rgba(255, 255, 255, 0.25),
+      inset 0 0 5px rgba(144, 26, 23, 0.08);
+    backdrop-filter: brightness(1.03) contrast(1.02);
+    -webkit-backdrop-filter: brightness(1.03) contrast(1.02);
+}
+
+.about-section .about-cta {
+    cursor: pointer;
+}
+
+/* Hover-only reveal mask interactions */
+@media (hover: hover) {
+    .about-section {
+        cursor: none;
+    }
+    
+    .about-section.is-hovering .about-layer-1 {
+        mask-image: radial-gradient(circle 140px at var(--mouse-x, -500px) var(--mouse-y, -500px), transparent 0%, transparent 60%, #000 78%);
+        -webkit-mask-image: radial-gradient(circle 140px at var(--mouse-x, -500px) var(--mouse-y, -500px), transparent 0%, transparent 60%, #000 78%);
+    }
+
+    .about-section.is-hovering .about-layer-2 {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+        mask-image: radial-gradient(circle 140px at var(--mouse-x, -500px) var(--mouse-y, -500px), #000 0%, #000 60%, transparent 78%);
+        -webkit-mask-image: radial-gradient(circle 140px at var(--mouse-x, -500px) var(--mouse-y, -500px), #000 0%, #000 60%, transparent 78%);
+    }
+    
+    .about-section.is-hovering .about-glass-lens {
+        opacity: 1;
+    }
+}
+
+
