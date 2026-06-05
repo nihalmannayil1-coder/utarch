@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
 
 const projectData = [
     {
@@ -56,8 +57,8 @@ export default function HeroSlider() {
                 position: "relative", 
                 width: isMobile ? "94%" : "92%", 
                 maxWidth: "1400px",
-                height: isMobile ? "60vh" : "65vh", 
-                marginTop: isMobile ? "8vh" : "12vh", 
+                height: isMobile ? "75vh" : "75vh", 
+                marginTop: isMobile ? "2vh" : "8vh", 
                 overflow: "hidden", 
                 backgroundColor: "#FFFFFF", // serves as solid white lines between panels
                 display: "flex",
@@ -95,16 +96,13 @@ export default function HeroSlider() {
                         }}
                     >
                         {/* Ken Burns Breathing Image */}
-                        <motion.img
-                            src={project.img}
-                            alt={project.title}
+                        <motion.div
                             animate={kenBurnsAnimations[index].animate}
                             transition={kenBurnsAnimations[index].transition}
                             style={{
                                 position: "absolute",
                                 width: "100%",
                                 height: "100%",
-                                objectFit: "cover",
                                 transition: "filter 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)",
                                 filter: isHovered 
                                     ? "blur(0px) brightness(1.05)" 
@@ -112,7 +110,16 @@ export default function HeroSlider() {
                                         ? "blur(2px) brightness(0.6)" 
                                         : "blur(0px) brightness(0.9)"
                             }}
-                        />
+                        >
+                            <Image 
+                                src={project.img} 
+                                alt={project.title} 
+                                fill 
+                                priority={index === 0} 
+                                sizes="(max-width: 768px) 100vw, 33vw"
+                                style={{ objectFit: "cover" }} 
+                            />
+                        </motion.div>
 
                         {/* Interactive Frost/Shadow Overlay */}
                         <div

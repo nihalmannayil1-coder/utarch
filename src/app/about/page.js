@@ -8,6 +8,7 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion, AnimatePresence } from "framer-motion";
 import SplitType from "split-type";
+import Navbar from "@/components/Navbar";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -108,32 +109,8 @@ export default function AboutPage() {
             {/* Background Noise */}
             <div className="noise-overlay"></div>
 
-            {/* Floating Navigation */}
-            <motion.nav 
-                className={`navbar ${isScrolled ? "navbar-scrolled" : ""}`}
-                initial={{ x: "-150vw", opacity: 0 }}
-                animate={{ 
-                    x: "-50%", 
-                    opacity: 1,
-                    y: 0,
-                    width: isMobile ? "92%" : "90%"
-                }}
-                transition={{ type: "spring", stiffness: 60, damping: 20, delay: 0.3 }}
-            >
-                <Link href="/#hero" style={{ textDecoration: 'none', color: 'inherit' }}>
-                    <div className="logo">
-                        <span className="logo-brand">urbantrop</span>
-                        <span className="logo-sub">architecture.</span>
-                    </div>
-                </Link>
-                <div className="nav-links">
-                    <Link href="/#hero" className="nav-link">Home</Link>
-                    <Link href="/about" className="nav-link">About</Link>
-                    <Link href="/projects" className="nav-link">Projects</Link>
-                    <Link href="/services" className="nav-link">Services</Link>
-                    <Link href="/contact" className="nav-link">Contacts</Link>
-                </div>
-            </motion.nav>
+            {/* Global Navbar */}
+            <Navbar />
 
             <main style={{ paddingTop: '18vh', paddingBottom: '5vh' }} className="px-4 md:px-[8vw] flex flex-col gap-20 md:gap-32 max-w-[1400px] mx-auto">
                 
@@ -161,10 +138,12 @@ export default function AboutPage() {
                 <section className="philosophy-section grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 md:gap-16 w-full items-center border-t border-[rgba(144,26,23,0.12)] pt-16">
                     <div className="flex justify-center lg:justify-start">
                         <div className="w-[260px] h-[260px] md:w-[320px] md:h-[320px] relative overflow-hidden flex items-center justify-center bg-transparent border border-[rgba(144,26,23,0.1)] rounded-full p-4">
-                            <img 
+                            <Image 
                                 src="/images/sketch.png" 
                                 alt="Architect sketch" 
-                                className="w-full h-full object-contain opacity-80 mix-blend-multiply" 
+                                fill
+                                sizes="(max-width: 768px) 260px, 320px"
+                                className="object-contain opacity-80 mix-blend-multiply p-4" 
                             />
                         </div>
                     </div>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { motion } from "framer-motion";
+import Navbar from "@/components/Navbar";
 
 export default function Contact() {
     const container = useRef(null);
@@ -48,32 +49,8 @@ export default function Contact() {
             {/* Background Noise */}
             <div className="noise-overlay"></div>
 
-            {/* Floating Navigation */}
-            <motion.nav 
-                className={`navbar ${isScrolled ? "navbar-scrolled" : ""}`}
-                initial={{ x: "-150vw", opacity: 0 }}
-                animate={{ 
-                    x: "-50%", 
-                    opacity: 1,
-                    y: 0,
-                    width: isMobile ? "92%" : "90%"
-                }}
-                transition={{ type: "spring", stiffness: 60, damping: 20, delay: 0.5 }}
-            >
-                <Link href="/#hero" style={{ textDecoration: 'none', color: 'inherit' }}>
-                    <div className="logo">
-                        <span className="logo-brand">urbantrop</span>
-                        <span className="logo-sub">architecture.</span>
-                    </div>
-                </Link>
-                <div className="nav-links">
-                    <Link href="/#hero" className="nav-link">Home</Link>
-                    <Link href="/about" className="nav-link">About</Link>
-                    <Link href="/projects" className="nav-link">Projects</Link>
-                    <Link href="/services" className="nav-link">Services</Link>
-                    <Link href="/contact" className="nav-link">Contacts</Link>
-                </div>
-            </motion.nav>
+            {/* Global Navbar */}
+            <Navbar />
 
             <main>
                 <section className="hero" style={{ flexDirection: 'column', justifyContent: 'center' }}>

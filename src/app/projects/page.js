@@ -6,7 +6,8 @@ import Image from "next/image";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import Navbar from "@/components/Navbar";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -97,32 +98,8 @@ export default function ProjectsPage() {
             {/* Background Noise */}
             <div className="noise-overlay"></div>
 
-            {/* Floating Navigation */}
-            <motion.nav 
-                className={`navbar ${isScrolled ? "navbar-scrolled" : ""}`}
-                initial={{ x: "-150vw", opacity: 0 }}
-                animate={{ 
-                    x: "-50%", 
-                    opacity: 1,
-                    y: 0,
-                    width: isMobile ? "92%" : "90%"
-                }}
-                transition={{ type: "spring", stiffness: 60, damping: 20, delay: 0.5 }}
-            >
-                <Link href="/#hero" style={{ textDecoration: 'none', color: 'inherit' }}>
-                    <div className="logo">
-                        <span className="logo-brand">urbantrop</span>
-                        <span className="logo-sub">architecture.</span>
-                    </div>
-                </Link>
-                <div className="nav-links">
-                    <Link href="/#hero" className="nav-link">Home</Link>
-                    <Link href="/about" className="nav-link">About</Link>
-                    <Link href="/projects" className="nav-link">Projects</Link>
-                    <Link href="/services" className="nav-link">Services</Link>
-                    <Link href="/contact" className="nav-link">Contacts</Link>
-                </div>
-            </motion.nav>
+            {/* Global Navbar */}
+            <Navbar />
 
             <main style={{ paddingTop: '15vh' }}>
                 {/* Hero / Header */}
@@ -135,7 +112,7 @@ export default function ProjectsPage() {
 
                 {/* Portfolio Sections */}
                 <div className="portfolio-container px-4 md:px-[5vw] pb-24 md:pb-[15vh] flex items-center">
-                    <div className="flex flex-col md:flex-row w-full gap-24 md:gap-[3vw] h-auto md:h-[65vh]">
+                    <div className="flex flex-col md:flex-row w-full gap-10 md:gap-[3vw] h-auto md:h-[65vh]">
                         {projects.map((project, index) => {
                             let alignClass = 'md:self-center';
                             if (index === 0) alignClass = 'md:self-end';
@@ -153,9 +130,7 @@ export default function ProjectsPage() {
                                 btn.style.left = `${x}px`;
                                 btn.style.top = `${y}px`;
                             }}>
-                                <img src={project.img} alt={project.title} style={{ 
-                                    width: '100%', 
-                                    height: '100%', 
+                                <Image src={project.img} alt={project.title} fill sizes="(max-width: 768px) 100vw, 25vw" style={{ 
                                     objectFit: 'cover',
                                     filter: 'brightness(0.9)',
                                     transition: 'filter 0.5s ease, transform 0.5s ease'

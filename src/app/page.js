@@ -8,6 +8,7 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion, useScroll, useTransform } from "framer-motion";
 import HeroSlider from "@/components/HeroSlider";
+import Navbar from "@/components/Navbar";
 import SplitType from "split-type";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -185,37 +186,8 @@ export default function Home() {
             {/* Background Noise */}
             <div className="noise-overlay"></div>
 
-            {/* Floating Navigation */}
-            <motion.nav 
-                className={`navbar ${isScrolled ? "navbar-scrolled" : ""}`}
-                initial={{ x: "-150vw", opacity: 0 }}
-                animate={{ 
-                    x: "-50%", 
-                    opacity: 1,
-                    y: 0,
-                    width: isMobile ? "92%" : "90%"
-                }}
-                transition={{ 
-                    x: { type: "spring", stiffness: 60, damping: 20, delay: isInitialLoad ? 2.2 : 0 },
-                    opacity: { delay: isInitialLoad ? 2.2 : 0 },
-                    y: { type: "spring", stiffness: 60, damping: 20 },
-                    width: { type: "spring", stiffness: 60, damping: 20 }
-                }}
-            >
-                <Link href="/#hero" style={{ textDecoration: 'none', color: 'inherit' }}>
-                    <div className="logo">
-                        <span className="logo-brand">urbantrop</span>
-                        <span className="logo-sub">architecture.</span>
-                    </div>
-                </Link>
-                <div className="nav-links">
-                    <Link href="/#hero" className="nav-link">Home</Link>
-                    <Link href="/about" className="nav-link">About</Link>
-                    <Link href="/projects" className="nav-link">Projects</Link>
-                    <Link href="/services" className="nav-link">Services</Link>
-                    <Link href="/contact" className="nav-link">Contacts</Link>
-                </div>
-            </motion.nav>
+            {/* Global Navbar */}
+            <Navbar />
 
             <main>
                 {/* Hero Section */}
@@ -223,23 +195,24 @@ export default function Home() {
                     <HeroSlider />
                 </section>
 
-                <section id="vision" className="video-section h-auto md:h-screen w-full bg-transparent flex flex-col md:flex-row items-center justify-between overflow-hidden relative py-20 md:py-0" style={{ paddingLeft: '8vw', paddingRight: '8vw' }}>
+                <section id="vision" className="video-section h-auto md:h-screen w-full bg-transparent flex flex-col md:flex-row items-center justify-between overflow-hidden relative py-16 md:py-0 gap-12 md:gap-0" style={{ paddingLeft: '8vw', paddingRight: '8vw' }}>
                     
                     {/* Left Text */}
-                    <div className="w-full md:w-[32%] flex flex-col justify-center items-start z-10 text-left">
-                        <h2 className="vision-heading text-[clamp(1.5rem,2.2vw,3rem)] font-normal leading-[1.2] m-0 text-[var(--text-primary)]">
+                    <div className="w-full md:w-[40%] flex flex-col justify-center items-start z-10 text-left">
+                        <h2 className="vision-heading text-[clamp(2rem,5vw,3.5rem)] font-normal leading-[1.2] m-0 text-[var(--text-primary)]">
                             Where plans become<br className="hidden md:block"/>landmarks.
                         </h2>
                     </div>
 
                     {/* Right Video Container */}
-                    <div className="w-full md:w-[65%] flex items-center justify-center md:justify-end relative z-10">
-                        <div className="video-wrapper w-[90vw] md:w-[30vw] h-[50vh] md:h-[40vh] rounded-[24px] overflow-hidden relative flex items-center justify-center">
+                    <div className="w-full md:w-[55%] flex items-center justify-center md:justify-end relative z-10">
+                        <div className="video-wrapper w-full md:w-[40vw] h-[45vh] md:h-[50vh] rounded-[24px] overflow-hidden relative flex items-center justify-center">
                             <video 
                                 autoPlay 
                                 muted 
                                 loop 
                                 playsInline
+                                preload="metadata"
                                 style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.9 }}
                             >
                                 <source src="/videos/showroom.mp4" type="video/mp4" />

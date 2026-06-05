@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
+import Navbar from "@/components/Navbar";
 
 export default async function CategoryPage({ params }) {
     const { category } = await params;
