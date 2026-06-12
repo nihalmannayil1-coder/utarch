@@ -27,12 +27,12 @@ export default function CanvasBackground() {
             const cx = width * -0.05; // Placed slightly off-screen bottom-left for dynamic sweeping arcs
             const cy = height * 1.05;
             const maxRadius = Math.max(width, height) * 1.5;
-            const step = isMobile ? 35 : 45; // Density of contour lines
+            const step = isMobile ? 70 : 85; // Lower density of contour lines for high performance
 
             // 1. Draw static survey ticks/coordinate crosshairs for architectural blueprint structure
-            ctx.strokeStyle = 'rgba(144, 26, 23, 0.06)';
+            ctx.strokeStyle = 'rgba(144, 26, 23, 0.05)';
             ctx.lineWidth = 0.8;
-            const tickSpacing = isMobile ? 180 : 300;
+            const tickSpacing = isMobile ? 220 : 350;
             for (let tx = tickSpacing; tx < width; tx += tickSpacing) {
                 for (let ty = tickSpacing; ty < height; ty += tickSpacing) {
                     ctx.beginPath();
@@ -66,7 +66,7 @@ export default function CanvasBackground() {
                 ctx.lineWidth = isIndexContour ? 1.1 : 0.65;
                 
                 ctx.beginPath();
-                const numPoints = isMobile ? 80 : 140; // Maintain performance while keeping curves ultra-smooth
+                const numPoints = isMobile ? 30 : 50; // Maintain high performance with optimized point count
                 
                 for (let i = 0; i <= numPoints; i++) {
                     const angle = (i / numPoints) * Math.PI * 0.5; // Only need to sweep from 0 to 90 degrees to cover bottom-left to top-right
@@ -128,7 +128,7 @@ export default function CanvasBackground() {
             ctx.beginPath();
             
             // Draw elegant sweep across the screen
-            const secPoints = isMobile ? 30 : 60;
+            const secPoints = isMobile ? 20 : 35;
             for (let i = 0; i <= secPoints; i++) {
                 const t = i / secPoints;
                 const x = t * width;

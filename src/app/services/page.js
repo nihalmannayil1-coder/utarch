@@ -11,6 +11,57 @@ import Navbar from "@/components/Navbar";
 
 gsap.registerPlugin(ScrollTrigger);
 
+// ScrollReveal helper component declared at module level to prevent re-creation during renders
+function ScrollRevealCard({ children, idx }) {
+    const [isVisible, setIsVisible] = useState(false);
+    const domRef = useRef();
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    setIsVisible(true);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.05 });
+        
+        const current = domRef.current;
+        if (current) {
+            observer.observe(current);
+        }
+        
+        return () => {
+            if (current) {
+                observer.unobserve(current);
+            }
+        };
+    }, []);
+
+    const staggerDelay = `${(idx % 3) * 120}ms`;
+
+    return (
+        <div
+            ref={domRef}
+            className={`service-card-reveal-container service-card-hover-wrapper ${isVisible ? 'service-card-active' : ''}`}
+            style={{
+                transitionDelay: isVisible ? staggerDelay : '0ms',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                padding: '2.5rem 2.8rem',
+                borderRadius: '20px',
+                border: '1px solid rgba(144,26,23,0.22)',
+                backgroundColor: '#FFFFFF',
+                boxShadow: '0 6px 30px rgba(144,26,23,0.07)',
+                minHeight: '520px',
+            }}
+        >
+            {children}
+        </div>
+    );
+}
+
 export default function ServicesPage() {
     const container = useRef(null);
     const [isMobile, setIsMobile] = useState(false);
@@ -39,8 +90,8 @@ export default function ServicesPage() {
             title: "Architecture + Interior + Landscape",
             desc: "A complete design solution for creating your ideal home, delivering thoughtful planning and expert development that seamlessly meets all your spatial and aesthetic requirements.",
             icon: (
-                <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-                    <Image src="/services-icons/Architecture-Interior-Landscape.png" alt="Architecture + Interior + Landscape" fill style={{ objectFit: 'contain', mixBlendMode: 'multiply' }} />
+                <div className="service-card-illustration-inner" style={{ position: 'relative', width: '100%', height: '100%' }}>
+                    <Image src="/services-icons/Architecture-Interior-Landscape.webp" alt="Architecture + Interior + Landscape" fill sizes="(max-width: 768px) 100vw, 340px" style={{ objectFit: 'contain', mixBlendMode: 'multiply' }} />
                 </div>
             )
         },
@@ -48,8 +99,8 @@ export default function ServicesPage() {
             title: "Architecture + Interior",
             desc: "We transform existing properties through tailored design solutions, offering exterior enhancements and complete interior makeovers from planning to completion.",
             icon: (
-                <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-                    <Image src="/services-icons/Architecture-Interior.png" alt="Architecture + Interior" fill style={{ objectFit: 'contain', mixBlendMode: 'multiply' }} />
+                <div className="service-card-illustration-inner" style={{ position: 'relative', width: '100%', height: '100%' }}>
+                    <Image src="/services-icons/Architecture-Interior.webp" alt="Architecture + Interior" fill sizes="(max-width: 768px) 100vw, 340px" style={{ objectFit: 'contain', mixBlendMode: 'multiply' }} />
                 </div>
             )
         },
@@ -57,8 +108,8 @@ export default function ServicesPage() {
             title: "Interior + Landscape + Facade",
             desc: "We seamlessly combine interior design, landscape planning, and facade enhancement to create beautiful, functional, and visually striking living spaces.",
             icon: (
-                <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-                    <Image src="/services-icons/Interior-Landscape-Facade.png" alt="Interior + Landscape + Facade" fill style={{ objectFit: 'contain', mixBlendMode: 'multiply' }} />
+                <div className="service-card-illustration-inner" style={{ position: 'relative', width: '100%', height: '100%' }}>
+                    <Image src="/services-icons/Interior-Landscape-Facade.webp" alt="Interior + Landscape + Facade" fill sizes="(max-width: 768px) 100vw, 340px" style={{ objectFit: 'contain', mixBlendMode: 'multiply' }} />
                 </div>
             )
         },
@@ -66,8 +117,8 @@ export default function ServicesPage() {
             title: "Interior Design",
             desc: "We deliver comprehensive interior design solutions, guiding every stage from design concepts and technical drawings to site supervision and project completion.",
             icon: (
-                <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-                    <Image src="/services-icons/Interior-Design.png" alt="Interior Design" fill style={{ objectFit: 'contain', mixBlendMode: 'multiply' }} />
+                <div className="service-card-illustration-inner" style={{ position: 'relative', width: '100%', height: '100%' }}>
+                    <Image src="/services-icons/Interior-Design.webp" alt="Interior Design" fill sizes="(max-width: 768px) 100vw, 340px" style={{ objectFit: 'contain', mixBlendMode: 'multiply' }} />
                 </div>
             )
         },
@@ -75,8 +126,8 @@ export default function ServicesPage() {
             title: "Renovation and Retrofitting of Buildings",
             desc: "We reimagine existing properties through strategic design interventions, creating refreshed and functional spaces with minimal structural modifications.",
             icon: (
-                <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-                    <Image src="/services-icons/Renovation-Retrofitting.png" alt="Renovation and Retrofitting of Buildings" fill style={{ objectFit: 'contain', mixBlendMode: 'multiply' }} />
+                <div className="service-card-illustration-inner" style={{ position: 'relative', width: '100%', height: '100%' }}>
+                    <Image src="/services-icons/Renovation-Retrofitting.webp" alt="Renovation and Retrofitting of Buildings" fill sizes="(max-width: 768px) 100vw, 340px" style={{ objectFit: 'contain', mixBlendMode: 'multiply' }} />
                 </div>
             )
         },
@@ -84,8 +135,8 @@ export default function ServicesPage() {
             title: "Project Management",
             desc: "We facilitate effective project management solutions, ensuring smooth coordination, reduced risks, and successful project delivery from start to finish.",
             icon: (
-                <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-                    <Image src="/services-icons/Project-Management.png" alt="Project Management" fill style={{ objectFit: 'contain', mixBlendMode: 'multiply' }} />
+                <div className="service-card-illustration-inner" style={{ position: 'relative', width: '100%', height: '100%' }}>
+                    <Image src="/services-icons/Project-Management.webp" alt="Project Management" fill sizes="(max-width: 768px) 100vw, 340px" style={{ objectFit: 'contain', mixBlendMode: 'multiply' }} />
                 </div>
             )
         },
@@ -93,8 +144,8 @@ export default function ServicesPage() {
             title: "Show Flats for Developers",
             desc: "We design immersive show flats that combine elegance and functionality, showcasing the property's finest features to leave a lasting impression on potential buyers.",
             icon: (
-                <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-                    <Image src="/services-icons/Show-Flats-for-Developers.png" alt="Show Flats for Developers" fill style={{ objectFit: 'contain', mixBlendMode: 'multiply' }} />
+                <div className="service-card-illustration-inner" style={{ position: 'relative', width: '100%', height: '100%' }}>
+                    <Image src="/services-icons/Show-Flats-for-Developers.webp" alt="Show Flats for Developers" fill sizes="(max-width: 768px) 100vw, 340px" style={{ objectFit: 'contain', mixBlendMode: 'multiply' }} />
                 </div>
             )
         },
@@ -102,8 +153,8 @@ export default function ServicesPage() {
             title: "Mechanical + Electrical + Plumbing (MEP)",
             desc: "We partner with experienced industry experts to deliver dependable solutions that ensure the success of every project.",
             icon: (
-                <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-                    <Image src="/services-icons/MECHANICAL-ELECTRICAL-PLUMBING-MEP.png" alt="Mechanical + Electrical + Plumbing (MEP)" fill style={{ objectFit: 'contain', mixBlendMode: 'multiply' }} />
+                <div className="service-card-illustration-inner" style={{ position: 'relative', width: '100%', height: '100%' }}>
+                    <Image src="/services-icons/MECHANICAL-ELECTRICAL-PLUMBING-MEP.webp" alt="Mechanical + Electrical + Plumbing (MEP)" fill sizes="(max-width: 768px) 100vw, 340px" style={{ objectFit: 'contain', mixBlendMode: 'multiply' }} />
                 </div>
             )
         },
@@ -111,8 +162,8 @@ export default function ServicesPage() {
             title: "Landscape Design",
             desc: "We create customized landscape designs that blend natural beauty with practical functionality, enhancing the character and usability of every outdoor space.",
             icon: (
-                <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-                    <Image src="/services-icons/Landscape-Design.png" alt="Landscape Design" fill style={{ objectFit: 'contain', mixBlendMode: 'multiply' }} />
+                <div className="service-card-illustration-inner" style={{ position: 'relative', width: '100%', height: '100%' }}>
+                    <Image src="/services-icons/Landscape-Design.webp" alt="Landscape Design" fill sizes="(max-width: 768px) 100vw, 340px" style={{ objectFit: 'contain', mixBlendMode: 'multiply' }} />
                 </div>
             )
         },
@@ -120,8 +171,8 @@ export default function ServicesPage() {
             title: "Architecture Conservation",
             desc: "We provide comprehensive conservation services, from detailed analysis and restoration planning to ongoing maintenance, safeguarding the integrity of every structure.",
             icon: (
-                <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-                    <Image src="/services-icons/Architecture-Conservation.png" alt="Architecture Conservation" fill style={{ objectFit: 'contain', mixBlendMode: 'multiply' }} />
+                <div className="service-card-illustration-inner" style={{ position: 'relative', width: '100%', height: '100%' }}>
+                    <Image src="/services-icons/Architecture-Conservation.webp" alt="Architecture Conservation" fill sizes="(max-width: 768px) 100vw, 340px" style={{ objectFit: 'contain', mixBlendMode: 'multiply' }} />
                 </div>
             )
         },
@@ -129,8 +180,8 @@ export default function ServicesPage() {
             title: "Urban Design",
             desc: "We provide urban design services that strategically plan and shape the physical and social environment of cities, creating vibrant, sustainable, and inclusive urban spaces.",
             icon: (
-                <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-                    <Image src="/services-icons/Urban-Design.png" alt="Urban Design" fill style={{ objectFit: 'contain', mixBlendMode: 'multiply' }} />
+                <div className="service-card-illustration-inner" style={{ position: 'relative', width: '100%', height: '100%' }}>
+                    <Image src="/services-icons/Urban-Design.webp" alt="Urban Design" fill sizes="(max-width: 768px) 100vw, 340px" style={{ objectFit: 'contain', mixBlendMode: 'multiply' }} />
                 </div>
             )
         },
@@ -138,8 +189,8 @@ export default function ServicesPage() {
             title: "Graphic Design",
             desc: "We work with trusted and experienced professionals who deliver the best solutions for your project.",
             icon: (
-                <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-                    <Image src="/services-icons/Graphic-Design.png" alt="Graphic Design" fill style={{ objectFit: 'contain', mixBlendMode: 'multiply' }} />
+                <div className="service-card-illustration-inner" style={{ position: 'relative', width: '100%', height: '100%' }}>
+                    <Image src="/services-icons/Graphic-Design.webp" alt="Graphic Design" fill sizes="(max-width: 768px) 100vw, 340px" style={{ objectFit: 'contain', mixBlendMode: 'multiply' }} />
                 </div>
             )
         }
@@ -167,13 +218,6 @@ export default function ServicesPage() {
     ];
 
     useGSAP(() => {
-        gsap.from('.services-hero-title .word', {
-            y: '110%',
-            duration: 1,
-            stagger: 0.1,
-            ease: 'power4.out',
-            delay: 0.1
-        });
         gsap.from('.process-step-item', {
             scrollTrigger: {
                 trigger: '.process-section',
@@ -194,56 +238,34 @@ export default function ServicesPage() {
             <Navbar />
 
             <main style={{ paddingTop: '15vh' }}>
-                {/* Hero Header */}
-                <header className="px-4 md:px-[5vw] mb-16 md:mb-24 flex flex-col items-center text-center md:items-start md:text-left">
-                    <span className="ml-0 md:ml-[8vw] lg:ml-[10vw] text-[0.85rem] uppercase tracking-[0.2em] text-[var(--text-secondary)] font-bold mb-4">Core Competencies</span>
-                    <h1 className="services-hero-title text-[clamp(2.5rem,7vw,7rem)] font-light leading-[0.95] mb-6 text-[var(--text-primary)]">
-                        <span className="line"><span className="word">Our Services.</span></span>
-                    </h1>
-                    <p className="md:ml-[8vw] lg:ml-[10vw] text-[1.05rem] font-light leading-[1.8] text-[var(--text-secondary)] max-w-[600px] mt-2 px-4 md:px-0">
-                        We offer a bespoke, end-to-end suite of spatial and structural design services, meticulously planning, designing, and managing every detail from raw concept to finished execution.
-                    </p>
-                </header>
-
                 {/* Services Grid */}
-                <section className="px-4 md:px-[5vw] pb-24 md:pb-[15vh]" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                <section className="px-4 md:px-[5vw] pb-36 md:pb-[25vh]" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 340px), 1fr))', gap: '2rem', maxWidth: '1400px', width: '100%' }}>
-                        {services.map((service, idx) => (
-                                <div
-                                    key={idx}
-                                    style={{
-                                        display: 'flex',
-                                        flexDirection: 'column',
-                                        justifyContent: 'space-between',
-                                        padding: '2.5rem 2.8rem',
-                                        borderRadius: '20px',
-                                        border: '1px solid rgba(144,26,23,0.22)',
-                                        backgroundColor: '#FFFFFF',
-                                        boxShadow: '0 6px 30px rgba(144,26,23,0.07)',
-                                        minHeight: '520px',
-                                    }}
-                                >
+                        {services.map((service, idx) => {
+                            return (
+                                <ScrollRevealCard key={idx} idx={idx}>
                                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-                                        <span style={{ fontSize: '0.82rem', fontWeight: 600, letterSpacing: '0.25em', color: '#901A17', marginBottom: '1.1rem', display: 'block', textTransform: 'uppercase' }}>
+                                        <span className="service-card-number" style={{ fontSize: '0.82rem', fontWeight: 600, letterSpacing: '0.25em', color: '#901A17', marginBottom: '1.1rem', display: 'block', textTransform: 'uppercase' }}>
                                             {(idx + 1).toString().padStart(2, '0')}
                                         </span>
-                                        <h3 style={{ fontSize: '1.15rem', fontWeight: 500, color: '#901A17', marginBottom: '1rem', lineHeight: 1.35, textTransform: 'uppercase', letterSpacing: '0.03em' }}>
+                                        <h3 className="service-card-heading" style={{ fontSize: '1.15rem', fontWeight: 500, color: '#901A17', marginBottom: '1rem', lineHeight: 1.35, textTransform: 'uppercase', letterSpacing: '0.03em', transition: 'color 0.4s ease' }}>
                                             {service.title}
                                         </h3>
-                                        <p style={{ fontSize: '0.92rem', fontWeight: 300, lineHeight: 1.9, color: '#B35C5A' }}>
+                                        <p className="service-card-description" style={{ fontSize: '0.92rem', fontWeight: 300, lineHeight: 1.9, color: '#B35C5A' }}>
                                             {service.desc}
                                         </p>
                                     </div>
-                                    <div style={{ width: '100%', marginTop: '2.5rem', display: 'flex', alignItems: 'center', justifyContent: 'center', height: '240px', color: '#901A17' }}>
+                                    <div className="service-card-illustration" style={{ width: '100%', marginTop: '2.5rem', display: 'flex', alignItems: 'center', justifyContent: 'center', height: '240px', color: '#901A17' }}>
                                         {service.icon}
                                     </div>
-                                </div>
-                        ))}
+                                </ScrollRevealCard>
+                            );
+                        })}
                     </div>
                 </section>
 
                 {/* Our Process Section */}
-                <section className="process-section px-4 md:px-[5vw] py-16 md:py-32 flex flex-col items-center">
+                <section className="process-section px-4 md:px-[5vw] pt-24 md:pt-48 pb-16 md:pb-32 flex flex-col items-center">
                     <div className="w-full max-w-[1500px]">
                         <div className="mb-16 flex flex-col items-start">
                             <h2 className="text-[3rem] md:text-[4.5rem] font-medium text-[#901A17] uppercase tracking-wide">

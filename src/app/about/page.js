@@ -9,6 +9,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion, AnimatePresence } from "framer-motion";
 import SplitType from "split-type";
 import Navbar from "@/components/Navbar";
+import CircularGallery from "@/components/CircularGallery/CircularGallery";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -42,25 +43,6 @@ export default function AboutPage() {
         };
     }, []);
 
-    // Carousel State
-    const carouselImages = [
-        "/images/atrium.jpg",
-        "/images/cubiculum.jpg",
-        "/images/culina.png",
-        "/images/exteriora_lexus.jpg",
-        "/images/villa_dusk_1778170857371.png",
-        "/images/timber_pavilion_1778170875590.png",
-        "/images/museum_interior_1778170890981.png"
-    ];
-    const [currentSlide, setCurrentSlide] = useState(0);
-
-    const nextSlide = () => {
-        setCurrentSlide((prev) => (prev + 1) % carouselImages.length);
-    };
-
-    const prevSlide = () => {
-        setCurrentSlide((prev) => (prev - 1 + carouselImages.length) % carouselImages.length);
-    };
 
     useGSAP(() => {
         // Simple GSAP entrance animations for about section text blocks
@@ -112,34 +94,31 @@ export default function AboutPage() {
             {/* Global Navbar */}
             <Navbar />
 
-            <main style={{ paddingTop: '18vh', paddingBottom: '5vh' }} className="px-4 md:px-[8vw] flex flex-col gap-20 md:gap-32 max-w-[1400px] mx-auto">
+            <main style={{ paddingTop: '18vh', paddingBottom: '5vh' }} className="flex flex-col gap-20 md:gap-32 w-full overflow-x-hidden">
                 
                 {/* About Intro Section */}
-                <section className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 md:gap-16 w-full items-start">
+                <section className="px-4 md:px-[8vw] max-w-[1400px] mx-auto w-full grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 md:gap-16 items-start lg:pl-[6vw]">
                     <div className="about-title-reveal">
                         <h1 className="text-[clamp(3.5rem,7vw,7.5rem)] font-light leading-[0.95] text-[var(--text-primary)] tracking-wide uppercase">
                             About
                         </h1>
                     </div>
-                    <div className="about-intro-text flex flex-col gap-6 text-[1.1rem] md:text-[1.2rem] font-light leading-[1.8] text-[var(--text-secondary)] opacity-90 max-w-[850px]">
+                    <div className="about-intro-text flex flex-col gap-6 text-[1.1rem] md:text-[1.2rem] font-light leading-[1.8] text-[var(--text-secondary)] opacity-90 max-w-[850px] lg:pl-[6vw] lg:pr-[4vw]">
                         <p>
-                            Urbantrop is a collaborative architecture practice based in Calicut, Kerala. Since our inception, we have been engaged in architectural design, striving to create work that is both competent and compelling across the region.
+                            Urbantrop Architecture is a multidisciplinary design practice based in Kerala, India. Our work spans architecture, interiors, landscape design, and built environments, driven by a commitment to creating meaningful spaces that enrich everyday life.
                         </p>
                         <p>
-                            Our design philosophy is rooted in a deep understanding of people and place, their surroundings, culture, techniques, and materials. Our design values evolve with the nature of each project, the geography of the site, and the way occupants interact with the space.
-                        </p>
-                        <p>
-                            We believe the true essence of architecture lies in a collective, holistic approach. We see design as a process that unfolds into a series of ideas, which we continuously nurture and refine. Our work evolves over time, naturally weaving itself into the context, often surprising us with its final outcome – a simplicity and humility that shape each project into a thoughtful work of art.
+                            At Urbantrop, we believe architecture is a thoughtful response to people, place, and purpose. Every project begins with a deep understanding of its context, culture, climate, and the aspirations of those who inhabit it. We approach design as a collaborative journey, balancing creativity with practicality to deliver spaces that are functional, enduring, and distinctive.
                         </p>
                     </div>
                 </section>
 
                 {/* Philosophy Section */}
-                <section className="philosophy-section grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 md:gap-16 w-full items-center border-t border-[rgba(144,26,23,0.12)] pt-16">
+                <section className="philosophy-section px-4 md:px-[8vw] max-w-[1400px] mx-auto w-full grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 md:gap-16 items-center border-t border-[rgba(144,26,23,0.12)] pt-16">
                     <div className="flex justify-center lg:justify-start">
                         <div className="w-[260px] h-[260px] md:w-[320px] md:h-[320px] relative overflow-hidden flex items-center justify-center bg-transparent border border-[rgba(144,26,23,0.1)] rounded-full p-4">
                             <Image 
-                                src="/images/sketch.png" 
+                                src="/images/sketch.webp" 
                                 alt="Architect sketch" 
                                 fill
                                 sizes="(max-width: 768px) 260px, 320px"
@@ -147,93 +126,71 @@ export default function AboutPage() {
                             />
                         </div>
                     </div>
-                    <div className="flex flex-col gap-6 max-w-[850px]">
+                    <div className="flex flex-col gap-6 max-w-[850px] lg:pl-[6vw] lg:pr-[4vw]">
                         <h2 className="text-[1.8rem] md:text-[2.2rem] font-medium text-[var(--text-primary)] tracking-wide uppercase">
                             Our Philosophy
                         </h2>
                         <div className="flex flex-col gap-6 text-[1.1rem] md:text-[1.2rem] font-light leading-[1.8] text-[var(--text-secondary)] opacity-90">
                             <p>
-                                Our design values evolve depending upon the nature of being, geography of the place and how occupants address it. We believe that the true essence of architecture lies in the collective holistic approach.
+                                Our design philosophy embraces simplicity, attention to detail, and a strong connection between the built environment and its surroundings. Whether designing a residence, commercial space, hospitality project, or institutional development, we strive to create architecture that is contemporary yet timeless, expressive yet responsible.
                             </p>
                             <p>
-                                We approach design as a process which beautifully unfolds into a series of ideas and upon which we relentlessly work to nurture. We believe that designs evolve with time, which naturally weaves itself, and we are often astonished by the ultimate outcome; the simplicity and humbleness of a design which shapes the project into a sensible work of art.
+                                For us, architecture is more than the creation of buildings—it is the shaping of experiences, relationships, and environments that inspire people and stand the test of time.
                             </p>
                         </div>
                     </div>
                 </section>
 
-                {/* Bottom Carousel Section with Side Quote */}
-                <section className="carousel-section w-full flex flex-col gap-8 border-t border-[rgba(144,26,23,0.12)] pt-16">
-                    <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_0.75fr] gap-12 w-full items-center">
-                        {/* Carousel Wrapper */}
-                        <div className="w-full aspect-[16/10] md:aspect-[1.5/1] max-h-[600px] relative overflow-hidden rounded-2xl group shadow-[0_20px_50px_rgba(0,0,0,0.12)]">
-                            <AnimatePresence mode="wait">
-                                <motion.div
-                                    key={currentSlide}
-                                    initial={{ opacity: 0 }}
-                                    animate={{ opacity: 1 }}
-                                    exit={{ opacity: 0 }}
-                                    transition={{ duration: 0.5 }}
-                                    className="w-full h-full relative"
-                                >
-                                    <Image 
-                                        src={carouselImages[currentSlide]} 
-                                        alt={`Urbantrop architectural view ${currentSlide + 1}`} 
-                                        fill
-                                        priority
-                                        className="object-cover brightness-[0.95] transition-all duration-300"
-                                        sizes="(max-width: 768px) 100vw, 60vw"
-                                    />
-                                </motion.div>
-                            </AnimatePresence>
-
-                            {/* Navigation Arrows */}
-                            <button 
-                                onClick={prevSlide}
-                                className="absolute left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[rgba(10,1,1,0.6)] hover:bg-[var(--accent-maroon)] text-white flex items-center justify-center border border-[rgba(255,255,255,0.1)] transition-colors duration-300 z-10"
-                                aria-label="Previous slide"
-                            >
-                                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
-                                </svg>
-                            </button>
-                            <button 
-                                onClick={nextSlide}
-                                className="absolute right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[rgba(10,1,1,0.6)] hover:bg-[var(--accent-maroon)] text-white flex items-center justify-center border border-[rgba(255,255,255,0.1)] transition-colors duration-300 z-10"
-                                aria-label="Next slide"
-                            >
-                                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
-                                </svg>
-                            </button>
-                        </div>
-
-                        {/* Classy Quote */}
-                        <div className="flex flex-col justify-center pl-0 lg:pl-10 border-l-0 lg:border-l border-[rgba(144,26,23,0.12)] h-full py-4 max-w-[400px]">
-                            <blockquote className="text-[1.35rem] md:text-[1.6rem] font-light italic leading-relaxed text-[var(--text-primary)] mb-6 font-serif">
-                                "Architecture should speak of its time and place, but yearn for timelessness."
-                            </blockquote>
-                            <cite className="text-[0.95rem] tracking-[0.2em] font-medium text-[var(--text-secondary)] not-italic uppercase">
-                                — Frank Gehry
-                            </cite>
-                        </div>
+                {/* Immersive Circular Gallery Section */}
+                <section className="carousel-section w-full flex flex-col items-center border-t border-[rgba(144,26,23,0.12)] pt-16">
+                    {/* Full-width Gallery Wrapper floating directly over background */}
+                    <div className="w-full h-[55vh] min-h-[480px] max-h-[700px] relative overflow-hidden">
+                        <CircularGallery 
+                            bend={1.8} 
+                            textColor="#ffffff" 
+                            borderRadius={0.06}
+                            scrollSpeed={2.2}
+                            scrollEase={0.06}
+                            padding={3.2}
+                            cardWidth={800}
+                            cardHeight={1000}
+                            items={[
+                                { image: '/images/circular-gallery/1.webp', text: 'Urbantrop' },
+                                { image: '/images/circular-gallery/1.1.webp', text: 'Architecture' },
+                                { image: '/images/circular-gallery/2.1.webp', text: 'Interiors' },
+                                { image: '/images/circular-gallery/3.3.webp', text: 'Design' },
+                                { image: '/images/circular-gallery/6.webp', text: 'Spaces' },
+                                { image: '/images/circular-gallery/9.1.webp', text: 'Living' },
+                                { image: '/images/circular-gallery/14.2.webp', text: 'Timeless' },
+                                { image: '/images/circular-gallery/DSC01742.webp', text: 'Details' },
+                                { image: '/images/circular-gallery/DSC01872.webp', text: 'Form' },
+                                { image: '/images/circular-gallery/IMG_20250116_231224_185.webp', text: 'Function' },
+                                { image: '/images/circular-gallery/KOMA0350.webp', text: 'Context' },
+                                { image: '/images/circular-gallery/KOMA0358.webp', text: 'Light' },
+                                { image: '/images/circular-gallery/_DSC7115.webp', text: 'Material' },
+                                { image: '/images/circular-gallery/_DSC7253.webp', text: 'Texture' },
+                                { image: '/images/circular-gallery/_DSC7278.webp', text: 'Balance' },
+                                { image: '/images/circular-gallery/_DSC7340.webp', text: 'Harmony' },
+                                { image: '/images/circular-gallery/_DSC7374.webp', text: 'Vision' },
+                                { image: '/images/circular-gallery/htthn.webp', text: 'Scale' },
+                                { image: '/images/circular-gallery/rehth.webp', text: 'Proportion' }
+                            ]}
+                        />
                     </div>
 
-                    {/* Dot Indicators */}
-                    <div className="flex justify-start items-center gap-3 mt-2 pl-4">
-                        {carouselImages.map((_, index) => (
-                            <button
-                                key={index}
-                                onClick={() => setCurrentSlide(index)}
-                                className={`h-2.5 rounded-full transition-all duration-300 ${index === currentSlide ? "w-8 bg-[var(--accent-maroon)]" : "w-2.5 bg-[rgba(144,26,23,0.2)] hover:bg-[rgba(144,26,23,0.4)]"}`}
-                                aria-label={`Go to slide ${index + 1}`}
-                            />
-                        ))}
+                    {/* Centered Frank Gehry Quote */}
+                    <div className="w-full max-w-[800px] mx-auto text-center mt-20 px-6 flex flex-col items-center gap-4">
+                        <blockquote className="text-[1.4rem] md:text-[1.8rem] font-light italic leading-relaxed text-[var(--text-primary)] font-serif max-w-[700px]">
+                            "Architecture should speak of its time and place, but yearn for timelessness."
+                        </blockquote>
+                        <cite className="text-[0.95rem] tracking-[0.2em] font-medium text-[var(--text-secondary)] not-italic uppercase mt-2">
+                            — Frank Gehry
+                        </cite>
                     </div>
                 </section>
 
                 {/* Minimalist Copyright & Socials Bottom */}
-                <footer className="w-full flex flex-col items-center gap-5 pt-12 border-t border-[rgba(144,26,23,0.06)]">
+                <footer className="px-4 md:px-[8vw] max-w-[1400px] mx-auto w-full flex flex-col items-center gap-5 pt-12 border-t border-[rgba(144,26,23,0.06)]">
                     <div className="flex gap-6 items-center">
                         <a 
                             href="https://www.instagram.com/urbantrop_architects?igsh=MW11eHJ5YmtoZmEwZg==" 
