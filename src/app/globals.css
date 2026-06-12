@@ -572,3 +572,177 @@ h1, h2, h3, h4 {
     text-decoration: none;
     font-weight: 300;
 }
+
+/* --- Premium Typography Animations & Micro-Interactions (Project Detail Page) --- */
+
+/* Project Title Page Load Animation */
+.animate-title-reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: titleReveal 800ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transition: color 0.4s ease;
+}
+.animate-title-reveal:hover {
+    color: var(--text-secondary); /* subtle color transition on hover */
+}
+
+@keyframes titleReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Section Labels */
+.section-label {
+    display: inline-block;
+    transition: letter-spacing 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+}
+.section-label:hover {
+    letter-spacing: 0.22em !important; /* slight tracking expansion on hover */
+    opacity: 0.9;
+}
+
+/* Scroll-based Intersection Observer Animations */
+.scroll-reveal-container {
+    opacity: 1;
+}
+
+/* Staggered Line reveal */
+.concept-sentence-wrapper {
+    display: inline;
+}
+
+.concept-sentence {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(3px);
+    transform: translateY(18px);
+    transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1), opacity 800ms cubic-bezier(0.16, 1, 0.3, 1), filter 800ms cubic-bezier(0.16, 1, 0.3, 1);
+    margin-right: 0.25em;
+    will-change: transform, opacity, filter;
+}
+
+.scroll-reveal-active .concept-sentence {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+}
+
+/* Specifications Table Rows */
+.spec-row {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1), opacity 600ms cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+}
+
+.scroll-reveal-active .spec-row {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Specification Hover Effects */
+.spec-row .spec-value {
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.spec-row:hover .spec-value {
+    opacity: 1;
+}
+
+/* Horizontal Line Expansion Effect for Dividers */
+.spec-divider {
+    position: relative;
+}
+
+.spec-divider::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: rgba(144, 26, 23, 0.08);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal-active .spec-divider::after {
+    transform: scaleX(1);
+}
+
+/* --- Services Card Motion & Micro-interactions --- */
+
+/* Card Container scroll reveal trigger style */
+.service-card-reveal-container {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1), opacity 800ms cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.service-card-active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Card Hover Interactions */
+.service-card-hover-wrapper {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+.service-card-hover-wrapper:hover {
+    transform: translateY(-4px) !important;
+    border-color: rgba(144, 26, 23, 0.4) !important;
+    box-shadow: 0 10px 40px rgba(144, 26, 23, 0.09) !important;
+}
+
+/* Inner elements sequential reveal */
+.service-card-number, .service-card-heading, .service-card-description, .service-card-illustration {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1), opacity 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.service-card-active .service-card-number {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 100ms;
+}
+
+.service-card-active .service-card-heading {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 250ms;
+}
+
+.service-card-active .service-card-description {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 400ms;
+}
+
+/* Illustration animation: fade in later, small upward by 10-15px, scale 0.98 -> 1, duration 900-1200ms */
+.service-card-illustration {
+    transform: translateY(12px) scale(0.98);
+    transition: transform 1000ms cubic-bezier(0.16, 1, 0.3, 1), opacity 1000ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.service-card-active .service-card-illustration {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition-delay: 600ms;
+}
+
+/* Illustration hover zoom */
+.service-card-illustration-inner {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    width: 100%;
+    height: 100%;
+}
+.service-card-hover-wrapper:hover .service-card-illustration-inner {
+    transform: scale(1.02) !important;
+}
+
+

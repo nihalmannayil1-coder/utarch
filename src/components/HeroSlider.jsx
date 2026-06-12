@@ -8,23 +8,30 @@ const projectData = [
     {
         title: "Culina Apex",
         concept: "Brutalist minimalism harmonized with natural light and geometric flow.",
-        img: "/images/slide1.png"
+        img: "/images/slide1.webp"
     },
     {
         title: "Social Void",
         concept: "A central hearth sculpted from warm cedar, textured slate, and refined steel.",
-        img: "/images/slide2.png"
+        img: "/images/slide2.webp"
     },
     {
         title: "Tropical Retreat",
         concept: "Seamless outdoor integration framed by lush foliage and premium organic textiles.",
-        img: "/images/slide3.png"
+        img: "/images/slide3.webp"
     }
+];
+
+const panelImages = [
+    ["/images/slide1.webp", "/images/slideshow/1.3.webp"],
+    ["/images/slide2.webp", "/images/slideshow/3.3.webp"],
+    ["/images/slide3.webp", "/images/slideshow/_DSC7115.webp"]
 ];
 
 export default function HeroSlider() {
     const [hoveredIndex, setHoveredIndex] = useState(null);
     const [isMobile, setIsMobile] = useState(false);
+    const [currentImageIndices, setCurrentImageIndices] = useState([0, 0, 0]);
 
     useEffect(() => {
         const checkMobile = () => {
@@ -33,6 +40,13 @@ export default function HeroSlider() {
         checkMobile();
         window.addEventListener("resize", checkMobile);
         return () => window.removeEventListener("resize", checkMobile);
+    }, []);
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setCurrentImageIndices(prev => prev.map(val => (val === 0 ? 1 : 0)));
+        }, 5000);
+        return () => clearInterval(interval);
     }, []);
 
     // Individual asynchronous Ken Burns animations for organic motion
@@ -68,7 +82,7 @@ export default function HeroSlider() {
             }}
         >
             {/* 3 Split Interactive Panels */}
-            {projectData.map((project, index) => {
+            {panelImages.map((images, index) => {
                 const isHovered = hoveredIndex === index;
                 const isAnyHovered = hoveredIndex !== null;
 
@@ -111,14 +125,34 @@ export default function HeroSlider() {
                                         : "blur(0px) brightness(0.9)"
                             }}
                         >
-                            <Image 
-                                src={project.img} 
-                                alt={project.title} 
-                                fill 
-                                priority={index === 0} 
-                                sizes="(max-width: 768px) 100vw, 33vw"
-                                style={{ objectFit: "cover" }} 
-                            />
+                            {images.map((imgSrc, imgIdx) => {
+                                const isActive = currentImageIndices[index] === imgIdx;
+                                return (
+                                    <motion.div
+                                        key={imgSrc}
+                                        initial={{ opacity: imgIdx === 0 ? 1 : 0 }}
+                                        animate={{ opacity: isActive ? 1 : 0 }}
+                                        transition={{ duration: 1.5, ease: "easeInOut" }}
+                                        style={{
+                                            position: "absolute",
+                                            top: 0,
+                                            left: 0,
+                                            width: "100%",
+                                            height: "100%"
+                                        }}
+                                    >
+                                        <Image 
+                                            src={imgSrc} 
+                                            alt={`Slide ${index + 1} Image ${imgIdx + 1}`} 
+                                            fill 
+                                            priority={true} 
+                                            quality={95}
+                                            sizes="(max-width: 768px) 100vw, 50vw"
+                                            style={{ objectFit: "cover" }} 
+                                        />
+                                    </motion.div>
+                                );
+                            })}
                         </motion.div>
 
                         {/* Interactive Frost/Shadow Overlay */}
@@ -137,66 +171,7 @@ export default function HeroSlider() {
                             }}
                         />
 
-                        {/* Architectural Typography Labels */}
-                        <div 
-                            style={{ 
-                                position: "absolute", 
-                                bottom: isMobile ? "2.5vh" : "6vh", 
-                                left: "2rem", 
-                                right: "2rem", 
-                                zIndex: 10, 
-                                color: "#FFFFFF",
-                                pointerEvents: "none"
-                            }}
-                        >
-                            {/* Slide Number Indicator */}
-                            <div style={{ display: "flex", alignItems: "center", gap: "1rem", marginBottom: "0.5rem" }}>
-                                <span style={{ fontSize: "0.85rem", fontWeight: 700, letterSpacing: "0.25em", opacity: 0.7 }}>
-                                    {`UT.0${index + 1}`}
-                                </span>
-                                <motion.div
-                                    style={{ height: "1px", backgroundColor: "rgba(255,255,255,0.4)" }}
-                                    animate={{ width: isHovered ? "50px" : "15px" }}
-                                    transition={{ duration: 0.5, ease: "easeOut" }}
-                                />
-                            </div>
 
-                            {/* Project Title */}
-                            <h3 
-                                style={{ 
-                                    fontSize: "clamp(1.2rem, 1.8vw, 2.5rem)", 
-                                    fontWeight: 200, 
-                                    textTransform: "uppercase", 
-                                    letterSpacing: "0.08em", 
-                                    margin: 0, 
-                                    lineHeight: 1.2,
-                                    textShadow: "0 2px 10px rgba(0,0,0,0.3)"
-                                }}
-                            >
-                                {project.title}
-                            </h3>
-
-                            {/* Expandable Concept Description */}
-                            <motion.p
-                                initial={{ height: 0, opacity: 0, marginTop: 0 }}
-                                animate={{
-                                    height: isHovered || (isMobile && isHovered) ? "auto" : 0,
-                                    opacity: isHovered || (isMobile && isHovered) ? 0.85 : 0,
-                                    marginTop: isHovered || (isMobile && isHovered) ? 8 : 0
-                                }}
-                                transition={{ duration: 0.4, ease: "easeInOut" }}
-                                style={{
-                                    fontSize: "clamp(0.8rem, 1.1vw, 1.05rem)",
-                                    fontWeight: 300,
-                                    lineHeight: 1.5,
-                                    color: "#F5F5F5",
-                                    margin: 0,
-                                    overflow: "hidden"
-                                }}
-                            >
-                                {project.concept}
-                            </motion.p>
-                        </div>
                     </motion.div>
                 );
             })}

@@ -11,6 +11,43 @@ import Navbar from "@/components/Navbar";
 
 gsap.registerPlugin(ScrollTrigger);
 
+// ScrollReveal helper component declared at module level to prevent re-creation during renders
+function ScrollReveal({ children }) {
+    const [isVisible, setIsVisible] = useState(false);
+    const domRef = useRef();
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    setIsVisible(true);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        const current = domRef.current;
+        if (current) {
+            observer.observe(current);
+        }
+        
+        return () => {
+            if (current) {
+                observer.unobserve(current);
+            }
+        };
+    }, []);
+
+    return (
+        <div
+            ref={domRef}
+            className={`scroll-reveal-container ${isVisible ? 'scroll-reveal-active' : ''}`}
+        >
+            {children}
+        </div>
+    );
+}
+
 export default function ProjectsPage() {
     const container = useRef(null);
     const [isMobile, setIsMobile] = useState(false);
@@ -43,53 +80,72 @@ export default function ProjectsPage() {
 
     const projects = [
         {
-            id: 'exteriora',
-            title: 'Exteriora',
-            concept: 'A brutalist reinterpretation of modern living spaces. Raw concrete meets warm timber.',
-            meta: 'Residential • 2026',
-            img: '/images/exteriora_lexus.jpg'
+            id: 'vm-tower',
+            title: 'VM Tower',
+            concept: 'VM Tower represents a seamless synthesis of contemporary architectural design and functional versatility.',
+            meta: 'Mixed-Use Commercial',
+            img: '/images/vm-tower/_DSC7115.webp'
         },
         {
-            id: 'atrium',
-            title: 'Atrium',
-            concept: 'Ephemeral structures designed to capture and scatter natural light.',
-            meta: 'Cultural • 2025',
-            img: '/images/atrium.jpg'
+            id: 'box-house',
+            title: 'Box House',
+            concept: 'A contemporary composition of intersecting cubic volumes playing with light, transparency, and geometric purity.',
+            meta: 'Residential',
+            img: '/images/box-house/KOMA0350.webp'
         },
         {
-            id: 'culina',
-            title: 'Culina',
-            concept: 'A seamless blend of minimalist geometry and the surrounding natural landscape.',
-            meta: 'Residential • 2025',
-            img: '/images/culina.png'
+            id: 'komachi-park',
+            title: 'Komachi Park',
+            concept: 'Komachi Park is a large cultural and ecological project that brings together creative spaces, learning areas, and hospitality in one vibrant destination.',
+            meta: 'Hospitality & Master Planning',
+            img: '/images/komachi-park/PHOTO 1.webp'
         },
         {
-            id: 'cubiculum',
-            title: 'Cubiculum',
-            concept: 'Sculpting space out of density. A breathing core within the metropolitan grid.',
-            meta: 'Commercial • 2024',
-            img: '/images/cubiculum.jpg'
+            id: 'vihaara',
+            title: 'Vihaara',
+            concept: 'Vihaara—meaning a place of relaxation and quiet refuge—reimagines traditional tropical vernacular architecture through a minimalist, modernist lens.',
+            meta: 'Residential & Interior',
+            img: '/images/vihaara/1.webp'
+        },
+        {
+            id: 'aaram',
+            title: 'Aaram',
+            concept: 'Aaram is envisioned as more than a house—it is a slow, breathing habitat where architecture dissolves into landscape, and time softens its pace.',
+            meta: 'Residential',
+            img: '/images/aaram/1.webp'
+        },
+        {
+            id: 'evara',
+            title: 'Evara',
+            concept: 'Evara is a contemporary residential project that strikes a delicate balance between stark modernist geometry and warm, earthy tropicalism.',
+            meta: 'Residential & Interior',
+            img: '/images/evara/DSC01740.webp'
+        },
+        {
+            id: 'the-overhang',
+            title: 'The Overhang',
+            concept: 'The Overhang is a calm, modern home that blends simple design with lush greenery, featuring a clean, box-like upper floor overhang.',
+            meta: 'Residential & Interior',
+            img: '/images/the-overhang/1.webp'
+        },
+        {
+            id: 'project-180',
+            title: 'Project 180°',
+            concept: 'Project 180° is a boutique grooming space that blends minimalist sophistication with a refined spatial experience.',
+            meta: 'Retail & Boutique',
+            img: '/images/project-180/1.webp'
         }
     ];
 
     useGSAP(() => {
         // Project Cards Entry Animation
         gsap.from('.project-card', {
-            y: 80,
+            y: 50,
             opacity: 0,
-            duration: 1.2,
-            stagger: 0.15,
-            ease: 'power3.out',
-            delay: 0.2
-        });
-
-        // Title Animation
-        gsap.from('.projects-hero-title .word', {
-            y: '110%',
             duration: 1,
             stagger: 0.1,
-            ease: 'power4.out',
-            delay: 0.1
+            ease: 'power3.out',
+            delay: 0.2
         });
     }, { scope: container });
 
@@ -98,79 +154,90 @@ export default function ProjectsPage() {
             {/* Background Noise */}
             <div className="noise-overlay"></div>
 
+            {/* Custom Premium Styles for Architecture Portfolio Interaction */}
+            <style dangerouslySetInnerHTML={{ __html: `
+                .custom-project-card {
+                    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+                    will-change: transform;
+                }
+                .custom-project-card:hover {
+                    transform: translateY(-5px);
+                }
+                .custom-project-img {
+                    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+                    will-change: transform;
+                    transform: scale(1) translate3d(0, 0, 0);
+                }
+                .custom-project-card:hover .custom-project-img {
+                    transform: scale(1.05) translate3d(0, 0, 0);
+                }
+                .project-title-arrow {
+                    display: inline-block;
+                    opacity: 0;
+                    transform: translateX(-6px);
+                    transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1), transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+                    margin-left: 0.5rem;
+                    font-weight: 300;
+                }
+                .custom-project-card:hover .project-title-arrow {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            `}} />
+
             {/* Global Navbar */}
             <Navbar />
 
             <main style={{ paddingTop: '15vh' }}>
-                {/* Hero / Header */}
-                <header className="px-4 md:px-[5vw] py-12 md:py-[8vh] flex flex-col items-start w-full">
-                    <span className="text-[0.85rem] uppercase tracking-[0.2em] text-[var(--text-secondary)] font-bold mb-4">Selected Works</span>
-                    <h1 className="projects-hero-title text-[clamp(2.5rem,7vw,7rem)] font-light leading-[0.95] mb-6 text-[var(--text-primary)]">
-                        <span className="line"><span className="word">Our Projects.</span></span>
-                    </h1>
-                </header>
-
-                {/* Portfolio Sections */}
-                <div className="portfolio-container px-4 md:px-[5vw] pb-24 md:pb-[15vh] flex items-center">
-                    <div className="flex flex-col md:flex-row w-full gap-10 md:gap-[3vw] h-auto md:h-[65vh]">
-                        {projects.map((project, index) => {
-                            let alignClass = 'md:self-center';
-                            if (index === 0) alignClass = 'md:self-end';
-                            else if (index === 1) alignClass = 'md:self-center';
-                            else if (index === 2) alignClass = 'md:self-start';
-                            else if (index === 3) alignClass = 'md:self-end'; // Wave pattern
+                {/* Portfolio Grid */}
+                <div className="portfolio-container px-4 md:px-[5vw] pb-24 md:pb-[15vh] w-full">
+                    <div className="flex flex-wrap justify-center gap-y-12 gap-x-8 w-full">
+                        {projects.map((project) => {
+                            const sentences = project.concept ? project.concept.split(/(?<=[.!?])\s+/) : [];
+                            
                             return (
-                            <Link href={`/projects/${project.id}`} key={project.id} className={`project-card flex-1 h-[40vh] md:h-[75%] w-full md:w-auto relative overflow-hidden block no-underline cursor-none rounded-xl md:rounded-none ${alignClass}`}
-                            onMouseMove={(e) => {
-                                const btn = e.currentTarget.querySelector('.view-btn');
-                                if (!btn) return;
-                                const rect = e.currentTarget.getBoundingClientRect();
-                                const x = e.clientX - rect.left;
-                                const y = e.clientY - rect.top;
-                                btn.style.left = `${x}px`;
-                                btn.style.top = `${y}px`;
-                            }}>
-                                <Image src={project.img} alt={project.title} fill sizes="(max-width: 768px) 100vw, 25vw" style={{ 
-                                    objectFit: 'cover',
-                                    filter: 'brightness(0.9)',
-                                    transition: 'filter 0.5s ease, transform 0.5s ease'
-                                }} 
-                                onMouseEnter={(e) => { e.currentTarget.style.filter = 'brightness(1.05)'; e.currentTarget.style.transform = 'scale(1.05)'; }}
-                                onMouseLeave={(e) => { e.currentTarget.style.filter = 'brightness(0.9)'; e.currentTarget.style.transform = 'scale(1)'; }}
-                                />
-                                
-                                {/* Gradient Overlay for Theme & Legibility */}
-                                <div style={{
-                                    position: 'absolute',
-                                    top: 0,
-                                    left: 0,
-                                    width: '100%',
-                                    height: '100%',
-                                    background: 'linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.6))',
-                                    pointerEvents: 'none',
-                                    zIndex: 5
-                                }} />
-                                
-                                <h2 style={{
-                                    position: 'absolute',
-                                    top: '50%',
-                                    left: '50%',
-                                    transform: 'translate(-50%, -50%)',
-                                    color: '#FFFFFF',
-                                    fontSize: 'clamp(1.5rem, 2.5vw, 3.5rem)',
-                                    fontWeight: 300,
-                                    margin: 0,
-                                    whiteSpace: 'nowrap',
-                                    zIndex: 10,
-                                    pointerEvents: 'none',
-                                    textShadow: '0 4px 20px rgba(0,0,0,0.3)'
-                                }}>
-                                    {project.title.replace('Project ', '')}
-                                </h2>
-
-                                {/* VIEW Button Overlay */}
-                                <div className="view-btn hidden md:block">VIEW</div>
-                            </Link>
+                                <Link 
+                                    href={`/projects/${project.id}`} 
+                                    key={project.id} 
+                                    className="project-card custom-project-card flex flex-col w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.334rem)] group no-underline cursor-pointer"
+                                >
+                                    <div className="w-full aspect-[4/3] relative overflow-hidden rounded-lg bg-[rgba(144,26,23,0.02)] mb-4">
+                                        <Image 
+                                            src={project.img} 
+                                            alt={project.title} 
+                                            fill 
+                                            quality={95}
+                                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 50vw" 
+                                            style={{ 
+                                                objectFit: 'cover'
+                                            }} 
+                                            className="custom-project-img"
+                                        />
+                                    </div>
+                                    <div className="flex flex-col gap-1 pl-1 mt-3">
+                                        <h2 className="text-[1.1rem] font-semibold text-[var(--text-primary)] normal-case tracking-normal transition-colors duration-300 flex items-center">
+                                            {project.title}
+                                            <span className="project-title-arrow">→</span>
+                                        </h2>
+                                        <span className="text-[0.85rem] font-normal text-[var(--text-secondary)] normal-case tracking-normal mb-2">
+                                            {project.meta}
+                                        </span>
+                                        <ScrollReveal>
+                                            <p className="text-[0.9rem] font-light leading-relaxed text-[var(--text-primary)] opacity-80 m-0">
+                                                {sentences.map((sentence, idx) => (
+                                                    <span key={idx} className="concept-sentence-wrapper">
+                                                        <span 
+                                                            className="concept-sentence" 
+                                                            style={{ transitionDelay: `${idx * 150}ms` }}
+                                                        >
+                                                            {sentence}
+                                                        </span>
+                                                    </span>
+                                                ))}
+                                            </p>
+                                        </ScrollReveal>
+                                    </div>
+                                </Link>
                             );
                         })}
                     </div>

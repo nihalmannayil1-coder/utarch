@@ -15,20 +15,12 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function Home() {
     const container = useRef(null);
-    const preloaderRef = useRef(null);
 
     const { scrollYProgress } = useScroll();
     const [isScrolled, setIsScrolled] = useState(false);
-    const [isInitialLoad, setIsInitialLoad] = useState(true);
     const [isMobile, setIsMobile] = useState(false);
 
     useEffect(() => {
-        if (sessionStorage.getItem('preloaderPlayed')) {
-            setIsInitialLoad(false);
-        } else {
-            sessionStorage.setItem('preloaderPlayed', 'true');
-        }
-
         // Initialize scroll position instantly
         if (window.scrollY > 50) {
             setIsScrolled(true);
@@ -57,18 +49,6 @@ export default function Home() {
 
 
     useGSAP(() => {
-        const tl = gsap.timeline();
-        
-        // Preloader Animation
-        if (!sessionStorage.getItem('preloaderPlayedGsap')) {
-            tl.to('.progress-bar', { width: '100%', duration: 1.5, ease: 'power3.inOut' })
-              .to('.preloader-text', { opacity: 1, duration: 0.5, ease: 'power2.out' }, "-=0.5")
-              .to('.preloader', { yPercent: -100, duration: 1, ease: 'power4.inOut', delay: 0.5 });
-            sessionStorage.setItem('preloaderPlayedGsap', 'true');
-        } else {
-            gsap.set('.preloader', { display: 'none' });
-        }
-
         // Vision Section Scroll Animation (Premium Staggered Text Reveal)
         const visionHeadingElement = document.querySelector('.vision-heading');
         let visionHeadingSplit = null;
@@ -159,30 +139,20 @@ export default function Home() {
             }
         });
 
+        // Ensure all ScrollTrigger coordinates are recalculated after React hydration/rendering
+        const refreshTimeout = setTimeout(() => {
+            ScrollTrigger.refresh();
+        }, 200);
+
         // Cleanup split-type instances on unmount/refresh
         return () => {
             if (visionHeadingSplit) visionHeadingSplit.revert();
+            clearTimeout(refreshTimeout);
         };
-
-        // Ensure all ScrollTrigger coordinates are recalculated after React hydration/rendering
-        setTimeout(() => {
-            ScrollTrigger.refresh();
-        }, 200);
     }, { scope: container });
 
     return (
         <div ref={container}>
-            {/* Preloader */}
-            <div className="preloader" ref={preloaderRef}>
-                <div className="preloader-text flex flex-col items-center justify-center text-center" style={{ textTransform: 'lowercase', letterSpacing: 'normal' }}>
-                    <span className="font-medium tracking-[0.05em] text-[1.8rem] leading-none mb-1">urbantrop</span>
-                    <span className="font-light opacity-80 text-[0.95rem] tracking-[0.05em] leading-none">architecture.</span>
-                </div>
-                <div className="progress-bar-container">
-                    <div className="progress-bar"></div>
-                </div>
-            </div>
-
             {/* Background Noise */}
             <div className="noise-overlay"></div>
 
