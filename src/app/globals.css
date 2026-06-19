@@ -438,6 +438,31 @@ h1, h2, h3, h4 {
     .hero-title {
         font-size: clamp(2.2rem, 9vw, 6rem);
     }
+
+    /* --- Global Mobile Typography Alignment Fixes --- */
+    /* Prevents text from touching the edge and shifts it slightly right */
+    .about-title-reveal h1,
+    .about-intro-text,
+    .philosophy-section h2,
+    .philosophy-section .flex-col,
+    .service-card,
+    .process-step-item,
+    .process-section > div > h2,
+    .contact-container {
+        padding-left: 1.75rem !important; 
+        padding-right: 1.5rem !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+    }
+
+    /* Explicit Text Justification */
+    .about-intro-text p, 
+    .philosophy-section p, 
+    .service-card p, 
+    .process-step-item p {
+        text-align: justify !important;
+        hyphens: auto;
+    }
 }
 
 /* --- About Section Fluid Glass Lens Cursor Reveal --- */

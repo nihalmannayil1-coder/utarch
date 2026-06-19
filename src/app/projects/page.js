@@ -138,15 +138,45 @@ export default function ProjectsPage() {
     ];
 
     useGSAP(() => {
-        // Project Cards Entry Animation
-        gsap.from('.project-card', {
-            y: 50,
-            opacity: 0,
-            duration: 1,
-            stagger: 0.1,
-            ease: 'power3.out',
-            delay: 0.2
-        });
+        const isMobileView = window.innerWidth < 768;
+        
+        if (isMobileView) {
+            const cards = gsap.utils.toArray('.project-card');
+            cards.forEach((card, index) => {
+                if (index === 0) {
+                    // Hero card animation - fade in immediately on load
+                    gsap.from(card, {
+                        opacity: 0,
+                        duration: 1.8,
+                        ease: 'power2.out',
+                        delay: 0.1
+                    });
+                } else {
+                    // Subsequent cards trigger on scroll
+                    gsap.from(card, {
+                        scrollTrigger: {
+                            trigger: card,
+                            start: "top bottom-=50",
+                            toggleActions: "play none none reverse"
+                        },
+                        y: 60,
+                        opacity: 0,
+                        duration: 1.2,
+                        ease: 'power3.out'
+                    });
+                }
+            });
+        } else {
+            // Original desktop animation
+            gsap.from('.project-card', {
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.1,
+                ease: 'power3.out',
+                delay: 0.2
+            });
+        }
     }, { scope: container });
 
     return (
@@ -183,6 +213,109 @@ export default function ProjectsPage() {
                     opacity: 1;
                     transform: translateX(0);
                 }
+
+                /* --- MOBILE-ONLY PREMIUM REDESIGN --- */
+                @media (max-width: 768px) {
+                    .portfolio-container {
+                        padding-left: 0 !important;
+                        padding-right: 0 !important;
+                    }
+                    .portfolio-grid {
+                        gap: 5rem !important; /* Generous white space */
+                        display: flex;
+                        flex-direction: column;
+                    }
+                    .custom-project-card {
+                        margin-bottom: 2rem;
+                    }
+                    /* --- First Project as Hero --- */
+                    .custom-project-card:first-child {
+                        margin-bottom: 3.5rem !important;
+                        padding-top: 2rem !important; /* Spacing below navigation */
+                    }
+                    .custom-project-card:first-child .mobile-img-container {
+                        height: 80vh !important;
+                        aspect-ratio: auto !important;
+                        width: calc(100% - 2.5rem) !important;
+                        margin-left: 1.25rem;
+                        margin-right: 1.25rem;
+                        border-radius: 16px !important;
+                        box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+                    }
+                    .custom-project-card:first-child .mobile-title {
+                        font-size: 2.2rem !important;
+                        margin-bottom: 1rem;
+                    }
+                    .custom-project-card:first-child .mobile-category {
+                        font-size: 0.85rem !important;
+                    }
+
+                    .mobile-img-container {
+                        border-radius: 16px !important;
+                        aspect-ratio: 4/5 !important; /* More cinematic vertical ratio */
+                        margin-left: 1.25rem;
+                        margin-right: 1.25rem;
+                        width: calc(100% - 2.5rem) !important;
+                        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+                    }
+                    .mobile-img-container::after {
+                        content: "";
+                        position: absolute;
+                        top: 0; left: 0; right: 0; bottom: 0;
+                        background: linear-gradient(to bottom, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.65) 100%);
+                        z-index: 10;
+                        pointer-events: none;
+                        border-radius: 16px;
+                    }
+                    .mobile-text-overlay {
+                        display: flex !important;
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        right: 0;
+                        bottom: 0;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        z-index: 20;
+                        text-align: center;
+                        padding: 2rem;
+                    }
+                    .mobile-title {
+                        color: #ffffff;
+                        text-transform: uppercase;
+                        font-weight: 300;
+                        letter-spacing: 0.25em;
+                        font-size: 1.6rem;
+                        margin-bottom: 0.75rem;
+                        text-shadow: 0 4px 12px rgba(0,0,0,0.4);
+                        line-height: 1.2;
+                    }
+                    .mobile-category {
+                        color: rgba(255,255,255,0.75);
+                        font-size: 0.75rem;
+                        letter-spacing: 0.2em;
+                        text-transform: uppercase;
+                        font-weight: 400;
+                    }
+                    .desktop-title-meta {
+                        display: none !important;
+                    }
+                    .desktop-concept {
+                        padding: 0 1.5rem;
+                        text-align: center;
+                        margin-top: 1rem !important;
+                    }
+                    /* Subtle zoom on tap for mobile */
+                    .custom-project-card:active .custom-project-img {
+                        transform: scale(1.05) translate3d(0, 0, 0);
+                    }
+                }
+                @media (min-width: 769px) {
+                    .mobile-text-overlay {
+                        display: none !important;
+                    }
+                }
             `}} />
 
             {/* Global Navbar */}
@@ -191,7 +324,7 @@ export default function ProjectsPage() {
             <main style={{ paddingTop: '15vh' }}>
                 {/* Portfolio Grid */}
                 <div className="portfolio-container px-4 md:px-[5vw] pb-24 md:pb-[15vh] w-full">
-                    <div className="flex flex-wrap justify-center gap-y-12 gap-x-8 w-full">
+                    <div className="portfolio-grid flex flex-wrap justify-center gap-y-12 gap-x-8 w-full">
                         {projects.map((project) => {
                             const sentences = project.concept ? project.concept.split(/(?<=[.!?])\s+/) : [];
                             
@@ -201,41 +334,49 @@ export default function ProjectsPage() {
                                     key={project.id} 
                                     className="project-card custom-project-card flex flex-col w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.334rem)] group no-underline cursor-pointer"
                                 >
-                                    <div className="w-full aspect-[4/3] relative overflow-hidden rounded-lg bg-[rgba(144,26,23,0.02)] mb-4">
+                                    <div className="w-full aspect-[4/3] relative overflow-hidden rounded-lg bg-[rgba(144,26,23,0.02)] mb-4 mobile-img-container">
                                         <Image 
                                             src={project.img} 
                                             alt={project.title} 
                                             fill 
-                                            quality={95}
+                                            quality={100}
                                             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 50vw" 
                                             style={{ 
                                                 objectFit: 'cover'
                                             }} 
                                             className="custom-project-img"
                                         />
+                                        <div className="mobile-text-overlay hidden">
+                                            <h2 className="mobile-title">{project.title}</h2>
+                                            <span className="mobile-category">{project.meta}</span>
+                                        </div>
                                     </div>
                                     <div className="flex flex-col gap-1 pl-1 mt-3">
-                                        <h2 className="text-[1.1rem] font-semibold text-[var(--text-primary)] normal-case tracking-normal transition-colors duration-300 flex items-center">
-                                            {project.title}
-                                            <span className="project-title-arrow">→</span>
-                                        </h2>
-                                        <span className="text-[0.85rem] font-normal text-[var(--text-secondary)] normal-case tracking-normal mb-2">
-                                            {project.meta}
-                                        </span>
-                                        <ScrollReveal>
-                                            <p className="text-[0.9rem] font-light leading-relaxed text-[var(--text-primary)] opacity-80 m-0">
-                                                {sentences.map((sentence, idx) => (
-                                                    <span key={idx} className="concept-sentence-wrapper">
-                                                        <span 
-                                                            className="concept-sentence" 
-                                                            style={{ transitionDelay: `${idx * 150}ms` }}
-                                                        >
-                                                            {sentence}
+                                        <div className="desktop-title-meta flex flex-col gap-1">
+                                            <h2 className="text-[1.1rem] font-semibold text-[var(--text-primary)] normal-case tracking-normal transition-colors duration-300 flex items-center">
+                                                {project.title}
+                                                <span className="project-title-arrow">→</span>
+                                            </h2>
+                                            <span className="text-[0.85rem] font-normal text-[var(--text-secondary)] normal-case tracking-normal mb-2">
+                                                {project.meta}
+                                            </span>
+                                        </div>
+                                        <div className="desktop-concept">
+                                            <ScrollReveal>
+                                                <p className="text-[0.9rem] font-light leading-relaxed text-[var(--text-primary)] opacity-80 m-0">
+                                                    {sentences.map((sentence, idx) => (
+                                                        <span key={idx} className="concept-sentence-wrapper">
+                                                            <span 
+                                                                className="concept-sentence" 
+                                                                style={{ transitionDelay: `${idx * 150}ms` }}
+                                                            >
+                                                                {sentence}
+                                                            </span>
                                                         </span>
-                                                    </span>
-                                                ))}
-                                            </p>
-                                        </ScrollReveal>
+                                                    ))}
+                                                </p>
+                                            </ScrollReveal>
+                                        </div>
                                     </div>
                                 </Link>
                             );

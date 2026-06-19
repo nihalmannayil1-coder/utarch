@@ -15,7 +15,7 @@ export default function RootLayout({ children }) {
         <link href="https://api.fontshare.com/v2/css?f[]=nohemi@400,300,500,200,100&display=swap" rel="stylesheet" />
         <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap" rel="stylesheet" />
       </head>
-      <body>
+      <body className="overflow-x-hidden max-w-[100vw] relative">
         <CanvasBackground />
         <PageTransition />
         <SmoothScrolling>

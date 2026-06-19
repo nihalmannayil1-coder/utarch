@@ -44,6 +44,37 @@ function ScrollReveal({ children }) {
 
 export default function CategoryPage({ params }) {
     const { category } = React.use(params);
+    const carouselRef = React.useRef(null);
+    const [currentSlide, setCurrentSlide] = React.useState(1);
+    
+    // Interactive gallery state
+    const [activeImage, setActiveImage] = React.useState(null);
+    const [isTransitioning, setIsTransitioning] = React.useState(false);
+
+    // Reset active image when category changes
+    React.useEffect(() => {
+        setActiveImage(null);
+    }, [category]);
+
+    const handleScroll = () => {
+        if (carouselRef.current && window.innerWidth < 768) {
+            const { scrollLeft, clientWidth } = carouselRef.current;
+            const children = Array.from(carouselRef.current.children);
+            let closestIndex = 0;
+            let minDistance = Infinity;
+            const center = scrollLeft + clientWidth / 2;
+            
+            children.forEach((child, index) => {
+                const childCenter = child.offsetLeft + child.offsetWidth / 2 - carouselRef.current.offsetLeft;
+                const distance = Math.abs(center - childCenter);
+                if (distance < minDistance) {
+                    minDistance = distance;
+                    closestIndex = index;
+                }
+            });
+            setCurrentSlide(closestIndex + 1);
+        }
+    };
 
     const projectData = {
         'aaram': {
@@ -272,6 +303,20 @@ export default function CategoryPage({ params }) {
 
     const data = projectData[category];
 
+    const handleThumbnailClick = (imgSrc) => {
+        // Only run on mobile as requested
+        if (window.innerWidth >= 768) return;
+        
+        const currentActive = activeImage || data?.img;
+        if (imgSrc === currentActive || isTransitioning) return;
+        
+        setIsTransitioning(true);
+        setTimeout(() => {
+            setActiveImage(imgSrc);
+            setIsTransitioning(false);
+        }, 300);
+    };
+
     if (!data) {
         notFound();
     }
@@ -280,10 +325,165 @@ export default function CategoryPage({ params }) {
     const sentences = data.concept ? data.concept.split(/(?<=[.!?])\s+/) : [];
 
     return (
-        <main className="min-h-screen bg-transparent text-[var(--text-primary)] pb-24">
+        <main className="min-h-screen bg-transparent text-[var(--text-primary)] pb-32 w-full overflow-x-hidden relative max-w-[100vw]">
+            <style dangerouslySetInnerHTML={{ __html: `
+
+                /* ============================================
+                   MOBILE-ONLY PREMIUM REDESIGN
+                   max-width: 768px
+                ============================================ */
+                @media (max-width: 768px) {
+
+                    /* --- Mobile Explicit Padding --- */
+                    .mobile-page-padding {
+                        padding-left: 2rem !important; /* 32px side padding */
+                        padding-right: 2rem !important;
+                        box-sizing: border-box !important;
+                    }
+
+                    /* --- Carousel Gallery --- */
+                    .mobile-gallery-carousel {
+                        display: flex !important;
+                        flex-wrap: nowrap !important;
+                        overflow-x: auto !important;
+                        scroll-snap-type: x mandatory !important;
+                        gap: 1.25rem !important;
+                        padding-bottom: 0.5rem !important;
+                        margin-left: -2rem;
+                        margin-right: -2rem;
+                        padding-left: 2rem;
+                        padding-right: 2rem;
+                        -webkit-overflow-scrolling: touch;
+                        scrollbar-width: none;
+                    }
+                    .mobile-gallery-carousel::-webkit-scrollbar { display: none; }
+                    .mobile-gallery-item {
+                        flex: 0 0 80% !important;
+                        scroll-snap-align: center !important;
+                        aspect-ratio: 4/5 !important;
+                        border-radius: 14px !important;
+                        box-shadow: 0 8px 24px rgba(0,0,0,0.08) !important;
+                        transition: transform 0.4s ease, opacity 0.4s ease;
+                    }
+
+                    /* --- Hero Image --- */
+                    .hero-image-container {
+                        border-radius: 14px !important;
+                        margin-top: 0.75rem !important;
+                        box-shadow: 0 12px 32px rgba(0,0,0,0.1) !important;
+                        height: 68vh !important;
+                        margin-bottom: 1.5rem !important; /* 24px spacing below hero */
+                    }
+
+                    /* --- Counter --- */
+                    .gallery-counter {
+                        display: block !important;
+                        text-align: right;
+                        font-size: 0.72rem;
+                        letter-spacing: 0.3em;
+                        text-transform: uppercase;
+                        opacity: 0.5;
+                        margin-bottom: 1rem;
+                        font-weight: 500;
+                    }
+
+                    /* --- Info panel: full editorial layout --- */
+                    .mobile-info-section {
+                        margin-top: 0 !important;
+                        padding-top: 0 !important;
+                        border-top: none !important;
+                        gap: 0 !important;
+                    }
+
+                    /* Section block: generous vertical spacing */
+                    .mobile-section-block {
+                        padding-top: 2.5rem;
+                        padding-bottom: 2.5rem;
+                        border-bottom: 1px solid rgba(0,0,0,0.07);
+                    }
+                    .mobile-section-block:last-child {
+                        border-bottom: none;
+                    }
+
+                    /* Section eyebrow label */
+                    .mobile-eyebrow {
+                        display: block;
+                        font-size: 0.65rem;
+                        font-weight: 700;
+                        letter-spacing: 0.3em;
+                        text-transform: uppercase;
+                        opacity: 0.45;
+                        margin-bottom: 0.85rem;
+                    }
+
+                    /* Project title */
+                    .mobile-project-title {
+                        font-size: 2rem !important; /* 32px */
+                        font-weight: 300 !important;
+                        letter-spacing: 0.08em !important;
+                        line-height: 1.1 !important;
+                        text-transform: uppercase;
+                    }
+
+                    /* Concept text */
+                    .mobile-concept-text {
+                        font-size: 1.05rem !important; /* ~16.8px */
+                        line-height: 1.85 !important;
+                        font-weight: 300 !important;
+                        opacity: 0.88;
+                        max-width: 100%;
+                        text-align: justify !important;
+                    }
+
+                    /* Specs: stacked rows — label on top, value below */
+                    .mobile-spec-row {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 0.25rem;
+                        padding-top: 1.1rem;
+                        padding-bottom: 1.1rem;
+                        border-bottom: 1px solid rgba(0,0,0,0.06);
+                    }
+                    .mobile-spec-row:last-child {
+                        border-bottom: none;
+                    }
+                    .mobile-spec-label {
+                        font-size: 0.65rem;
+                        font-weight: 700;
+                        letter-spacing: 0.25em;
+                        text-transform: uppercase;
+                        opacity: 0.45;
+                    }
+                    .mobile-spec-value {
+                        font-size: 0.97rem;
+                        font-weight: 300;
+                        line-height: 1.5;
+                        opacity: 0.9;
+                    }
+
+                    /* Hide the original desktop spec layout on mobile */
+                    .desktop-spec-row {
+                        display: none !important;
+                    }
+                    .mobile-specs-list {
+                        display: flex !important;
+                    }
+                }
+
+                /* Desktop: hide mobile-spec layout */
+                @media (min-width: 769px) {
+                    .gallery-counter { display: none !important; }
+                    .mobile-section-block { padding-top: 0; padding-bottom: 0; border-bottom: none; }
+                    .mobile-eyebrow { display: none !important; }
+                    .mobile-specs-list { display: none !important; }
+                    .desktop-spec-row { display: flex !important; }
+                    .mobile-concept-text { line-height: inherit !important; font-size: inherit !important; }
+                    .mobile-project-title { font-size: 2.2rem !important; }
+                }
+            `}} />
             
-            {/* Top Back Nav (optional design space padding) */}
-            <div className="px-4 md:px-[5vw] pt-8">
+            {/* Top Back Nav */}
+            <div className="mobile-page-padding md:px-[5vw] pt-8">
                 <Link 
                     href="/projects" 
                     className="inline-flex items-center gap-2 text-[0.9rem] font-medium tracking-wide no-underline text-[var(--text-primary)] opacity-70 hover:opacity-100 transition-opacity duration-300"
@@ -292,33 +492,43 @@ export default function CategoryPage({ params }) {
                 </Link>
             </div>
 
-            {/* 1. Large Featured Image Hero Area (65% of viewport height) */}
-            <section className="px-4 md:px-[5vw] pt-6 pb-12 w-full">
-                <div className="w-full h-[65vh] relative overflow-hidden rounded-2xl bg-[rgba(144,26,23,0.02)] shadow-sm">
+            {/* Hero Image */}
+            <section className="mobile-page-padding md:px-[5vw] pt-5 pb-4 md:pb-12 w-full">
+                <div className="hero-image-container w-full h-[65vh] relative overflow-hidden rounded-2xl bg-[rgba(144,26,23,0.02)] shadow-sm">
                     <Image 
-                        src={data.img} 
+                        src={activeImage || data.img} 
                         alt={data.title} 
                         fill 
                         priority 
-                        quality={95}
+                        quality={100}
                         style={{ objectFit: 'cover' }} 
                         sizes="(max-width: 768px) 100vw, 95vw"
+                        className={`transition-opacity duration-300 ease-in-out ${isTransitioning ? 'opacity-0' : 'opacity-100'}`}
                     />
                 </div>
             </section>
 
-            {/* Two Column Product Showcase Layout */}
-            <div className="px-4 md:px-[5vw] flex flex-col lg:flex-row gap-16 lg:gap-24 w-full items-start pt-12 md:pt-20">
+            {/* Main Content Layout */}
+            <div className="mobile-page-padding md:px-[5vw] flex flex-col lg:flex-row gap-12 lg:gap-24 w-full items-start pt-4 md:pt-20">
                 
-                {/* Left Column (approximately 65% width): Related Images Grid */}
-                <div className="w-full lg:w-[65%] flex flex-col gap-6">
-                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-5">
+                {/* Gallery carousel column */}
+                <div className="w-full lg:w-[65%] flex flex-col">
+                    <div className="gallery-counter">
+                        {currentSlide} / {data.gallery ? data.gallery.length : 3}
+                    </div>
+                    <div 
+                        ref={carouselRef}
+                        onScroll={handleScroll}
+                        className="mobile-gallery-carousel grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-5"
+                    >
                         {data.gallery ? (
                             data.gallery.map((imgSrc, index) => {
+                                const isActive = imgSrc === (activeImage || data.img);
                                 return (
                                     <div 
                                         key={index} 
-                                        className="aspect-[4/5] bg-[rgba(144,26,23,0.02)] overflow-hidden relative rounded-xl transition-all duration-500 hover:scale-[1.02] shadow-sm opacity-90 hover:opacity-100"
+                                        onClick={() => handleThumbnailClick(imgSrc)}
+                                        className={`mobile-gallery-item aspect-[4/5] overflow-hidden relative rounded-xl transition-all duration-300 shadow-sm cursor-pointer ${isActive ? 'border-2 border-[var(--accent-maroon)] opacity-100 scale-[1.02]' : 'bg-[rgba(144,26,23,0.02)] opacity-60 hover:opacity-100'}`}
                                     >
                                         <Image 
                                             src={imgSrc} 
@@ -326,7 +536,7 @@ export default function CategoryPage({ params }) {
                                             fill 
                                             quality={95}
                                             style={{ objectFit: 'cover' }} 
-                                            sizes="(max-width: 768px) 50vw, 33vw" 
+                                            sizes="(max-width: 768px) 85vw, 33vw" 
                                         />
                                     </div>
                                 );
@@ -335,7 +545,7 @@ export default function CategoryPage({ params }) {
                             [1, 2, 3].map((item) => (
                                 <div 
                                     key={item} 
-                                    className="aspect-[4/5] bg-[rgba(144,26,23,0.02)] flex items-center justify-center text-[var(--text-secondary)] text-xs rounded-xl"
+                                    className="mobile-gallery-item aspect-[4/5] bg-[rgba(144,26,23,0.02)] flex items-center justify-center text-[var(--text-secondary)] text-xs rounded-xl"
                                 >
                                     IMAGE PLACEHOLDER
                                 </div>
@@ -344,33 +554,33 @@ export default function CategoryPage({ params }) {
                     </div>
                 </div>
 
-                {/* Right Column (approximately 30% width): Product Information Panel (Sticky) */}
-                <div className="w-full lg:w-[30%] lg:sticky lg:top-[14vh] flex flex-col gap-12 self-start py-4">
+                {/* Info panel */}
+                <div className="w-full lg:w-[30%] lg:sticky lg:top-[14vh] flex flex-col self-start mobile-info-section">
                     
-                    {/* Project Name */}
-                    <div className="flex flex-col gap-3 border-b border-[rgba(144,26,23,0.08)] pb-6">
-                        <span className="text-[0.8rem] font-semibold tracking-[0.15em] text-[var(--text-secondary)] uppercase section-label">
-                            Project Name
+                    {/* ── Project Title ── */}
+                    <div className="mobile-section-block flex flex-col gap-2 border-b border-[rgba(144,26,23,0.08)] pb-6 pt-8 md:pt-4">
+                        <span className="mobile-eyebrow text-[0.8rem] font-semibold tracking-[0.15em] text-[var(--text-secondary)] uppercase section-label">
+                            Project
                         </span>
-                        <h2 className="text-[2.2rem] md:text-[2.6rem] font-light tracking-wider text-[var(--text-primary)] m-0 leading-tight uppercase animate-title-reveal">
+                        <h2 className="mobile-project-title text-[2.2rem] md:text-[2.6rem] font-light tracking-wider text-[var(--text-primary)] m-0 leading-tight uppercase animate-title-reveal">
                             {data.title}
                         </h2>
                     </div>
 
-                    {/* Concept */}
+                    {/* ── Concept Overview ── */}
                     <ScrollReveal>
-                        <div className="flex flex-col gap-3">
-                            <span className="text-[0.8rem] font-semibold tracking-[0.15em] text-[var(--text-secondary)] uppercase section-label">
+                        <div className="mobile-section-block flex flex-col gap-3">
+                            <span className="mobile-eyebrow text-[0.8rem] font-semibold tracking-[0.15em] text-[var(--text-secondary)] uppercase section-label">
                                 Concept Overview
                             </span>
-                            <p className="text-[1.1rem] md:text-[1.2rem] font-light leading-relaxed text-[var(--text-primary)] m-0">
+                            <p className="mobile-concept-text text-[1rem] md:text-[1.2rem] font-light leading-relaxed text-[var(--text-primary)] m-0">
                                 {sentences.map((sentence, idx) => (
                                     <span key={idx} className="concept-sentence-wrapper">
                                         <span 
                                             className="concept-sentence" 
                                             style={{ transitionDelay: `${idx * 150}ms` }}
                                         >
-                                            {sentence}
+                                            {sentence}{' '}
                                         </span>
                                     </span>
                                 ))}
@@ -378,28 +588,49 @@ export default function CategoryPage({ params }) {
                         </div>
                     </ScrollReveal>
 
-                    {/* Details/Metadata */}
+                    {/* ── Specifications ── */}
                     <ScrollReveal>
-                        <div className="flex flex-col gap-3 pt-4">
-                            <span className="text-[0.8rem] font-semibold tracking-[0.15em] text-[var(--text-secondary)] uppercase section-label">
+                        <div className="mobile-section-block flex flex-col gap-1">
+                            <span className="mobile-eyebrow text-[0.8rem] font-semibold tracking-[0.15em] text-[var(--text-secondary)] uppercase section-label mb-1">
                                 Specifications
                             </span>
+
+                            {/* Desktop layout: side-by-side */}
                             {data.specs ? (
                                 <div className="flex flex-col gap-3 mt-1">
                                     {Object.entries(data.specs).map(([key, val], idx) => (
                                         <div 
                                             key={key} 
-                                            className="spec-row spec-divider flex justify-between pb-2.5 text-[0.95rem] md:text-[1rem] font-normal tracking-wide text-[var(--text-primary)]"
+                                            className="desktop-spec-row spec-row spec-divider flex justify-between gap-4 pb-2.5 text-[0.95rem] md:text-[1rem] font-normal tracking-wide text-[var(--text-primary)]"
                                             style={{ transitionDelay: `${idx * 150}ms` }}
                                         >
-                                            <span className="opacity-60 uppercase text-[0.75rem] font-semibold tracking-wider">{key}</span>
-                                            <span className="font-light spec-value">{val}</span>
+                                            <span className="opacity-60 uppercase text-[0.75rem] font-semibold tracking-wider flex-shrink-0">{key}</span>
+                                            <span className="font-light spec-value text-right leading-snug">{val}</span>
                                         </div>
                                     ))}
                                 </div>
                             ) : (
-                                <div className="text-[0.95rem] md:text-[1.05rem] font-medium tracking-widest text-[var(--text-primary)] uppercase opacity-90 spec-row">
+                                <div className="desktop-spec-row text-[0.95rem] md:text-[1.05rem] font-medium tracking-widest text-[var(--text-primary)] uppercase opacity-90 spec-row">
                                     {data.meta}
+                                </div>
+                            )}
+
+                            {/* Mobile layout: label above value (stacked) */}
+                            {data.specs ? (
+                                <div className="mobile-specs-list hidden flex-col">
+                                    {Object.entries(data.specs).map(([key, val]) => (
+                                        <div key={key} className="mobile-spec-row">
+                                            <span className="mobile-spec-label">{key}</span>
+                                            <span className="mobile-spec-value text-[var(--text-primary)]">{val}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            ) : (
+                                <div className="mobile-specs-list hidden">
+                                    <div className="mobile-spec-row">
+                                        <span className="mobile-spec-label">Category</span>
+                                        <span className="mobile-spec-value text-[var(--text-primary)]">{data.meta}</span>
+                                    </div>
                                 </div>
                             )}
                         </div>
