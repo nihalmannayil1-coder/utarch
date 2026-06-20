@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function Navbar() {
@@ -68,8 +69,8 @@ export default function Navbar() {
             >
                 <Link href="/#hero" style={{ textDecoration: 'none', color: 'inherit' }} onClick={() => setMenuOpen(false)}>
                     <div className="logo">
-                        <span className="logo-brand">urbantrop</span>
-                        <span className="logo-sub">architecture.</span>
+                        <span className="logo-brand" style={{ color: 'var(--text-primary)' }}>urbantrop</span>
+                        <span className="logo-sub" style={{ color: 'var(--text-primary)' }}>architecture.</span>
                     </div>
                 </Link>
 

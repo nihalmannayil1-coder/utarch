@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 import { gsap } from "gsap";
 
 export default function PageTransition() {
@@ -88,8 +89,8 @@ export default function PageTransition() {
                     marginBottom: '2rem'
                 }}
             >
-                <span className="font-medium tracking-[0.05em] text-[1.8rem] leading-none mb-1 text-[var(--text-primary)]">urbantrop</span>
-                <span className="font-light opacity-80 text-[0.95rem] tracking-[0.05em] leading-none text-[var(--text-secondary)]">architecture.</span>
+                <span className="font-medium tracking-[0.05em] text-[1.8rem] leading-none mb-1" style={{ color: 'var(--text-primary)' }}>urbantrop</span>
+                <span className="font-light text-[0.95rem] tracking-[0.05em] leading-none" style={{ color: 'var(--text-primary)' }}>architecture.</span>
             </div>
             <div className="progress-bar-container">
                 <div 

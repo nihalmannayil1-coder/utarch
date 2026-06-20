@@ -98,8 +98,8 @@ export default function AboutPage() {
                 
                 {/* About Intro Section */}
                 <section className="px-4 md:px-[8vw] max-w-[1400px] mx-auto w-full grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 md:gap-16 items-start lg:pl-[6vw]">
-                    <div className="about-title-reveal">
-                        <h1 className="text-[clamp(3.5rem,7vw,7.5rem)] font-light leading-[0.95] text-[var(--text-primary)] tracking-wide uppercase">
+                    <div className="about-title-reveal flex lg:justify-end">
+                        <h1 className="text-[clamp(3.5rem,7vw,7.5rem)] font-light leading-[0.95] text-[var(--text-primary)] tracking-wide uppercase ml-[15vw] md:ml-[20vw] lg:ml-0 lg:mr-4">
                             About
                         </h1>
                     </div>
@@ -114,22 +114,13 @@ export default function AboutPage() {
                 </section>
 
                 {/* Philosophy Section */}
-                <section className="philosophy-section px-4 md:px-[8vw] max-w-[1400px] mx-auto w-full grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 md:gap-16 items-center border-t border-[rgba(144,26,23,0.12)] pt-16">
-                    <div className="flex justify-center lg:justify-start">
-                        <div className="w-[260px] h-[260px] md:w-[320px] md:h-[320px] relative overflow-hidden flex items-center justify-center bg-transparent border border-[rgba(144,26,23,0.1)] rounded-full p-4">
-                            <Image 
-                                src="/images/sketch.webp" 
-                                alt="Architect sketch" 
-                                fill
-                                sizes="(max-width: 768px) 260px, 320px"
-                                className="object-contain opacity-80 mix-blend-multiply p-4" 
-                            />
-                        </div>
-                    </div>
-                    <div className="flex flex-col gap-6 max-w-[850px] lg:pl-[6vw] lg:pr-[4vw]">
-                        <h2 className="text-[1.8rem] md:text-[2.2rem] font-medium text-[var(--text-primary)] tracking-wide uppercase">
+                <section className="philosophy-section px-4 md:px-[8vw] max-w-[1400px] mx-auto w-full grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 md:gap-16 items-start pt-16 lg:pl-[6vw]">
+                    <div className="flex lg:justify-end">
+                        <h2 className="text-[clamp(1.8rem,3vw,3.4rem)] font-light leading-[0.95] text-[var(--text-primary)] tracking-wide uppercase ml-[15vw] md:ml-[20vw] lg:ml-0 lg:-mr-[70px] lg:text-right whitespace-nowrap">
                             Our Philosophy
                         </h2>
+                    </div>
+                    <div className="flex flex-col gap-6 max-w-[850px] lg:pl-[6vw] lg:pr-[4vw]">
                         <div className="flex flex-col gap-6 text-[1.1rem] md:text-[1.2rem] font-light leading-[1.8] text-[var(--text-secondary)] opacity-90">
                             <p>
                                 Our design philosophy embraces simplicity, attention to detail, and a strong connection between the built environment and its surroundings. Whether designing a residence, commercial space, hospitality project, or institutional development, we strive to create architecture that is contemporary yet timeless, expressive yet responsible.
@@ -178,8 +169,11 @@ export default function AboutPage() {
                         />
                     </div>
 
-                    {/* Centered Frank Gehry Quote */}
-                    <div className="w-full max-w-[800px] mx-auto text-center mt-20 px-6 flex flex-col items-center gap-4">
+                </section>
+
+                {/* Centered Footer & Quote Section */}
+                <section className="w-full min-h-[70vh] flex flex-col justify-center items-center pb-10 pt-[15vh]">
+                    <div className="w-full max-w-[800px] mx-auto text-center px-6 flex flex-col items-center gap-4 mb-24">
                         <blockquote className="text-[1.4rem] md:text-[1.8rem] font-light italic leading-relaxed text-[var(--text-primary)] font-serif max-w-[700px]">
                             "Architecture should speak of its time and place, but yearn for timelessness."
                         </blockquote>
@@ -187,10 +181,9 @@ export default function AboutPage() {
                             — Frank Gehry
                         </cite>
                     </div>
-                </section>
 
-                {/* Minimalist Copyright & Socials Bottom */}
-                <footer className="px-4 md:px-[8vw] max-w-[1400px] mx-auto w-full flex flex-col items-center gap-5 pt-12 border-t border-[rgba(144,26,23,0.06)]">
+                    {/* Minimalist Copyright & Socials Bottom */}
+                    <footer className="px-4 md:px-[8vw] max-w-[1400px] mx-auto w-full flex flex-col items-center gap-5 pt-16 mt-24 border-t border-[rgba(144,26,23,0.06)]">
                     <div className="flex gap-6 items-center">
                         <a 
                             href="https://www.instagram.com/urbantrop_architects?igsh=MW11eHJ5YmtoZmEwZg==" 
@@ -218,11 +211,36 @@ export default function AboutPage() {
                                 <circle cx="4" cy="4" r="2"></circle>
                             </svg>
                         </a>
+                        <a 
+                            href="https://wa.me/917356518438" 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            className="text-[var(--text-primary)] opacity-60 hover:opacity-100 hover:scale-110 transition-all duration-300"
+                            aria-label="WhatsApp"
+                        >
+                            <svg className="w-5 h-5 stroke-current fill-none" viewBox="0 0 24 24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9l-5.05.9" />
+                                <path d="M9 10a.5.5 0 0 0 1 0v-1a.5.5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0 -1h-1a.5.5 0 0 0 0 1" />
+                            </svg>
+                        </a>
+                        <a 
+                            href="https://youtube.com" 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            className="text-[var(--text-primary)] opacity-60 hover:opacity-100 hover:scale-110 transition-all duration-300"
+                            aria-label="YouTube"
+                        >
+                            <svg className="w-5 h-5 stroke-current fill-none" viewBox="0 0 24 24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+                              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                            </svg>
+                        </a>
                     </div>
                     <div className="text-[0.8rem] opacity-40 tracking-wider">
-                        © 2026 URBANTROP • SPATIAL DESIGN ARCHITECTURE
+                        © 2023 URBANTROP ARCHITECTURE
                     </div>
                 </footer>
+                </section>
             </main>
         </div>
     );

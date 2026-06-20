@@ -228,27 +228,7 @@ export default function ProjectsPage() {
                     .custom-project-card {
                         margin-bottom: 2rem;
                     }
-                    /* --- First Project as Hero --- */
-                    .custom-project-card:first-child {
-                        margin-bottom: 3.5rem !important;
-                        padding-top: 2rem !important; /* Spacing below navigation */
-                    }
-                    .custom-project-card:first-child .mobile-img-container {
-                        height: 80vh !important;
-                        aspect-ratio: auto !important;
-                        width: calc(100% - 2.5rem) !important;
-                        margin-left: 1.25rem;
-                        margin-right: 1.25rem;
-                        border-radius: 16px !important;
-                        box-shadow: 0 20px 50px rgba(0,0,0,0.2);
-                    }
-                    .custom-project-card:first-child .mobile-title {
-                        font-size: 2.2rem !important;
-                        margin-bottom: 1rem;
-                    }
-                    .custom-project-card:first-child .mobile-category {
-                        font-size: 0.85rem !important;
-                    }
+                    /* Subtle zoom on tap for mobile */
 
                     .mobile-img-container {
                         border-radius: 16px !important;
@@ -323,26 +303,30 @@ export default function ProjectsPage() {
 
             <main style={{ paddingTop: '15vh' }}>
                 {/* Portfolio Grid */}
-                <div className="portfolio-container px-4 md:px-[5vw] pb-24 md:pb-[15vh] w-full">
-                    <div className="portfolio-grid flex flex-wrap justify-center gap-y-12 gap-x-8 w-full">
+                <div className="portfolio-container w-full px-[5vw] pb-24 md:pb-[15vh] mt-10 md:mt-0">
+                    <div className="portfolio-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-20 md:gap-y-28 gap-x-10 md:gap-x-16 w-full">
                         {projects.map((project) => {
-                            const sentences = project.concept ? project.concept.split(/(?<=[.!?])\s+/) : [];
-                            
                             return (
                                 <Link 
                                     href={`/projects/${project.id}`} 
                                     key={project.id} 
-                                    className="project-card custom-project-card flex flex-col w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.334rem)] group no-underline cursor-pointer"
+                                    className="project-card custom-project-card flex flex-col w-full group no-underline cursor-pointer p-2 md:p-4 hover:bg-[rgba(144,26,23,0.02)] rounded-2xl transition-all duration-500"
                                 >
-                                    <div className="w-full aspect-[4/3] relative overflow-hidden rounded-lg bg-[rgba(144,26,23,0.02)] mb-4 mobile-img-container">
+                                    {/* Bulletproof 16:10 Aspect Ratio Container */}
+                                    <div className="w-full relative overflow-hidden rounded-xl bg-[rgba(144,26,23,0.02)] mb-2 mobile-img-container" style={{ paddingTop: '62.5%' }}>
                                         <Image 
                                             src={project.img} 
                                             alt={project.title} 
                                             fill 
                                             quality={100}
-                                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 50vw" 
+                                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" 
                                             style={{ 
-                                                objectFit: 'cover'
+                                                objectFit: 'cover',
+                                                position: 'absolute',
+                                                top: 0,
+                                                left: 0,
+                                                width: '100%',
+                                                height: '100%'
                                             }} 
                                             className="custom-project-img"
                                         />
@@ -351,31 +335,15 @@ export default function ProjectsPage() {
                                             <span className="mobile-category">{project.meta}</span>
                                         </div>
                                     </div>
-                                    <div className="flex flex-col gap-1 pl-1 mt-3">
-                                        <div className="desktop-title-meta flex flex-col gap-1">
-                                            <h2 className="text-[1.1rem] font-semibold text-[var(--text-primary)] normal-case tracking-normal transition-colors duration-300 flex items-center">
+                                    <div className="flex flex-col gap-3 pl-2 mt-6">
+                                        <div className="desktop-title-meta flex flex-col gap-2">
+                                            <h2 className="text-[1.3rem] font-medium text-[var(--text-primary)] uppercase tracking-wide transition-colors duration-300 flex items-center">
                                                 {project.title}
                                                 <span className="project-title-arrow">→</span>
                                             </h2>
-                                            <span className="text-[0.85rem] font-normal text-[var(--text-secondary)] normal-case tracking-normal mb-2">
+                                            <span className="text-[0.9rem] font-light text-[var(--text-secondary)] uppercase tracking-wider opacity-80">
                                                 {project.meta}
                                             </span>
-                                        </div>
-                                        <div className="desktop-concept">
-                                            <ScrollReveal>
-                                                <p className="text-[0.9rem] font-light leading-relaxed text-[var(--text-primary)] opacity-80 m-0">
-                                                    {sentences.map((sentence, idx) => (
-                                                        <span key={idx} className="concept-sentence-wrapper">
-                                                            <span 
-                                                                className="concept-sentence" 
-                                                                style={{ transitionDelay: `${idx * 150}ms` }}
-                                                            >
-                                                                {sentence}
-                                                            </span>
-                                                        </span>
-                                                    ))}
-                                                </p>
-                                            </ScrollReveal>
                                         </div>
                                     </div>
                                 </Link>
@@ -387,7 +355,7 @@ export default function ProjectsPage() {
                 {/* Footer */}
                 <footer className="footer" style={{ height: '70vh' }}>
                     <Link href="/contact" style={{ textDecoration: 'none' }}>
-                        <h2 className="footer-title">Let's Build.</h2>
+                        <h2 className="footer-title">Let&apos;s Design.</h2>
                     </Link>
                     <a href="mailto:urbantroparchitects@gmail.com" className="footer-email">
                         urbantroparchitects@gmail.com
@@ -423,11 +391,33 @@ export default function ProjectsPage() {
                                     <circle cx="4" cy="4" r="2"></circle>
                                 </svg>
                             </a>
+                            <a 
+                                href="https://wa.me/917356518438" 
+                                target="_blank" 
+                                rel="noopener noreferrer" 
+                                className="text-[var(--text-primary)] opacity-60 hover:opacity-100 hover:scale-110 transition-all duration-300"
+                                aria-label="WhatsApp"
+                            >
+                                <svg className="w-5 h-5 stroke-current fill-none" viewBox="0 0 24 24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9l-5.05.9" />
+                                    <path d="M9 10a.5.5 0 0 0 1 0v-1a.5.5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0 -1h-1a.5.5 0 0 0 0 1" />
+                                </svg>
+                            </a>
+                            <a 
+                                href="https://youtube.com" 
+                                target="_blank" 
+                                rel="noopener noreferrer" 
+                                className="text-[var(--text-primary)] opacity-60 hover:opacity-100 hover:scale-110 transition-all duration-300"
+                                aria-label="YouTube"
+                            >
+                                <svg className="w-5 h-5 stroke-current fill-none" viewBox="0 0 24 24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+                                    <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                                </svg>
+                            </a>
                         </div>
                         <div className="flex flex-col md:flex-row gap-2 md:gap-8 mt-6 items-center text-center text-[0.8rem] md:text-[0.9rem] opacity-75 tracking-wider">
-                            <span>© 2026 URBANTROP</span>
-                            <span className="hidden md:inline">•</span>
-                            <span>Spatial Design Architecture</span>
+                            <span>© 2023 URBANTROP ARCHITECTURE</span>
                         </div>
                     </div>
                 </footer>

@@ -72,7 +72,7 @@ export default function HeroSlider() {
                 width: isMobile ? "94%" : "92%", 
                 maxWidth: "1400px",
                 height: isMobile ? "75vh" : "75vh", 
-                marginTop: isMobile ? "2vh" : "8vh", 
+                marginTop: isMobile ? "10vh" : "14vh", 
                 overflow: "hidden", 
                 backgroundColor: "#FFFFFF", // serves as solid white lines between panels
                 display: "flex",
