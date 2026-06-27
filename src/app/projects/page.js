@@ -141,7 +141,7 @@ export default function ProjectsPage() {
         const isMobileView = window.innerWidth < 768;
         
         if (isMobileView) {
-            const cards = gsap.utils.toArray('.project-card');
+            const cards = gsap.utils.toArray('.project-card-wrapper');
             cards.forEach((card, index) => {
                 if (index === 0) {
                     // Hero card animation - fade in immediately on load
@@ -168,7 +168,7 @@ export default function ProjectsPage() {
             });
         } else {
             // Original desktop animation
-            gsap.from('.project-card', {
+            gsap.from('.project-card-wrapper', {
                 y: 50,
                 opacity: 0,
                 duration: 1,
@@ -304,49 +304,50 @@ export default function ProjectsPage() {
             <main style={{ paddingTop: '15vh' }} className="w-full flex flex-col items-center">
                 {/* Portfolio Grid */}
                 <div className="portfolio-container w-[90%] max-w-[1400px] mx-auto pb-24 md:pb-[15vh] mt-10 md:mt-0">
-                    <div className="portfolio-grid flex flex-wrap justify-center gap-y-16 md:gap-y-20 gap-x-6 md:gap-x-8 w-full">
+                    <div className="portfolio-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-16 md:gap-y-20 gap-x-6 md:gap-x-8 w-full items-start">
                         {projects.map((project) => {
                             return (
-                                <Link 
-                                    href={`/projects/${project.id}`} 
-                                    key={project.id} 
-                                    className="project-card custom-project-card flex flex-col w-full md:w-[calc(50%-1.5rem)] lg:w-[calc(33.333%-1.5rem)] group no-underline cursor-pointer p-2 md:p-4 hover:bg-[rgba(144,26,23,0.02)] rounded-2xl transition-all duration-500"
-                                >
-                                    {/* Bulletproof 16:10 Aspect Ratio Container */}
-                                    <div className="w-full relative overflow-hidden rounded-xl bg-[rgba(144,26,23,0.02)] mb-2 mobile-img-container" style={{ paddingTop: '62.5%' }}>
-                                        <Image 
-                                            src={project.img} 
-                                            alt={project.title} 
-                                            fill 
-                                            quality={100}
-                                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" 
-                                            style={{ 
-                                                objectFit: 'cover',
-                                                position: 'absolute',
-                                                top: 0,
-                                                left: 0,
-                                                width: '100%',
-                                                height: '100%'
-                                            }} 
-                                            className="custom-project-img"
-                                        />
-                                        <div className="mobile-text-overlay hidden">
-                                            <h2 className="mobile-title">{project.title}</h2>
-                                            <span className="mobile-category">{project.meta}</span>
+                                <div className="project-card-wrapper w-full" key={project.id}>
+                                    <Link 
+                                        href={`/projects/${project.id}`} 
+                                        className="custom-project-card flex flex-col w-full group no-underline cursor-pointer p-2 md:p-4 hover:bg-[rgba(144,26,23,0.02)] rounded-2xl transition-all duration-500"
+                                    >
+                                        {/* Bulletproof 16:10 Aspect Ratio Container */}
+                                        <div className="w-full relative overflow-hidden rounded-xl bg-[rgba(144,26,23,0.02)] mb-2 mobile-img-container" style={{ paddingTop: '62.5%' }}>
+                                            <Image 
+                                                src={project.img} 
+                                                alt={project.title} 
+                                                fill 
+                                                quality={100}
+                                                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" 
+                                                style={{ 
+                                                    objectFit: 'cover',
+                                                    position: 'absolute',
+                                                    top: 0,
+                                                    left: 0,
+                                                    width: '100%',
+                                                    height: '100%'
+                                                }} 
+                                                className="custom-project-img"
+                                            />
+                                            <div className="mobile-text-overlay hidden">
+                                                <h2 className="mobile-title">{project.title}</h2>
+                                                <span className="mobile-category">{project.meta}</span>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div className="flex flex-col items-center text-center gap-3 mt-6">
-                                        <div className="desktop-title-meta flex flex-col items-center text-center gap-2">
-                                            <h2 className="text-[1.3rem] font-medium text-[var(--text-primary)] uppercase tracking-wide transition-colors duration-300 flex items-center justify-center">
-                                                {project.title}
-                                                <span className="project-title-arrow">→</span>
-                                            </h2>
-                                            <span className="text-[0.9rem] font-light text-[var(--text-secondary)] uppercase tracking-wider opacity-80">
-                                                {project.meta}
-                                            </span>
+                                        <div className="flex flex-col items-center text-center gap-3 mt-6">
+                                            <div className="desktop-title-meta flex flex-col items-center text-center gap-2">
+                                                <h2 className="text-[1.3rem] font-medium text-[var(--text-primary)] uppercase tracking-wide transition-colors duration-300 flex items-center justify-center">
+                                                    {project.title}
+                                                    <span className="project-title-arrow">→</span>
+                                                </h2>
+                                                <span className="text-[0.9rem] font-light text-[var(--text-secondary)] uppercase tracking-wider opacity-80">
+                                                    {project.meta}
+                                                </span>
+                                            </div>
                                         </div>
-                                    </div>
-                                </Link>
+                                    </Link>
+                                </div>
                             );
                         })}
                     </div>
