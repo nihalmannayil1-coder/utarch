@@ -301,16 +301,16 @@ export default function ProjectsPage() {
             {/* Global Navbar */}
             <Navbar />
 
-            <main style={{ paddingTop: '15vh' }}>
+            <main style={{ paddingTop: '15vh' }} className="w-full flex flex-col items-center">
                 {/* Portfolio Grid */}
-                <div className="portfolio-container w-full px-[5vw] pb-24 md:pb-[15vh] mt-10 md:mt-0">
-                    <div className="portfolio-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-20 md:gap-y-28 gap-x-10 md:gap-x-16 w-full">
+                <div className="portfolio-container w-[90%] max-w-[1400px] mx-auto pb-24 md:pb-[15vh] mt-10 md:mt-0">
+                    <div className="portfolio-grid flex flex-wrap justify-center gap-y-16 md:gap-y-20 gap-x-6 md:gap-x-8 w-full">
                         {projects.map((project) => {
                             return (
                                 <Link 
                                     href={`/projects/${project.id}`} 
                                     key={project.id} 
-                                    className="project-card custom-project-card flex flex-col w-full group no-underline cursor-pointer p-2 md:p-4 hover:bg-[rgba(144,26,23,0.02)] rounded-2xl transition-all duration-500"
+                                    className="project-card custom-project-card flex flex-col w-full md:w-[calc(50%-1.5rem)] lg:w-[calc(33.333%-1.5rem)] group no-underline cursor-pointer p-2 md:p-4 hover:bg-[rgba(144,26,23,0.02)] rounded-2xl transition-all duration-500"
                                 >
                                     {/* Bulletproof 16:10 Aspect Ratio Container */}
                                     <div className="w-full relative overflow-hidden rounded-xl bg-[rgba(144,26,23,0.02)] mb-2 mobile-img-container" style={{ paddingTop: '62.5%' }}>
@@ -335,9 +335,9 @@ export default function ProjectsPage() {
                                             <span className="mobile-category">{project.meta}</span>
                                         </div>
                                     </div>
-                                    <div className="flex flex-col gap-3 pl-2 mt-6">
-                                        <div className="desktop-title-meta flex flex-col gap-2">
-                                            <h2 className="text-[1.3rem] font-medium text-[var(--text-primary)] uppercase tracking-wide transition-colors duration-300 flex items-center">
+                                    <div className="flex flex-col items-center text-center gap-3 mt-6">
+                                        <div className="desktop-title-meta flex flex-col items-center text-center gap-2">
+                                            <h2 className="text-[1.3rem] font-medium text-[var(--text-primary)] uppercase tracking-wide transition-colors duration-300 flex items-center justify-center">
                                                 {project.title}
                                                 <span className="project-title-arrow">→</span>
                                             </h2>
