@@ -288,7 +288,9 @@ export default function CategoryPage({ params }) {
     const data = projectData[category];
 
     const images = data?.gallery || (data?.img ? [data.img] : []);
-    const currentIndex = activeImage ? images.indexOf(activeImage) : 0;
+    const currentActive = activeImage || data?.img;
+    const indexInGallery = currentActive ? images.indexOf(currentActive) : -1;
+    const currentIndex = indexInGallery !== -1 ? indexInGallery : 0;
 
     const handlePrev = () => {
         if (images.length <= 1 || isTransitioning) return;
