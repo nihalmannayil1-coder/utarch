@@ -179,23 +179,7 @@ export default function CategoryPage({ params }) {
                 '/images/komachi-park/MASTER PLAN.webp'
             ]
         },
-        'project-180': {
-            title: 'Project 180°',
-            concept: 'Project 180° is a boutique grooming space that blends minimalist sophistication with a refined spatial experience. The design contrasts raw concrete-finish walls with the warmth of a timber vanity, creating a balanced and tactile environment. A linear ceiling light enhances depth and functionality, while clean joinery is softened by an arched portal that defines spatial flow. The result is a premium interior that fuses industrial textures with elegant minimalism.',
-            meta: 'Retail & Boutique • Completed',
-            specs: {
-                'Project Type': 'Retail & Boutique Architecture',
-                'Status': 'Completed',
-                'Location': 'Pandikad, Kerala',
-                'Area': '300 Sqft'
-            },
-            img: '/images/project-180/1.webp',
-            gallery: [
-                '/images/project-180/1.webp',
-                '/images/project-180/2.webp',
-                '/images/project-180/3.webp'
-            ]
-        },
+
         'the-overhang': {
             title: 'The Overhang',
             concept: 'The Overhang is a calm, modern home that blends simple design with lush greenery. It’s created as a peaceful space where the indoors and outdoors feel connected. The house features a clean, box-like upper floor that extends outward, creating a striking overhang. The ground level is kept open and light, reducing the building’s impact on the site. The white exterior highlights the greenery around it, while deep balconies provide shade and keep the interiors cool. Plants play a big role in the design: creepers hang down from the roof, covering parts of the building like a natural curtain. This adds beauty, improves privacy, reduces heat, and creates soft, moving shadows inside the home.',

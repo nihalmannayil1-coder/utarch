@@ -127,13 +127,6 @@ export default function ProjectsPage() {
             concept: 'The Overhang is a calm, modern home that blends simple design with lush greenery, featuring a clean, box-like upper floor overhang.',
             meta: 'Residential & Interior',
             img: '/images/the-overhang/1.webp'
-        },
-        {
-            id: 'project-180',
-            title: 'Project 180°',
-            concept: 'Project 180° is a boutique grooming space that blends minimalist sophistication with a refined spatial experience.',
-            meta: 'Retail & Boutique',
-            img: '/images/project-180/1.webp'
         }
     ];
 
