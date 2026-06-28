@@ -374,7 +374,7 @@ export default function CategoryPage({ params }) {
                             fill 
                             priority 
                             quality={100}
-                            style={{ objectFit: 'cover' }} 
+                            style={{ objectFit: 'contain' }} 
                             sizes="(max-width: 768px) 100vw, 65vw"
                             className={`transition-opacity duration-200 ease-in-out ${isTransitioning ? 'opacity-0' : 'opacity-100'}`}
                         />
