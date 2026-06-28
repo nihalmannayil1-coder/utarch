@@ -49,7 +49,7 @@ export default function CategoryPage({ params }) {
     
     // Interactive gallery state
     const [activeImage, setActiveImage] = React.useState(null);
-    const [isTransitioning, setIsTransitioning] = React.useState(false);
+
 
     // Reset active image when category changes
     React.useEffect(() => {
@@ -293,34 +293,21 @@ export default function CategoryPage({ params }) {
     const currentIndex = indexInGallery !== -1 ? indexInGallery : 0;
 
     const handlePrev = () => {
-        if (images.length <= 1 || isTransitioning) return;
+        if (images.length <= 1) return;
         const prevIndex = (currentIndex - 1 + images.length) % images.length;
-        setIsTransitioning(true);
-        setTimeout(() => {
-            setActiveImage(images[prevIndex]);
-            setIsTransitioning(false);
-        }, 200);
+        setActiveImage(images[prevIndex]);
     };
 
     const handleNext = () => {
-        if (images.length <= 1 || isTransitioning) return;
+        if (images.length <= 1) return;
         const nextIndex = (currentIndex + 1) % images.length;
-        setIsTransitioning(true);
-        setTimeout(() => {
-            setActiveImage(images[nextIndex]);
-            setIsTransitioning(false);
-        }, 200);
+        setActiveImage(images[nextIndex]);
     };
 
     const handleThumbnailClick = (imgSrc) => {
         const currentActive = activeImage || data?.img;
-        if (imgSrc === currentActive || isTransitioning) return;
-        
-        setIsTransitioning(true);
-        setTimeout(() => {
-            setActiveImage(imgSrc);
-            setIsTransitioning(false);
-        }, 200);
+        if (imgSrc === currentActive) return;
+        setActiveImage(imgSrc);
     };
 
     if (!data) {
@@ -376,7 +363,7 @@ export default function CategoryPage({ params }) {
                             quality={100}
                             style={{ objectFit: 'contain' }} 
                             sizes="(max-width: 768px) 100vw, 65vw"
-                            className={`transition-opacity duration-200 ease-in-out ${isTransitioning ? 'opacity-0' : 'opacity-100'}`}
+                            className="transition-opacity duration-200 ease-in-out"
                         />
                         
                         {/* Carousel Arrows */}
