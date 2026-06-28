@@ -658,14 +658,14 @@ export default function CategoryPage({ params }) {
                 <div className="w-full lg:w-[63%] flex flex-col gap-5">
                     
                     {/* Main Active Image Box with navigation arrows */}
-                    <div className="w-full relative aspect-[16/10] overflow-hidden rounded-xl bg-[rgba(144,26,23,0.02)] shadow-sm group">
+                    <div className="w-full relative aspect-[16/10] overflow-hidden rounded-xl bg-white shadow-sm group" style={{ backgroundColor: '#ffffff' }}>
                         <Image 
                             src={activeImage || data.img} 
                             alt={data.title} 
                             fill 
                             priority 
                             quality={100}
-                            style={{ objectFit: 'contain' }} 
+                            style={{ objectFit: 'contain', backgroundColor: '#ffffff' }} 
                             sizes="(max-width: 768px) 100vw, 65vw"
                             className="transition-opacity duration-200 ease-in-out"
                         />
