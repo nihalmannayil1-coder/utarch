@@ -79,7 +79,7 @@ export default function CategoryPage({ params }) {
     const projectData = {
         'aaram': {
             title: 'Aaram',
-            concept: 'Aaram is envisioned as more than a house—it is a slow, breathing habitat where architecture dissolves into landscape, and time softens its pace. Rooted in the cultural memory of Kerala’s domestic spaces, the residence reinterprets tradition through a contemporary lens, crafting a home that feels both timeless and quietly modern.',
+            concept: 'Aaram is envisioned as more than a house—it is a slow, breathing habitat where architecture dissolves into landscape, and time softens its pace.\n\nRooted in the cultural memory of Kerala’s domestic spaces, the residence reinterprets tradition through a contemporary lens, crafting a home that feels both timeless and quietly modern.',
             meta: 'Residential • Completed',
             specs: {
                 'Project Type': 'Residential',
@@ -103,7 +103,7 @@ export default function CategoryPage({ params }) {
         },
         'box-house': {
             title: 'Box House',
-            concept: 'The Box House is a contemporary residential project characterized by its striking composition of intersecting cubic volumes. Set against a lush backdrop, the exterior features a stark white color palette that emphasizes the clean lines and geometric purity of the structure. The design effectively plays with light, transparency, and solid forms to create a highly modern aesthetic.',
+            concept: 'The Box House is a contemporary residential project characterized by its striking composition of intersecting cubic volumes.\n\nSet against a lush backdrop, the exterior features a stark white color palette that emphasizes the clean lines and geometric purity of the structure. The design effectively plays with light, transparency, and solid forms to create a highly modern aesthetic.',
             meta: 'Residential • Completed',
             specs: {
                 'Project Type': 'Residential Architecture',
@@ -124,7 +124,7 @@ export default function CategoryPage({ params }) {
         },
         'evara': {
             title: 'Evara',
-            concept: 'Evara is a contemporary residential project that strikes a delicate balance between stark modernist geometry and warm, earthy tropicalism. Designed to be a serene sanctuary, the home embraces a seamless indoor-outdoor living experience. The architectural narrative is driven by clean lines, abundant natural light, and a rich, tactile material palette that invites nature directly into the daily lives of its residents.',
+            concept: 'Evara is a contemporary residential project that strikes a delicate balance between stark modernist geometry and warm, earthy tropicalism. Designed to be a serene sanctuary, the home embraces a seamless indoor-outdoor living experience.\n\nThe architectural narrative is driven by clean lines, abundant natural light, and a rich, tactile material palette that invites nature directly into the daily lives of its residents.',
             meta: 'Residential & Interior • Completed',
             specs: {
                 'Project Type': 'Residential Architecture & Interior Design',
@@ -165,7 +165,7 @@ export default function CategoryPage({ params }) {
         },
         'komachi-park': {
             title: 'Komachi Park',
-            concept: 'Komachi Park is a large cultural and ecological project that brings together creative spaces, learning areas, and hospitality in one vibrant destination. The design is focused on building a strong community connection while respecting nature, using well-planned zones and photographic scenery and distinctive architectural elements.',
+            concept: 'Komachi Park is a large cultural and ecological project that brings together creative spaces, learning areas, and hospitality in one vibrant destination.\n\nThe design is focused on building a strong community connection while respecting nature, using well-planned zones, photographic scenery, and distinctive architectural elements.',
             meta: 'Hospitality & Master Planning • Completed',
             specs: {
                 'Project Type': 'Master Planning / Hospitality',
@@ -182,7 +182,7 @@ export default function CategoryPage({ params }) {
 
         'the-overhang': {
             title: 'The Overhang',
-            concept: 'The Overhang is a calm, modern home that blends simple design with lush greenery. It’s created as a peaceful space where the indoors and outdoors feel connected. The house features a clean, box-like upper floor that extends outward, creating a striking overhang. The ground level is kept open and light, reducing the building’s impact on the site. The white exterior highlights the greenery around it, while deep balconies provide shade and keep the interiors cool. Plants play a big role in the design: creepers hang down from the roof, covering parts of the building like a natural curtain. This adds beauty, improves privacy, reduces heat, and creates soft, moving shadows inside the home.',
+            concept: 'The Overhang is a calm, modern home that blends simple design with lush greenery, created as a peaceful space where the indoors and outdoors feel connected. The house features a clean, box-like upper floor that extends outward, creating a striking overhang.\n\nThe white exterior highlights the surrounding greenery, while deep balconies provide shade to keep the interiors cool. creepers hang down from the roof, covering parts of the building like a natural curtain to improve privacy, reduce heat, and create soft, moving shadows inside.',
             meta: 'Residential & Interior • Completed',
             specs: {
                 'Project Type': 'Residential Architecture & Interior Design',
@@ -211,7 +211,7 @@ export default function CategoryPage({ params }) {
         },
         'vm-tower': {
             title: 'VM Tower',
-            concept: 'VM Tower represents a seamless synthesis of contemporary architectural design and functional versatility. Conceived as a premier mixed-use development, the project successfully bridges the gap between dynamic commercial enterprise and tranquil residential living. Set against a lush, tropical backdrop, the building stands as a modern landmark that prioritizes both aesthetic elegance and everyday utility.',
+            concept: 'VM Tower represents a seamless synthesis of contemporary architectural design and functional versatility. Conceived as a premier mixed-use development, the project successfully bridges the gap between dynamic commercial enterprise and tranquil residential living.\n\nSet against a lush, tropical backdrop, the building stands as a modern landmark that prioritizes both aesthetic elegance and everyday utility.',
             meta: 'Mixed-Use Commercial • Completed',
             specs: {
                 'Project Type': 'Mixed-Use (Commercial & Residential)',
@@ -255,7 +255,7 @@ export default function CategoryPage({ params }) {
         },
         'vihaara': {
             title: 'Vihaara',
-            concept: 'Vihaara—meaning a place of relaxation and quiet refuge—is a contemporary residential project that reimagines traditional tropical vernacular architecture through a minimalist, modernist lens. Designed to "breathe," the residence establishes a seamless dialogue between built form and nature, balancing raw tactile materials with light, airy volumes. Inside, Vihaara unfolds as an open-plan, multi-level sanctuary where the boundaries between indoors and outdoors are intentionally blurred.',
+            concept: 'Vihaara—meaning a place of relaxation and quiet refuge—is a contemporary residential project that reimagines traditional tropical vernacular architecture through a minimalist, modernist lens.\n\nDesigned to "breathe," the residence establishes a seamless dialogue between built form and nature, balancing raw tactile materials with light, airy volumes. Inside, the home unfolds as an open-plan, multi-level sanctuary where the boundaries between indoors and outdoors are intentionally blurred.',
             meta: 'Residential & Interior • Completed',
             specs: {
                 'Project Type': 'Residential Architecture & Interior Design',
@@ -443,11 +443,10 @@ export default function CategoryPage({ params }) {
                         </div>
                     )}
 
-                    {/* Concept Overview (split into clean paragraphs) */}
                     <div className="flex flex-col gap-4 text-[0.98rem] leading-relaxed font-light text-[var(--text-primary)] opacity-85">
-                        {data.concept ? data.concept.split(/\n\n|\n/).map((paragraph, index) => {
+                        {data.concept ? data.concept.split(/\n\n/).map((paragraph, index) => {
                             if (!paragraph.trim()) return null;
-                            return <p key={index} className="m-0 text-justify">{paragraph.trim()}</p>;
+                            return <p key={index} className="m-0 text-justify" style={{ textAlign: 'justify', textJustify: 'inter-word' }}>{paragraph.trim()}</p>;
                         }) : null}
                     </div>
                 </div>
