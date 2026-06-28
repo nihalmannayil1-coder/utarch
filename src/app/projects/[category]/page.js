@@ -77,7 +77,7 @@ export default function CategoryPage({ params }) {
     };
 
     const projectData = {
-        'aaram': {
+'aaram': {
             title: 'Aaram',
             concept: 'Aaram is envisioned as more than a house—it is a slow, breathing habitat where architecture dissolves into landscape, and time softens its pace.\n\nRooted in the cultural memory of Kerala’s domestic spaces, the residence reinterprets tradition through a contemporary lens, crafting a home that feels both timeless and quietly modern.',
             meta: 'Residential • Completed',
@@ -281,6 +281,310 @@ export default function CategoryPage({ params }) {
                 '/images/vihaara/ggn.webp',
                 '/images/vihaara/htthn.webp',
                 '/images/vihaara/rehth.webp'
+            ]
+        },
+        'ash-house': {
+            title: 'Ash House',
+            concept: 'The Ash House is a contemporary residence that reinterprets traditional vernacular architecture through a minimalist lens. Defined by a striking contrast of a monolithic grey upper volume and an exposed red-brick base, the design balances raw architectural expression with lush greenery.\n\nDeep terracotta-gable roofs provide climate-responsive shading and rain protection, while perforated brick jalli screens enhance privacy, natural ventilation, and daylight, creating a seamless connection between architecture and nature.',
+            meta: 'Residential Architecture • Completed',
+            specs: {
+                'Project Type': 'Residential Architecture',
+                'Status': 'Ongoing',
+                'Location': 'Areekode, Kerala',
+                'Area': '3300 SQFT'
+            },
+            img: '/images/ash-house/1.webp',
+            gallery: [
+                '/images/ash-house/1.webp',
+                '/images/ash-house/2.webp',
+                '/images/ash-house/3.webp',
+                '/images/ash-house/4.webp',
+                '/images/ash-house/5.webp',
+                '/images/ash-house/6.webp',
+                '/images/ash-house/7.webp',
+                '/images/ash-house/8.webp',
+                '/images/ash-house/9.webp'
+            ]
+        },
+        'club-house': {
+            title: 'Cube House',
+            concept: 'CUBE HOUSE is a contemporary residence designed around a series of simple, interlocking geometric forms. Defined by its clean white exterior and minimalist aesthetic, the design creates a striking visual identity through the stacking and shifting of cubic volumes. This arrangement enhances the play of light and shadow, giving the home a balanced sense of depth, simplicity, and architectural elegance.',
+            meta: 'Residential Architecture • Completed',
+            specs: {
+                'Project Type': 'Residential Architecture',
+                'Status': 'Completed',
+                'Location': 'Manjeri, Kerala',
+                'Area': '3700 SQFT'
+            },
+            img: '/images/club-house/1.webp',
+            gallery: [
+                '/images/club-house/1.webp',
+                '/images/club-house/2.webp',
+                '/images/club-house/3.webp',
+                '/images/club-house/4.webp'
+            ]
+        },
+        'illam': {
+            title: 'Illam',
+            concept: 'Project "Illam" is a masterclass in adapting traditional regional architecture for a contemporary lifestyle. Rooted deeply in cultural heritage, this expansive residence balances the earthy, timeless elegance of classic vernacular design with the functional clarity of modern living. Set against a backdrop of rich, manicured landscaping, the home stands as a proud homage to local craftsmanship.',
+            meta: 'Residential Architecture • Completed',
+            specs: {
+                'Project Type': 'Residential Architecture',
+                'Status': 'Ongoing',
+                'Location': 'Calicut, Kerala',
+                'Area': '4600 SQFT'
+            },
+            img: '/images/illam/1.webp',
+            gallery: [
+                '/images/illam/1.webp',
+                '/images/illam/2.webp',
+                '/images/illam/3.webp',
+                '/images/illam/4.webp',
+                '/images/illam/5.webp',
+                '/images/illam/6.webp',
+                '/images/illam/7.webp',
+                '/images/illam/8.webp',
+                '/images/illam/9.webp',
+                '/images/illam/10.webp',
+                '/images/illam/11.webp',
+                '/images/illam/12.webp',
+                '/images/illam/13.webp',
+                '/images/illam/14.webp'
+            ]
+        },
+        'maison-blanche': {
+            title: 'Maison Blanche',
+            concept: 'Maison Blanche is a modern classical residence that combines timeless elegance with contemporary living. Defined by its clean white façade, balanced proportions, decorative detailing, and expansive glazing, the design creates a bright and welcoming atmosphere. Thoughtfully integrated with landscaped surroundings, the residence offers a refined architectural expression that emphasizes comfort, sophistication, and a strong connection between indoor and outdoor spaces.',
+            meta: 'Residential Architecture • Completed',
+            specs: {
+                'Project Type': 'Residential Architecture',
+                'Status': 'Ongoing',
+                'Location': 'Calicut, Kerala',
+                'Area': '2780 SQFT'
+            },
+            img: '/images/maison-blanche/1.webp',
+            gallery: [
+                '/images/maison-blanche/1.webp',
+                '/images/maison-blanche/2.webp',
+                '/images/maison-blanche/3.webp',
+                '/images/maison-blanche/4.webp',
+                '/images/maison-blanche/5.webp',
+                '/images/maison-blanche/6.webp'
+            ]
+        },
+        'masjid': {
+            title: 'Palakkad Kizhake Jumah Masjid',
+            concept: 'The architectural concept centers on the interplay of purity, light, and geometry. The design utilizes a bold circular footprint for the main prayer hall, symbolizing eternity and spiritual focus. By juxtaposing stark, white contemporary massing with classical Islamic elements—such as pointed arches and grand ribbed domes—the design bridges historical reverence with future-forward aesthetics.',
+            meta: 'Religious Architecture • Completed',
+            specs: {
+                'Project Type': 'Religious Architecture',
+                'Status': 'Ongoing',
+                'Location': 'Palakad , Kerala',
+                'Area': '17665 SQFT'
+            },
+            img: '/images/masjid/1.webp',
+            gallery: [
+                '/images/masjid/1.webp',
+                '/images/masjid/2.webp',
+                '/images/masjid/3.webp',
+                '/images/masjid/4.webp',
+                '/images/masjid/5.webp',
+                '/images/masjid/6.webp',
+                '/images/masjid/7.webp',
+                '/images/masjid/8.webp',
+                '/images/masjid/9.webp',
+                '/images/masjid/10.webp',
+                '/images/masjid/11.webp',
+                '/images/masjid/12.webp',
+                '/images/masjid/13.webp'
+            ]
+        },
+        'mewa': {
+            title: 'Mewa',
+            concept: 'Located in Kerala, this proposed mixed-use development, seamlessly blends premium residential and commercial spaces. The contemporary design features exposed concrete, dark grey panels, and black metal accents, creating a clean and modern aesthetic. Deep recessed balconies provide passive shading while enhancing views, making the building well-suited to Kerala’s tropical climate.',
+            meta: 'Mixed Use • Completed',
+            specs: {
+                'Project Type': 'Mixed Use',
+                'Status': 'Ongoing',
+                'Location': 'Calicut, Kerala',
+                'Area': '3100 SQFT'
+            },
+            img: '/images/mewa/1.webp',
+            gallery: [
+                '/images/mewa/1.webp',
+                '/images/mewa/2.webp',
+                '/images/mewa/3.webp',
+                '/images/mewa/4.webp',
+                '/images/mewa/5.webp',
+                '/images/mewa/6.webp',
+                '/images/mewa/7.webp',
+                '/images/mewa/8.webp',
+                '/images/mewa/9.webp'
+            ]
+        },
+        'siraj-residence': {
+            title: 'Sand & Slit',
+            concept: 'The residence is defined by its striking, monolithic upper volume clad in a warm, sandy-toned stone that mirrors the regional desert landscape. This geometric block features a dramatic cantilever, which cleverly serves a dual purpose: maximizing the internal footprint of the upper level while providing a natural, shaded carport below.\n\nA defining architectural gesture is the elegant radius curve carved into the upper right facade. This subtle curve breaks up the rigid, rectilinear lines of the structure, creating a soft interplay of light and shadow as the Dubai sun moves throughout the day.',
+            meta: 'Residential • Completed',
+            specs: {
+                'Project Type': 'Residential',
+                'Status': 'Ongoing',
+                'Location': 'Ajman, Uae',
+                'Area': '2600 SQFT'
+            },
+            img: '/images/siraj-residence/1.webp',
+            gallery: [
+                '/images/siraj-residence/1.webp',
+                '/images/siraj-residence/2.webp',
+                '/images/siraj-residence/3.webp',
+                '/images/siraj-residence/4.webp'
+            ]
+        },
+        'the-grid': {
+            title: 'The Grid',
+            concept: 'The Grid is a contemporary residential development designed to explore the intersection of structural modularity and climate-responsive living. The project’s core philosophy is anchored in a rigorous, geometric grid that organizes the primary facade into distinct, readable volumes. By extruding these white, cuboid frames, the architecture creates deep, sheltered balcony spaces that extend the interior living environment outward while providing essential solar shading for the residents.',
+            meta: 'Apartment • Completed',
+            specs: {
+                'Project Type': 'Apartment',
+                'Status': 'Ongoing',
+                'Location': 'Perinthelmanna, Kerala',
+                'Area': '16581 SQFT'
+            },
+            img: '/images/the-grid/1.webp',
+            gallery: [
+                '/images/the-grid/1.webp',
+                '/images/the-grid/2.webp',
+                '/images/the-grid/3.webp',
+                '/images/the-grid/4.webp',
+                '/images/the-grid/5.webp',
+                '/images/the-grid/6.webp',
+                '/images/the-grid/7.webp'
+            ]
+        },
+        'the-ivory-arches': {
+            title: 'The Ivory Arches',
+            concept: 'The Ivory Arches is a luxury residential enclave that seamlessly merges the grandeur of neoclassical architecture with the clean lines of contemporary design. Nestled within a dynamic, sloping terrain, this bespoke collection of luxury villas is designed to offer an elevated lifestyle, characterized by timeless elegance, sophisticated detailing, and an intimate connection to its environment.',
+            meta: 'Residential Master Plan / Urban Villa • Completed',
+            specs: {
+                'Project Type': 'Residential Master Plan / Urban Villa',
+                'Status': 'Ongoing',
+                'Location': 'Calicut, Kerala',
+                'Area': '86 CENT'
+            },
+            img: '/images/the-ivory-arches/1.webp',
+            gallery: [
+                '/images/the-ivory-arches/1.webp',
+                '/images/the-ivory-arches/2.webp',
+                '/images/the-ivory-arches/3.webp',
+                '/images/the-ivory-arches/4.webp',
+                '/images/the-ivory-arches/5.webp',
+                '/images/the-ivory-arches/6.webp',
+                '/images/the-ivory-arches/7.webp',
+                '/images/the-ivory-arches/8.webp',
+                '/images/the-ivory-arches/9.webp'
+            ]
+        },
+        'the-retreat-house': {
+            title: 'The Retreat House',
+            concept: 'The Retreat House is a contemporary tropical residence designed as a calm sanctuary that reconnects everyday living with nature. Blending clean modern lines with tropical architectural elements, the home features pitched roofs, deep overhangs, shaded semi-open spaces, and a warm natural material palette.\n\nDesigned for climatic responsiveness, the residence emphasizes seamless indoor-outdoor living through landscaped courtyards, abundant natural light, ventilation, and a strong connection to greenery—creating a relaxed, comfortable, and nature-driven living experience.',
+            meta: 'Residential Architecture • Completed',
+            specs: {
+                'Project Type': 'Residential Architecture',
+                'Status': 'Ongoing',
+                'Location': 'Manjeri, Kerala',
+                'Area': '2750 SQFT'
+            },
+            img: '/images/the-retreat-house/1.webp',
+            gallery: [
+                '/images/the-retreat-house/1.webp',
+                '/images/the-retreat-house/2.webp',
+                '/images/the-retreat-house/3.webp',
+                '/images/the-retreat-house/4.webp',
+                '/images/the-retreat-house/5.webp',
+                '/images/the-retreat-house/6.webp'
+            ]
+        },
+        'verandah': {
+            title: 'Verandah',
+            concept: 'VERANDAH is a celebration of transitional spaces, reimagining traditional tropical vernacular architecture through a refined, contemporary lens. The project draws heavy inspiration from kerala vernacular homes, prioritizing a seamless connection with nature, microclimate management, and cultural rootedness. The design centers around the namesake element—the veranda—acting as a buffer zone that blurs the line between the rich landscape and the intimate interiors.',
+            meta: 'Residential Architecture • Completed',
+            specs: {
+                'Project Type': 'Residential Architecture',
+                'Status': 'Ongoing',
+                'Location': 'Malappuram, Kerala',
+                'Area': '2950 SQFT'
+            },
+            img: '/images/verandah/1.webp',
+            gallery: [
+                '/images/verandah/1.webp',
+                '/images/verandah/2.webp',
+                '/images/verandah/3.webp',
+                '/images/verandah/4.webp',
+                '/images/verandah/5.webp',
+                '/images/verandah/6.webp',
+                '/images/verandah/7.webp',
+                '/images/verandah/8.webp',
+                '/images/verandah/9.webp',
+                '/images/verandah/10.webp'
+            ]
+        },
+        'vilakumadathil-enclave': {
+            title: 'Vilakkumadathil Enclave',
+            concept: 'Vilakkumadathil Enclave is a thoughtfully designed residential community that harmonizes modern architectural sensibilities with tropical design principles. Situated on a contoured site, the master plan embraces the natural topography by stepping the villas down the sloping terrain, creating a dynamic and visually engaging linear profile. The project offers a serene, secure, and climate-responsive living environment surrounded by lush greenery.',
+            meta: 'Residential / Gated Villa Community • Completed',
+            specs: {
+                'Project Type': 'Residential / Gated Villa Community',
+                'Status': 'Ongoing',
+                'Location': 'Manjeri, Kerala',
+                'Area': '67 CENT'
+            },
+            img: '/images/vilakumadathil-enclave/1.webp',
+            gallery: [
+                '/images/vilakumadathil-enclave/1.webp',
+                '/images/vilakumadathil-enclave/2.webp',
+                '/images/vilakumadathil-enclave/3.webp',
+                '/images/vilakumadathil-enclave/4.webp',
+                '/images/vilakumadathil-enclave/5.webp',
+                '/images/vilakumadathil-enclave/6.webp',
+                '/images/vilakumadathil-enclave/7.webp',
+                '/images/vilakumadathil-enclave/8.webp',
+                '/images/vilakumadathil-enclave/9.webp',
+                '/images/vilakumadathil-enclave/10.webp',
+                '/images/vilakumadathil-enclave/11.webp'
+            ]
+        },
+        'white-field-homes': {
+            title: 'White Field Home\'s',
+            concept: 'White Field Homes is an exclusive enclave of eight independent villas characterized by bold geometric forms and biophilic design. By integrating lush greenery directly into the building’s facade and utilizing a rich palette of wood, stone, and glass, the project creates a sophisticated retreat from the urban bustle. Each unit is a balance of private luxury and open, light-filled architecture, designed for the modern family that values both style and sustainability.\n\nThe site planning maximizes the footprint of each independent unit while providing shared amenities, including a dedicated children’s play area and a landscaped central driveway. It is a project where contemporary form meets functional serenity.',
+            meta: 'Residential / Gated Villa Community • Completed',
+            specs: {
+                'Project Type': 'Residential / Gated Villa Community',
+                'Status': 'Ongoing',
+                'Location': 'Manjeri, Kerala',
+                'Area': '75 CENT'
+            },
+            img: '/images/white-field-homes/1.webp',
+            gallery: [
+                '/images/white-field-homes/1.webp',
+                '/images/white-field-homes/2.webp',
+                '/images/white-field-homes/3.webp',
+                '/images/white-field-homes/4.webp',
+                '/images/white-field-homes/5.webp',
+                '/images/white-field-homes/6.webp',
+                '/images/white-field-homes/7.webp',
+                '/images/white-field-homes/8.webp',
+                '/images/white-field-homes/9.webp',
+                '/images/white-field-homes/10.webp',
+                '/images/white-field-homes/11.webp',
+                '/images/white-field-homes/12.webp',
+                '/images/white-field-homes/13.webp',
+                '/images/white-field-homes/14.webp',
+                '/images/white-field-homes/15.webp',
+                '/images/white-field-homes/16.webp',
+                '/images/white-field-homes/17.webp',
+                '/images/white-field-homes/18.webp',
+                '/images/white-field-homes/19.webp',
+                '/images/white-field-homes/20.webp'
             ]
         }
     };
