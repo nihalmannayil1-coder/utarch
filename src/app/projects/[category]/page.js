@@ -287,10 +287,30 @@ export default function CategoryPage({ params }) {
 
     const data = projectData[category];
 
+    const images = data?.gallery || (data?.img ? [data.img] : []);
+    const currentIndex = activeImage ? images.indexOf(activeImage) : 0;
+
+    const handlePrev = () => {
+        if (images.length <= 1 || isTransitioning) return;
+        const prevIndex = (currentIndex - 1 + images.length) % images.length;
+        setIsTransitioning(true);
+        setTimeout(() => {
+            setActiveImage(images[prevIndex]);
+            setIsTransitioning(false);
+        }, 200);
+    };
+
+    const handleNext = () => {
+        if (images.length <= 1 || isTransitioning) return;
+        const nextIndex = (currentIndex + 1) % images.length;
+        setIsTransitioning(true);
+        setTimeout(() => {
+            setActiveImage(images[nextIndex]);
+            setIsTransitioning(false);
+        }, 200);
+    };
+
     const handleThumbnailClick = (imgSrc) => {
-        // Only run on mobile as requested
-        if (window.innerWidth >= 768) return;
-        
         const currentActive = activeImage || data?.img;
         if (imgSrc === currentActive || isTransitioning) return;
         
@@ -298,327 +318,149 @@ export default function CategoryPage({ params }) {
         setTimeout(() => {
             setActiveImage(imgSrc);
             setIsTransitioning(false);
-        }, 300);
+        }, 200);
     };
 
     if (!data) {
         notFound();
     }
 
-    // Split concept into sentences for staggered line/sentence animation
-    const sentences = data.concept ? data.concept.split(/(?<=[.!?])\s+/) : [];
-
     return (
         <main className="min-h-screen bg-transparent text-[var(--text-primary)] pb-32 w-full overflow-x-hidden relative max-w-[100vw]">
             <style dangerouslySetInnerHTML={{ __html: `
-
-                /* ============================================
-                   MOBILE-ONLY PREMIUM REDESIGN
-                   max-width: 768px
-                ============================================ */
-                @media (max-width: 768px) {
-
-                    /* --- Mobile Explicit Padding --- */
-                    .mobile-page-padding {
-                        padding-left: 2rem !important; /* 32px side padding */
-                        padding-right: 2rem !important;
-                        box-sizing: border-box !important;
-                    }
-
-                    /* --- Carousel Gallery --- */
-                    .mobile-gallery-carousel {
-                        display: flex !important;
-                        flex-wrap: nowrap !important;
-                        overflow-x: auto !important;
-                        scroll-snap-type: x mandatory !important;
-                        gap: 1.25rem !important;
-                        padding-bottom: 0.5rem !important;
-                        margin-left: -2rem;
-                        margin-right: -2rem;
-                        padding-left: 2rem;
-                        padding-right: 2rem;
-                        -webkit-overflow-scrolling: touch;
-                        scrollbar-width: none;
-                    }
-                    .mobile-gallery-carousel::-webkit-scrollbar { display: none; }
-                    .mobile-gallery-item {
-                        flex: 0 0 80% !important;
-                        scroll-snap-align: center !important;
-                        aspect-ratio: 4/5 !important;
-                        border-radius: 14px !important;
-                        box-shadow: 0 8px 24px rgba(0,0,0,0.08) !important;
-                        transition: transform 0.4s ease, opacity 0.4s ease;
-                    }
-
-                    /* --- Hero Image --- */
-                    .hero-image-container {
-                        border-radius: 14px !important;
-                        margin-top: 0.75rem !important;
-                        box-shadow: 0 12px 32px rgba(0,0,0,0.1) !important;
-                        height: 68vh !important;
-                        margin-bottom: 1.5rem !important; /* 24px spacing below hero */
-                    }
-
-                    /* --- Counter --- */
-                    .gallery-counter {
-                        display: block !important;
-                        text-align: right;
-                        font-size: 0.72rem;
-                        letter-spacing: 0.3em;
-                        text-transform: uppercase;
-                        opacity: 0.5;
-                        margin-bottom: 1rem;
-                        font-weight: 500;
-                    }
-
-                    /* --- Info panel: full editorial layout --- */
-                    .mobile-info-section {
-                        margin-top: 0 !important;
-                        padding-top: 0 !important;
-                        border-top: none !important;
-                        gap: 0 !important;
-                    }
-
-                    /* Section block: generous vertical spacing */
-                    .mobile-section-block {
-                        padding-top: 2.5rem;
-                        padding-bottom: 2.5rem;
-                        border-bottom: 1px solid rgba(0,0,0,0.07);
-                    }
-                    .mobile-section-block:last-child {
-                        border-bottom: none;
-                    }
-
-                    /* Section eyebrow label */
-                    .mobile-eyebrow {
-                        display: block;
-                        font-size: 0.65rem;
-                        font-weight: 700;
-                        letter-spacing: 0.3em;
-                        text-transform: uppercase;
-                        opacity: 0.45;
-                        margin-bottom: 0.85rem;
-                    }
-
-                    /* Project title */
-                    .mobile-project-title {
-                        font-size: 2rem !important; /* 32px */
-                        font-weight: 300 !important;
-                        letter-spacing: 0.08em !important;
-                        line-height: 1.1 !important;
-                        text-transform: uppercase;
-                    }
-
-                    /* Concept text */
-                    .mobile-concept-text {
-                        font-size: 1.05rem !important; /* ~16.8px */
-                        line-height: 1.85 !important;
-                        font-weight: 300 !important;
-                        opacity: 0.88;
-                        max-width: 100%;
-                        text-align: justify !important;
-                    }
-
-                    /* Specs: stacked rows — label on top, value below */
-                    .mobile-spec-row {
-                        display: flex;
-                        flex-direction: column;
-                        gap: 0.25rem;
-                        padding-top: 1.1rem;
-                        padding-bottom: 1.1rem;
-                        border-bottom: 1px solid rgba(0,0,0,0.06);
-                    }
-                    .mobile-spec-row:last-child {
-                        border-bottom: none;
-                    }
-                    .mobile-spec-label {
-                        font-size: 0.65rem;
-                        font-weight: 700;
-                        letter-spacing: 0.25em;
-                        text-transform: uppercase;
-                        opacity: 0.45;
-                    }
-                    .mobile-spec-value {
-                        font-size: 0.97rem;
-                        font-weight: 300;
-                        line-height: 1.5;
-                        opacity: 0.9;
-                    }
-
-                    /* Hide the original desktop spec layout on mobile */
-                    .desktop-spec-row {
-                        display: none !important;
-                    }
-                    .mobile-specs-list {
-                        display: flex !important;
-                    }
+                .hide-scrollbar::-webkit-scrollbar {
+                    display: none;
                 }
-
-                /* Desktop: hide mobile-spec layout */
-                @media (min-width: 769px) {
-                    .gallery-counter { display: none !important; }
-                    .mobile-section-block { padding-top: 0; padding-bottom: 0; border-bottom: none; }
-                    .mobile-eyebrow { display: none !important; }
-                    .mobile-specs-list { display: none !important; }
-                    .desktop-spec-row { display: flex !important; }
-                    .mobile-concept-text { line-height: inherit !important; font-size: inherit !important; }
-                    .mobile-project-title { font-size: 2.2rem !important; }
+                .hide-scrollbar {
+                    -ms-overflow-style: none;
+                    scrollbar-width: none;
+                }
+                .carousel-arrow {
+                    background: rgba(0, 0, 0, 0.2);
+                    backdrop-filter: blur(4px);
+                    -webkit-backdrop-filter: blur(4px);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    transition: all 0.3s ease;
+                }
+                .carousel-arrow:hover {
+                    background: rgba(0, 0, 0, 0.5);
+                    transform: scale(1.05) translateY(-50%);
                 }
             `}} />
             
             {/* Top Back Nav */}
-            <div className="mobile-page-padding md:px-[5vw] pt-8">
+            <div className="pl-[5vw] pr-[5vw] pt-8">
                 <Link 
                     href="/projects" 
-                    className="inline-flex items-center gap-2 text-[0.9rem] font-medium tracking-wide no-underline text-[var(--text-primary)] opacity-70 hover:opacity-100 transition-opacity duration-300"
+                    className="inline-flex items-center gap-2 text-[0.85rem] font-semibold tracking-widest no-underline text-[var(--text-primary)] opacity-60 hover:opacity-100 transition-opacity duration-300"
                 >
                     ← BACK TO PROJECTS
                 </Link>
             </div>
 
-            {/* Hero Image */}
-            <section className="mobile-page-padding md:px-[5vw] pt-5 pb-4 md:pb-12 w-full">
-                <div className="hero-image-container w-full h-[65vh] relative overflow-hidden rounded-2xl bg-[rgba(144,26,23,0.02)] shadow-sm">
-                    <Image 
-                        src={activeImage || data.img} 
-                        alt={data.title} 
-                        fill 
-                        priority 
-                        quality={100}
-                        style={{ objectFit: 'cover' }} 
-                        sizes="(max-width: 768px) 100vw, 95vw"
-                        className={`transition-opacity duration-300 ease-in-out ${isTransitioning ? 'opacity-0' : 'opacity-100'}`}
-                    />
-                </div>
-            </section>
-
-            {/* Main Content Layout */}
-            <div className="mobile-page-padding md:px-[5vw] flex flex-col lg:flex-row gap-12 lg:gap-24 w-full items-start pt-4 md:pt-20">
+            {/* Main Content Layout with spacing on the left side aligning with header/nav */}
+            <div className="pl-[5vw] pr-[5vw] flex flex-col lg:flex-row gap-12 lg:gap-16 w-full items-start pt-6">
                 
-                {/* Gallery carousel column */}
-                <div className="w-full lg:w-[65%] flex flex-col">
-                    <div className="gallery-counter">
-                        {currentSlide} / {data.gallery ? data.gallery.length : 3}
-                    </div>
-                    <div 
-                        ref={carouselRef}
-                        onScroll={handleScroll}
-                        className="mobile-gallery-carousel grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-5"
-                    >
-                        {data.gallery ? (
-                            data.gallery.map((imgSrc, index) => {
-                                const isActive = imgSrc === (activeImage || data.img);
-                                return (
-                                    <div 
-                                        key={index} 
-                                        onClick={() => handleThumbnailClick(imgSrc)}
-                                        className={`mobile-gallery-item aspect-[4/5] overflow-hidden relative rounded-xl transition-all duration-300 shadow-sm cursor-pointer ${isActive ? 'border-2 border-[var(--accent-maroon)] opacity-100 scale-[1.02]' : 'bg-[rgba(144,26,23,0.02)] opacity-60 hover:opacity-100'}`}
-                                    >
-                                        <Image 
-                                            src={imgSrc} 
-                                            alt={`${data.title} view ${index + 1}`} 
-                                            fill 
-                                            quality={95}
-                                            style={{ objectFit: 'cover' }} 
-                                            sizes="(max-width: 768px) 85vw, 33vw" 
-                                        />
-                                    </div>
-                                );
-                            })
-                        ) : (
-                            [1, 2, 3].map((item) => (
-                                <div 
-                                    key={item} 
-                                    className="mobile-gallery-item aspect-[4/5] bg-[rgba(144,26,23,0.02)] flex items-center justify-center text-[var(--text-secondary)] text-xs rounded-xl"
+                {/* Left Column: Image Gallery area */}
+                <div className="w-full lg:w-[63%] flex flex-col gap-5">
+                    
+                    {/* Main Active Image Box with navigation arrows */}
+                    <div className="w-full relative aspect-[16/10] overflow-hidden rounded-xl bg-[rgba(144,26,23,0.02)] shadow-sm group">
+                        <Image 
+                            src={activeImage || data.img} 
+                            alt={data.title} 
+                            fill 
+                            priority 
+                            quality={100}
+                            style={{ objectFit: 'cover' }} 
+                            sizes="(max-width: 768px) 100vw, 65vw"
+                            className={`transition-opacity duration-200 ease-in-out ${isTransitioning ? 'opacity-0' : 'opacity-100'}`}
+                        />
+                        
+                        {/* Carousel Arrows */}
+                        {images.length > 1 && (
+                            <>
+                                <button 
+                                    onClick={handlePrev}
+                                    className="carousel-arrow absolute left-4 top-1/2 -translate-y-1/2 text-white w-10 h-10 rounded-full flex items-center justify-center z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                                    aria-label="Previous image"
                                 >
-                                    IMAGE PLACEHOLDER
-                                </div>
-                            ))
+                                    <svg className="w-5 h-5 stroke-current fill-none" viewBox="0 0 24 24" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                        <polyline points="15 18 9 12 15 6"></polyline>
+                                    </svg>
+                                </button>
+                                <button 
+                                    onClick={handleNext}
+                                    className="carousel-arrow absolute right-4 top-1/2 -translate-y-1/2 text-white w-10 h-10 rounded-full flex items-center justify-center z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                                    aria-label="Next image"
+                                >
+                                    <svg className="w-5 h-5 stroke-current fill-none" viewBox="0 0 24 24" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                        <polyline points="9 18 15 12 9 6"></polyline>
+                                    </svg>
+                                </button>
+                            </>
                         )}
                     </div>
+
+                    {/* Horizontal Thumbnail row */}
+                    {images.length > 1 && (
+                        <div className="w-full overflow-x-auto py-1 hide-scrollbar">
+                            <div className="flex gap-3">
+                                {images.map((imgSrc, index) => {
+                                    const isActive = imgSrc === (activeImage || data.img);
+                                    return (
+                                        <button 
+                                            key={index} 
+                                            onClick={() => handleThumbnailClick(imgSrc)}
+                                            className={`flex-shrink-0 w-24 aspect-[4/3] overflow-hidden relative rounded-lg transition-all duration-300 ${isActive ? 'ring-2 ring-[var(--accent-maroon)] opacity-100 scale-95' : 'opacity-65 hover:opacity-100'}`}
+                                            aria-label={`View image ${index + 1}`}
+                                        >
+                                            <Image 
+                                                src={imgSrc} 
+                                                alt={`${data.title} view ${index + 1}`} 
+                                                fill 
+                                                quality={80}
+                                                style={{ objectFit: 'cover' }} 
+                                                sizes="96px" 
+                                            />
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    )}
                 </div>
 
-                {/* Info panel */}
-                <div className="w-full lg:w-[30%] lg:sticky lg:top-[14vh] flex flex-col self-start mobile-info-section">
+                {/* Right Column: Project details (Title, Specs, Concept) */}
+                <div className="w-full lg:w-[32%] flex flex-col gap-6 lg:sticky lg:top-[12vh]">
                     
-                    {/* ── Project Title ── */}
-                    <div className="mobile-section-block flex flex-col gap-2 border-b border-[rgba(144,26,23,0.08)] pb-6 pt-8 md:pt-4">
-                        <span className="mobile-eyebrow text-[0.8rem] font-semibold tracking-[0.15em] text-[var(--text-secondary)] uppercase section-label">
-                            Project
-                        </span>
-                        <h2 className="mobile-project-title text-[2.2rem] md:text-[2.6rem] font-light tracking-wider text-[var(--text-primary)] m-0 leading-tight uppercase animate-title-reveal">
+                    {/* Project Title */}
+                    <div>
+                        <h1 className="text-[2.2rem] font-light tracking-wide text-[var(--text-primary)] m-0 leading-tight">
                             {data.title}
-                        </h2>
+                        </h1>
                     </div>
 
-                    {/* ── Concept Overview ── */}
-                    <ScrollReveal>
-                        <div className="mobile-section-block flex flex-col gap-3">
-                            <span className="mobile-eyebrow text-[0.8rem] font-semibold tracking-[0.15em] text-[var(--text-secondary)] uppercase section-label">
-                                Concept Overview
-                            </span>
-                            <p className="mobile-concept-text text-[1rem] md:text-[1.2rem] font-light leading-relaxed text-[var(--text-primary)] m-0">
-                                {sentences.map((sentence, idx) => (
-                                    <span key={idx} className="concept-sentence-wrapper">
-                                        <span 
-                                            className="concept-sentence" 
-                                            style={{ transitionDelay: `${idx * 150}ms` }}
-                                        >
-                                            {sentence}{' '}
-                                        </span>
-                                    </span>
-                                ))}
-                            </p>
+                    {/* Specifications List */}
+                    {data.specs && (
+                        <div className="flex flex-col gap-3 py-5 border-y border-[rgba(144,26,23,0.08)]">
+                            {Object.entries(data.specs).map(([key, val]) => (
+                                <div key={key} className="flex text-[0.92rem] font-light tracking-wide text-[var(--text-primary)]">
+                                    <span className="w-32 flex-shrink-0 opacity-60 uppercase text-[0.72rem] font-semibold tracking-widest">{key}</span>
+                                    <span className="mr-3 opacity-60">:</span>
+                                    <span className="opacity-90">{val}</span>
+                                </div>
+                            ))}
                         </div>
-                    </ScrollReveal>
+                    )}
 
-                    {/* ── Specifications ── */}
-                    <ScrollReveal>
-                        <div className="mobile-section-block flex flex-col gap-1">
-                            <span className="mobile-eyebrow text-[0.8rem] font-semibold tracking-[0.15em] text-[var(--text-secondary)] uppercase section-label mb-1">
-                                Specifications
-                            </span>
-
-                            {/* Desktop layout: side-by-side */}
-                            {data.specs ? (
-                                <div className="flex flex-col gap-3 mt-1">
-                                    {Object.entries(data.specs).map(([key, val], idx) => (
-                                        <div 
-                                            key={key} 
-                                            className="desktop-spec-row spec-row spec-divider flex justify-between gap-4 pb-2.5 text-[0.95rem] md:text-[1rem] font-normal tracking-wide text-[var(--text-primary)]"
-                                            style={{ transitionDelay: `${idx * 150}ms` }}
-                                        >
-                                            <span className="opacity-60 uppercase text-[0.75rem] font-semibold tracking-wider flex-shrink-0">{key}</span>
-                                            <span className="font-light spec-value text-right leading-snug">{val}</span>
-                                        </div>
-                                    ))}
-                                </div>
-                            ) : (
-                                <div className="desktop-spec-row text-[0.95rem] md:text-[1.05rem] font-medium tracking-widest text-[var(--text-primary)] uppercase opacity-90 spec-row">
-                                    {data.meta}
-                                </div>
-                            )}
-
-                            {/* Mobile layout: label above value (stacked) */}
-                            {data.specs ? (
-                                <div className="mobile-specs-list hidden flex-col">
-                                    {Object.entries(data.specs).map(([key, val]) => (
-                                        <div key={key} className="mobile-spec-row">
-                                            <span className="mobile-spec-label">{key}</span>
-                                            <span className="mobile-spec-value text-[var(--text-primary)]">{val}</span>
-                                        </div>
-                                    ))}
-                                </div>
-                            ) : (
-                                <div className="mobile-specs-list hidden">
-                                    <div className="mobile-spec-row">
-                                        <span className="mobile-spec-label">Category</span>
-                                        <span className="mobile-spec-value text-[var(--text-primary)]">{data.meta}</span>
-                                    </div>
-                                </div>
-                            )}
-                        </div>
-                    </ScrollReveal>
+                    {/* Concept Overview (split into clean paragraphs) */}
+                    <div className="flex flex-col gap-4 text-[0.98rem] leading-relaxed font-light text-[var(--text-primary)] opacity-85">
+                        {data.concept ? data.concept.split(/\n\n|\n/).map((paragraph, index) => {
+                            if (!paragraph.trim()) return null;
+                            return <p key={index} className="m-0 text-justify">{paragraph.trim()}</p>;
+                        }) : null}
+                    </div>
                 </div>
 
             </div>
