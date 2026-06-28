@@ -49,7 +49,7 @@ export default function CategoryPage({ params }) {
     
     // Interactive gallery state
     const [activeImage, setActiveImage] = React.useState(null);
-    const [isTransitioning, setIsTransitioning] = React.useState(false);
+
 
     // Reset active image when category changes
     React.useEffect(() => {
@@ -77,9 +77,9 @@ export default function CategoryPage({ params }) {
     };
 
     const projectData = {
-        'aaram': {
+'aaram': {
             title: 'Aaram',
-            concept: 'Aaram is envisioned as more than a house—it is a slow, breathing habitat where architecture dissolves into landscape, and time softens its pace. Rooted in the cultural memory of Kerala’s domestic spaces, the residence reinterprets tradition through a contemporary lens, crafting a home that feels both timeless and quietly modern.',
+            concept: 'Aaram is envisioned as more than a house—it is a slow, breathing habitat where architecture dissolves into landscape, and time softens its pace.\n\nRooted in the cultural memory of Kerala’s domestic spaces, the residence reinterprets tradition through a contemporary lens, crafting a home that feels both timeless and quietly modern.',
             meta: 'Residential • Completed',
             specs: {
                 'Project Type': 'Residential',
@@ -103,7 +103,7 @@ export default function CategoryPage({ params }) {
         },
         'box-house': {
             title: 'Box House',
-            concept: 'The Box House is a contemporary residential project characterized by its striking composition of intersecting cubic volumes. Set against a lush backdrop, the exterior features a stark white color palette that emphasizes the clean lines and geometric purity of the structure. The design effectively plays with light, transparency, and solid forms to create a highly modern aesthetic.',
+            concept: 'The Box House is a contemporary residential project characterized by its striking composition of intersecting cubic volumes.\n\nSet against a lush backdrop, the exterior features a stark white color palette that emphasizes the clean lines and geometric purity of the structure. The design effectively plays with light, transparency, and solid forms to create a highly modern aesthetic.',
             meta: 'Residential • Completed',
             specs: {
                 'Project Type': 'Residential Architecture',
@@ -124,7 +124,7 @@ export default function CategoryPage({ params }) {
         },
         'evara': {
             title: 'Evara',
-            concept: 'Evara is a contemporary residential project that strikes a delicate balance between stark modernist geometry and warm, earthy tropicalism. Designed to be a serene sanctuary, the home embraces a seamless indoor-outdoor living experience. The architectural narrative is driven by clean lines, abundant natural light, and a rich, tactile material palette that invites nature directly into the daily lives of its residents.',
+            concept: 'Evara is a contemporary residential project that strikes a delicate balance between stark modernist geometry and warm, earthy tropicalism. Designed to be a serene sanctuary, the home embraces a seamless indoor-outdoor living experience.\n\nThe architectural narrative is driven by clean lines, abundant natural light, and a rich, tactile material palette that invites nature directly into the daily lives of its residents.',
             meta: 'Residential & Interior • Completed',
             specs: {
                 'Project Type': 'Residential Architecture & Interior Design',
@@ -165,7 +165,7 @@ export default function CategoryPage({ params }) {
         },
         'komachi-park': {
             title: 'Komachi Park',
-            concept: 'Komachi Park is a large cultural and ecological project that brings together creative spaces, learning areas, and hospitality in one vibrant destination. The design is focused on building a strong community connection while respecting nature, using well-planned zones and photographic scenery and distinctive architectural elements.',
+            concept: 'Komachi Park is a large cultural and ecological project that brings together creative spaces, learning areas, and hospitality in one vibrant destination.\n\nThe design is focused on building a strong community connection while respecting nature, using well-planned zones, photographic scenery, and distinctive architectural elements.',
             meta: 'Hospitality & Master Planning • Completed',
             specs: {
                 'Project Type': 'Master Planning / Hospitality',
@@ -179,26 +179,10 @@ export default function CategoryPage({ params }) {
                 '/images/komachi-park/MASTER PLAN.webp'
             ]
         },
-        'project-180': {
-            title: 'Project 180°',
-            concept: 'Project 180° is a boutique grooming space that blends minimalist sophistication with a refined spatial experience. The design contrasts raw concrete-finish walls with the warmth of a timber vanity, creating a balanced and tactile environment. A linear ceiling light enhances depth and functionality, while clean joinery is softened by an arched portal that defines spatial flow. The result is a premium interior that fuses industrial textures with elegant minimalism.',
-            meta: 'Retail & Boutique • Completed',
-            specs: {
-                'Project Type': 'Retail & Boutique Architecture',
-                'Status': 'Completed',
-                'Location': 'Pandikad, Kerala',
-                'Area': '300 Sqft'
-            },
-            img: '/images/project-180/1.webp',
-            gallery: [
-                '/images/project-180/1.webp',
-                '/images/project-180/2.webp',
-                '/images/project-180/3.webp'
-            ]
-        },
+
         'the-overhang': {
             title: 'The Overhang',
-            concept: 'The Overhang is a calm, modern home that blends simple design with lush greenery. It’s created as a peaceful space where the indoors and outdoors feel connected. The house features a clean, box-like upper floor that extends outward, creating a striking overhang. The ground level is kept open and light, reducing the building’s impact on the site. The white exterior highlights the greenery around it, while deep balconies provide shade and keep the interiors cool. Plants play a big role in the design: creepers hang down from the roof, covering parts of the building like a natural curtain. This adds beauty, improves privacy, reduces heat, and creates soft, moving shadows inside the home.',
+            concept: 'The Overhang is a calm, modern home that blends simple design with lush greenery, created as a peaceful space where the indoors and outdoors feel connected. The house features a clean, box-like upper floor that extends outward, creating a striking overhang.\n\nThe white exterior highlights the surrounding greenery, while deep balconies provide shade to keep the interiors cool. creepers hang down from the roof, covering parts of the building like a natural curtain to improve privacy, reduce heat, and create soft, moving shadows inside.',
             meta: 'Residential & Interior • Completed',
             specs: {
                 'Project Type': 'Residential Architecture & Interior Design',
@@ -227,7 +211,7 @@ export default function CategoryPage({ params }) {
         },
         'vm-tower': {
             title: 'VM Tower',
-            concept: 'VM Tower represents a seamless synthesis of contemporary architectural design and functional versatility. Conceived as a premier mixed-use development, the project successfully bridges the gap between dynamic commercial enterprise and tranquil residential living. Set against a lush, tropical backdrop, the building stands as a modern landmark that prioritizes both aesthetic elegance and everyday utility.',
+            concept: 'VM Tower represents a seamless synthesis of contemporary architectural design and functional versatility. Conceived as a premier mixed-use development, the project successfully bridges the gap between dynamic commercial enterprise and tranquil residential living.\n\nSet against a lush, tropical backdrop, the building stands as a modern landmark that prioritizes both aesthetic elegance and everyday utility.',
             meta: 'Mixed-Use Commercial • Completed',
             specs: {
                 'Project Type': 'Mixed-Use (Commercial & Residential)',
@@ -271,7 +255,7 @@ export default function CategoryPage({ params }) {
         },
         'vihaara': {
             title: 'Vihaara',
-            concept: 'Vihaara—meaning a place of relaxation and quiet refuge—is a contemporary residential project that reimagines traditional tropical vernacular architecture through a minimalist, modernist lens. Designed to "breathe," the residence establishes a seamless dialogue between built form and nature, balancing raw tactile materials with light, airy volumes. Inside, Vihaara unfolds as an open-plan, multi-level sanctuary where the boundaries between indoors and outdoors are intentionally blurred.',
+            concept: 'Vihaara—meaning a place of relaxation and quiet refuge—is a contemporary residential project that reimagines traditional tropical vernacular architecture through a minimalist, modernist lens.\n\nDesigned to "breathe," the residence establishes a seamless dialogue between built form and nature, balancing raw tactile materials with light, airy volumes. Inside, the home unfolds as an open-plan, multi-level sanctuary where the boundaries between indoors and outdoors are intentionally blurred.',
             meta: 'Residential & Interior • Completed',
             specs: {
                 'Project Type': 'Residential Architecture & Interior Design',
@@ -298,343 +282,477 @@ export default function CategoryPage({ params }) {
                 '/images/vihaara/htthn.webp',
                 '/images/vihaara/rehth.webp'
             ]
+        },
+        'ash-house': {
+            title: 'Ash House',
+            concept: 'The Ash House is a contemporary residence that reinterprets traditional vernacular architecture through a minimalist lens. Defined by a striking contrast of a monolithic grey upper volume and an exposed red-brick base, the design balances raw architectural expression with lush greenery.\n\nDeep terracotta-gable roofs provide climate-responsive shading and rain protection, while perforated brick jalli screens enhance privacy, natural ventilation, and daylight, creating a seamless connection between architecture and nature.',
+            meta: 'Residential Architecture • Completed',
+            specs: {
+                'Project Type': 'Residential Architecture',
+                'Status': 'Ongoing',
+                'Location': 'Areekode, Kerala',
+                'Area': '3300 SQFT'
+            },
+            img: '/images/ash-house/1.webp',
+            gallery: [
+                '/images/ash-house/1.webp',
+                '/images/ash-house/2.webp',
+                '/images/ash-house/3.webp',
+                '/images/ash-house/4.webp',
+                '/images/ash-house/5.webp',
+                '/images/ash-house/6.webp',
+                '/images/ash-house/7.webp',
+                '/images/ash-house/8.webp',
+                '/images/ash-house/9.webp'
+            ]
+        },
+        'club-house': {
+            title: 'Cube House',
+            concept: 'CUBE HOUSE is a contemporary residence designed around a series of simple, interlocking geometric forms. Defined by its clean white exterior and minimalist aesthetic, the design creates a striking visual identity through the stacking and shifting of cubic volumes. This arrangement enhances the play of light and shadow, giving the home a balanced sense of depth, simplicity, and architectural elegance.',
+            meta: 'Residential Architecture • Completed',
+            specs: {
+                'Project Type': 'Residential Architecture',
+                'Status': 'Completed',
+                'Location': 'Manjeri, Kerala',
+                'Area': '3700 SQFT'
+            },
+            img: '/images/club-house/1.webp',
+            gallery: [
+                '/images/club-house/1.webp',
+                '/images/club-house/2.webp',
+                '/images/club-house/3.webp',
+                '/images/club-house/4.webp'
+            ]
+        },
+        'illam': {
+            title: 'Illam',
+            concept: 'Project "Illam" is a masterclass in adapting traditional regional architecture for a contemporary lifestyle. Rooted deeply in cultural heritage, this expansive residence balances the earthy, timeless elegance of classic vernacular design with the functional clarity of modern living. Set against a backdrop of rich, manicured landscaping, the home stands as a proud homage to local craftsmanship.',
+            meta: 'Residential Architecture • Completed',
+            specs: {
+                'Project Type': 'Residential Architecture',
+                'Status': 'Ongoing',
+                'Location': 'Calicut, Kerala',
+                'Area': '4600 SQFT'
+            },
+            img: '/images/illam/1.webp',
+            gallery: [
+                '/images/illam/1.webp',
+                '/images/illam/2.webp',
+                '/images/illam/3.webp',
+                '/images/illam/4.webp',
+                '/images/illam/5.webp',
+                '/images/illam/6.webp',
+                '/images/illam/7.webp',
+                '/images/illam/8.webp',
+                '/images/illam/9.webp',
+                '/images/illam/10.webp',
+                '/images/illam/11.webp',
+                '/images/illam/12.webp',
+                '/images/illam/13.webp',
+                '/images/illam/14.webp'
+            ]
+        },
+        'maison-blanche': {
+            title: 'Maison Blanche',
+            concept: 'Maison Blanche is a modern classical residence that combines timeless elegance with contemporary living. Defined by its clean white façade, balanced proportions, decorative detailing, and expansive glazing, the design creates a bright and welcoming atmosphere. Thoughtfully integrated with landscaped surroundings, the residence offers a refined architectural expression that emphasizes comfort, sophistication, and a strong connection between indoor and outdoor spaces.',
+            meta: 'Residential Architecture • Completed',
+            specs: {
+                'Project Type': 'Residential Architecture',
+                'Status': 'Ongoing',
+                'Location': 'Calicut, Kerala',
+                'Area': '2780 SQFT'
+            },
+            img: '/images/maison-blanche/1.webp',
+            gallery: [
+                '/images/maison-blanche/1.webp',
+                '/images/maison-blanche/2.webp',
+                '/images/maison-blanche/3.webp',
+                '/images/maison-blanche/4.webp',
+                '/images/maison-blanche/5.webp',
+                '/images/maison-blanche/6.webp'
+            ]
+        },
+        'masjid': {
+            title: 'Palakkad Kizhake Jumah Masjid',
+            concept: 'The architectural concept centers on the interplay of purity, light, and geometry. The design utilizes a bold circular footprint for the main prayer hall, symbolizing eternity and spiritual focus. By juxtaposing stark, white contemporary massing with classical Islamic elements—such as pointed arches and grand ribbed domes—the design bridges historical reverence with future-forward aesthetics.',
+            meta: 'Religious Architecture • Completed',
+            specs: {
+                'Project Type': 'Religious Architecture',
+                'Status': 'Ongoing',
+                'Location': 'Palakad , Kerala',
+                'Area': '17665 SQFT'
+            },
+            img: '/images/masjid/1.webp',
+            gallery: [
+                '/images/masjid/1.webp',
+                '/images/masjid/2.webp',
+                '/images/masjid/3.webp',
+                '/images/masjid/4.webp',
+                '/images/masjid/5.webp',
+                '/images/masjid/6.webp',
+                '/images/masjid/7.webp',
+                '/images/masjid/8.webp',
+                '/images/masjid/9.webp',
+                '/images/masjid/10.webp',
+                '/images/masjid/11.webp',
+                '/images/masjid/12.webp',
+                '/images/masjid/13.webp'
+            ]
+        },
+        'mewa': {
+            title: 'Mewa',
+            concept: 'Located in Kerala, this proposed mixed-use development, seamlessly blends premium residential and commercial spaces. The contemporary design features exposed concrete, dark grey panels, and black metal accents, creating a clean and modern aesthetic. Deep recessed balconies provide passive shading while enhancing views, making the building well-suited to Kerala’s tropical climate.',
+            meta: 'Mixed Use • Completed',
+            specs: {
+                'Project Type': 'Mixed Use',
+                'Status': 'Ongoing',
+                'Location': 'Calicut, Kerala',
+                'Area': '3100 SQFT'
+            },
+            img: '/images/mewa/1.webp',
+            gallery: [
+                '/images/mewa/1.webp',
+                '/images/mewa/2.webp',
+                '/images/mewa/3.webp',
+                '/images/mewa/4.webp',
+                '/images/mewa/5.webp',
+                '/images/mewa/6.webp',
+                '/images/mewa/7.webp',
+                '/images/mewa/8.webp',
+                '/images/mewa/9.webp'
+            ]
+        },
+        'siraj-residence': {
+            title: 'Sand & Slit',
+            concept: 'The residence is defined by its striking, monolithic upper volume clad in a warm, sandy-toned stone that mirrors the regional desert landscape. This geometric block features a dramatic cantilever, which cleverly serves a dual purpose: maximizing the internal footprint of the upper level while providing a natural, shaded carport below.\n\nA defining architectural gesture is the elegant radius curve carved into the upper right facade. This subtle curve breaks up the rigid, rectilinear lines of the structure, creating a soft interplay of light and shadow as the Dubai sun moves throughout the day.',
+            meta: 'Residential • Completed',
+            specs: {
+                'Project Type': 'Residential',
+                'Status': 'Ongoing',
+                'Location': 'Ajman, Uae',
+                'Area': '2600 SQFT'
+            },
+            img: '/images/siraj-residence/1.webp',
+            gallery: [
+                '/images/siraj-residence/1.webp',
+                '/images/siraj-residence/2.webp',
+                '/images/siraj-residence/3.webp',
+                '/images/siraj-residence/4.webp'
+            ]
+        },
+        'the-grid': {
+            title: 'The Grid',
+            concept: 'The Grid is a contemporary residential development designed to explore the intersection of structural modularity and climate-responsive living. The project’s core philosophy is anchored in a rigorous, geometric grid that organizes the primary facade into distinct, readable volumes. By extruding these white, cuboid frames, the architecture creates deep, sheltered balcony spaces that extend the interior living environment outward while providing essential solar shading for the residents.',
+            meta: 'Apartment • Completed',
+            specs: {
+                'Project Type': 'Apartment',
+                'Status': 'Ongoing',
+                'Location': 'Perinthelmanna, Kerala',
+                'Area': '16581 SQFT'
+            },
+            img: '/images/the-grid/1.webp',
+            gallery: [
+                '/images/the-grid/1.webp',
+                '/images/the-grid/2.webp',
+                '/images/the-grid/3.webp',
+                '/images/the-grid/4.webp',
+                '/images/the-grid/5.webp',
+                '/images/the-grid/6.webp',
+                '/images/the-grid/7.webp'
+            ]
+        },
+        'the-ivory-arches': {
+            title: 'The Ivory Arches',
+            concept: 'The Ivory Arches is a luxury residential enclave that seamlessly merges the grandeur of neoclassical architecture with the clean lines of contemporary design. Nestled within a dynamic, sloping terrain, this bespoke collection of luxury villas is designed to offer an elevated lifestyle, characterized by timeless elegance, sophisticated detailing, and an intimate connection to its environment.',
+            meta: 'Residential Master Plan / Urban Villa • Completed',
+            specs: {
+                'Project Type': 'Residential Master Plan / Urban Villa',
+                'Status': 'Ongoing',
+                'Location': 'Calicut, Kerala',
+                'Area': '86 CENT'
+            },
+            img: '/images/the-ivory-arches/1.webp',
+            gallery: [
+                '/images/the-ivory-arches/1.webp',
+                '/images/the-ivory-arches/2.webp',
+                '/images/the-ivory-arches/3.webp',
+                '/images/the-ivory-arches/4.webp',
+                '/images/the-ivory-arches/5.webp',
+                '/images/the-ivory-arches/6.webp',
+                '/images/the-ivory-arches/7.webp',
+                '/images/the-ivory-arches/8.webp',
+                '/images/the-ivory-arches/9.webp'
+            ]
+        },
+        'the-retreat-house': {
+            title: 'The Retreat House',
+            concept: 'The Retreat House is a contemporary tropical residence designed as a calm sanctuary that reconnects everyday living with nature. Blending clean modern lines with tropical architectural elements, the home features pitched roofs, deep overhangs, shaded semi-open spaces, and a warm natural material palette.\n\nDesigned for climatic responsiveness, the residence emphasizes seamless indoor-outdoor living through landscaped courtyards, abundant natural light, ventilation, and a strong connection to greenery—creating a relaxed, comfortable, and nature-driven living experience.',
+            meta: 'Residential Architecture • Completed',
+            specs: {
+                'Project Type': 'Residential Architecture',
+                'Status': 'Ongoing',
+                'Location': 'Manjeri, Kerala',
+                'Area': '2750 SQFT'
+            },
+            img: '/images/the-retreat-house/1.webp',
+            gallery: [
+                '/images/the-retreat-house/1.webp',
+                '/images/the-retreat-house/2.webp',
+                '/images/the-retreat-house/3.webp',
+                '/images/the-retreat-house/4.webp',
+                '/images/the-retreat-house/5.webp',
+                '/images/the-retreat-house/6.webp'
+            ]
+        },
+        'verandah': {
+            title: 'Verandah',
+            concept: 'VERANDAH is a celebration of transitional spaces, reimagining traditional tropical vernacular architecture through a refined, contemporary lens. The project draws heavy inspiration from kerala vernacular homes, prioritizing a seamless connection with nature, microclimate management, and cultural rootedness. The design centers around the namesake element—the veranda—acting as a buffer zone that blurs the line between the rich landscape and the intimate interiors.',
+            meta: 'Residential Architecture • Completed',
+            specs: {
+                'Project Type': 'Residential Architecture',
+                'Status': 'Ongoing',
+                'Location': 'Malappuram, Kerala',
+                'Area': '2950 SQFT'
+            },
+            img: '/images/verandah/1.webp',
+            gallery: [
+                '/images/verandah/1.webp',
+                '/images/verandah/2.webp',
+                '/images/verandah/3.webp',
+                '/images/verandah/4.webp',
+                '/images/verandah/5.webp',
+                '/images/verandah/6.webp',
+                '/images/verandah/7.webp',
+                '/images/verandah/8.webp',
+                '/images/verandah/9.webp',
+                '/images/verandah/10.webp'
+            ]
+        },
+        'vilakumadathil-enclave': {
+            title: 'Vilakkumadathil Enclave',
+            concept: 'Vilakkumadathil Enclave is a thoughtfully designed residential community that harmonizes modern architectural sensibilities with tropical design principles. Situated on a contoured site, the master plan embraces the natural topography by stepping the villas down the sloping terrain, creating a dynamic and visually engaging linear profile. The project offers a serene, secure, and climate-responsive living environment surrounded by lush greenery.',
+            meta: 'Residential / Gated Villa Community • Completed',
+            specs: {
+                'Project Type': 'Residential / Gated Villa Community',
+                'Status': 'Ongoing',
+                'Location': 'Manjeri, Kerala',
+                'Area': '67 CENT'
+            },
+            img: '/images/vilakumadathil-enclave/1.webp',
+            gallery: [
+                '/images/vilakumadathil-enclave/1.webp',
+                '/images/vilakumadathil-enclave/2.webp',
+                '/images/vilakumadathil-enclave/3.webp',
+                '/images/vilakumadathil-enclave/4.webp',
+                '/images/vilakumadathil-enclave/5.webp',
+                '/images/vilakumadathil-enclave/6.webp',
+                '/images/vilakumadathil-enclave/7.webp',
+                '/images/vilakumadathil-enclave/8.webp',
+                '/images/vilakumadathil-enclave/9.webp',
+                '/images/vilakumadathil-enclave/10.webp',
+                '/images/vilakumadathil-enclave/11.webp'
+            ]
+        },
+        'white-field-homes': {
+            title: 'White Field Home\'s',
+            concept: 'White Field Homes is an exclusive enclave of eight independent villas characterized by bold geometric forms and biophilic design. By integrating lush greenery directly into the building’s facade and utilizing a rich palette of wood, stone, and glass, the project creates a sophisticated retreat from the urban bustle. Each unit is a balance of private luxury and open, light-filled architecture, designed for the modern family that values both style and sustainability.\n\nThe site planning maximizes the footprint of each independent unit while providing shared amenities, including a dedicated children’s play area and a landscaped central driveway. It is a project where contemporary form meets functional serenity.',
+            meta: 'Residential / Gated Villa Community • Completed',
+            specs: {
+                'Project Type': 'Residential / Gated Villa Community',
+                'Status': 'Ongoing',
+                'Location': 'Manjeri, Kerala',
+                'Area': '75 CENT'
+            },
+            img: '/images/white-field-homes/1.webp',
+            gallery: [
+                '/images/white-field-homes/1.webp',
+                '/images/white-field-homes/2.webp',
+                '/images/white-field-homes/3.webp',
+                '/images/white-field-homes/4.webp',
+                '/images/white-field-homes/5.webp',
+                '/images/white-field-homes/6.webp',
+                '/images/white-field-homes/7.webp',
+                '/images/white-field-homes/8.webp',
+                '/images/white-field-homes/9.webp',
+                '/images/white-field-homes/10.webp',
+                '/images/white-field-homes/11.webp',
+                '/images/white-field-homes/12.webp',
+                '/images/white-field-homes/13.webp',
+                '/images/white-field-homes/14.webp',
+                '/images/white-field-homes/15.webp',
+                '/images/white-field-homes/16.webp',
+                '/images/white-field-homes/17.webp',
+                '/images/white-field-homes/18.webp',
+                '/images/white-field-homes/19.webp',
+                '/images/white-field-homes/20.webp'
+            ]
         }
     };
 
     const data = projectData[category];
 
+    const images = data?.gallery || (data?.img ? [data.img] : []);
+    const currentActive = activeImage || data?.img;
+    const indexInGallery = currentActive ? images.indexOf(currentActive) : -1;
+    const currentIndex = indexInGallery !== -1 ? indexInGallery : 0;
+
+    const handlePrev = () => {
+        if (images.length <= 1) return;
+        const prevIndex = (currentIndex - 1 + images.length) % images.length;
+        setActiveImage(images[prevIndex]);
+    };
+
+    const handleNext = () => {
+        if (images.length <= 1) return;
+        const nextIndex = (currentIndex + 1) % images.length;
+        setActiveImage(images[nextIndex]);
+    };
+
     const handleThumbnailClick = (imgSrc) => {
-        // Only run on mobile as requested
-        if (window.innerWidth >= 768) return;
-        
         const currentActive = activeImage || data?.img;
-        if (imgSrc === currentActive || isTransitioning) return;
-        
-        setIsTransitioning(true);
-        setTimeout(() => {
-            setActiveImage(imgSrc);
-            setIsTransitioning(false);
-        }, 300);
+        if (imgSrc === currentActive) return;
+        setActiveImage(imgSrc);
     };
 
     if (!data) {
         notFound();
     }
 
-    // Split concept into sentences for staggered line/sentence animation
-    const sentences = data.concept ? data.concept.split(/(?<=[.!?])\s+/) : [];
-
     return (
         <main className="min-h-screen bg-transparent text-[var(--text-primary)] pb-32 w-full overflow-x-hidden relative max-w-[100vw]">
             <style dangerouslySetInnerHTML={{ __html: `
-
-                /* ============================================
-                   MOBILE-ONLY PREMIUM REDESIGN
-                   max-width: 768px
-                ============================================ */
-                @media (max-width: 768px) {
-
-                    /* --- Mobile Explicit Padding --- */
-                    .mobile-page-padding {
-                        padding-left: 2rem !important; /* 32px side padding */
-                        padding-right: 2rem !important;
-                        box-sizing: border-box !important;
-                    }
-
-                    /* --- Carousel Gallery --- */
-                    .mobile-gallery-carousel {
-                        display: flex !important;
-                        flex-wrap: nowrap !important;
-                        overflow-x: auto !important;
-                        scroll-snap-type: x mandatory !important;
-                        gap: 1.25rem !important;
-                        padding-bottom: 0.5rem !important;
-                        margin-left: -2rem;
-                        margin-right: -2rem;
-                        padding-left: 2rem;
-                        padding-right: 2rem;
-                        -webkit-overflow-scrolling: touch;
-                        scrollbar-width: none;
-                    }
-                    .mobile-gallery-carousel::-webkit-scrollbar { display: none; }
-                    .mobile-gallery-item {
-                        flex: 0 0 80% !important;
-                        scroll-snap-align: center !important;
-                        aspect-ratio: 4/5 !important;
-                        border-radius: 14px !important;
-                        box-shadow: 0 8px 24px rgba(0,0,0,0.08) !important;
-                        transition: transform 0.4s ease, opacity 0.4s ease;
-                    }
-
-                    /* --- Hero Image --- */
-                    .hero-image-container {
-                        border-radius: 14px !important;
-                        margin-top: 0.75rem !important;
-                        box-shadow: 0 12px 32px rgba(0,0,0,0.1) !important;
-                        height: 68vh !important;
-                        margin-bottom: 1.5rem !important; /* 24px spacing below hero */
-                    }
-
-                    /* --- Counter --- */
-                    .gallery-counter {
-                        display: block !important;
-                        text-align: right;
-                        font-size: 0.72rem;
-                        letter-spacing: 0.3em;
-                        text-transform: uppercase;
-                        opacity: 0.5;
-                        margin-bottom: 1rem;
-                        font-weight: 500;
-                    }
-
-                    /* --- Info panel: full editorial layout --- */
-                    .mobile-info-section {
-                        margin-top: 0 !important;
-                        padding-top: 0 !important;
-                        border-top: none !important;
-                        gap: 0 !important;
-                    }
-
-                    /* Section block: generous vertical spacing */
-                    .mobile-section-block {
-                        padding-top: 2.5rem;
-                        padding-bottom: 2.5rem;
-                        border-bottom: 1px solid rgba(0,0,0,0.07);
-                    }
-                    .mobile-section-block:last-child {
-                        border-bottom: none;
-                    }
-
-                    /* Section eyebrow label */
-                    .mobile-eyebrow {
-                        display: block;
-                        font-size: 0.65rem;
-                        font-weight: 700;
-                        letter-spacing: 0.3em;
-                        text-transform: uppercase;
-                        opacity: 0.45;
-                        margin-bottom: 0.85rem;
-                    }
-
-                    /* Project title */
-                    .mobile-project-title {
-                        font-size: 2rem !important; /* 32px */
-                        font-weight: 300 !important;
-                        letter-spacing: 0.08em !important;
-                        line-height: 1.1 !important;
-                        text-transform: uppercase;
-                    }
-
-                    /* Concept text */
-                    .mobile-concept-text {
-                        font-size: 1.05rem !important; /* ~16.8px */
-                        line-height: 1.85 !important;
-                        font-weight: 300 !important;
-                        opacity: 0.88;
-                        max-width: 100%;
-                        text-align: justify !important;
-                    }
-
-                    /* Specs: stacked rows — label on top, value below */
-                    .mobile-spec-row {
-                        display: flex;
-                        flex-direction: column;
-                        gap: 0.25rem;
-                        padding-top: 1.1rem;
-                        padding-bottom: 1.1rem;
-                        border-bottom: 1px solid rgba(0,0,0,0.06);
-                    }
-                    .mobile-spec-row:last-child {
-                        border-bottom: none;
-                    }
-                    .mobile-spec-label {
-                        font-size: 0.65rem;
-                        font-weight: 700;
-                        letter-spacing: 0.25em;
-                        text-transform: uppercase;
-                        opacity: 0.45;
-                    }
-                    .mobile-spec-value {
-                        font-size: 0.97rem;
-                        font-weight: 300;
-                        line-height: 1.5;
-                        opacity: 0.9;
-                    }
-
-                    /* Hide the original desktop spec layout on mobile */
-                    .desktop-spec-row {
-                        display: none !important;
-                    }
-                    .mobile-specs-list {
-                        display: flex !important;
-                    }
+                .hide-scrollbar::-webkit-scrollbar {
+                    display: none;
                 }
-
-                /* Desktop: hide mobile-spec layout */
-                @media (min-width: 769px) {
-                    .gallery-counter { display: none !important; }
-                    .mobile-section-block { padding-top: 0; padding-bottom: 0; border-bottom: none; }
-                    .mobile-eyebrow { display: none !important; }
-                    .mobile-specs-list { display: none !important; }
-                    .desktop-spec-row { display: flex !important; }
-                    .mobile-concept-text { line-height: inherit !important; font-size: inherit !important; }
-                    .mobile-project-title { font-size: 2.2rem !important; }
+                .hide-scrollbar {
+                    -ms-overflow-style: none;
+                    scrollbar-width: none;
+                }
+                .carousel-arrow {
+                    background: rgba(0, 0, 0, 0.2);
+                    backdrop-filter: blur(4px);
+                    -webkit-backdrop-filter: blur(4px);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    transition: all 0.3s ease;
+                }
+                .carousel-arrow:hover {
+                    background: rgba(0, 0, 0, 0.5);
+                    transform: scale(1.05) translateY(-50%);
                 }
             `}} />
             
             {/* Top Back Nav */}
-            <div className="mobile-page-padding md:px-[5vw] pt-8">
+            <div className="pl-[5vw] pr-[5vw] pt-8">
                 <Link 
                     href="/projects" 
-                    className="inline-flex items-center gap-2 text-[0.9rem] font-medium tracking-wide no-underline text-[var(--text-primary)] opacity-70 hover:opacity-100 transition-opacity duration-300"
+                    className="inline-flex items-center gap-2 text-[0.85rem] font-semibold tracking-widest no-underline text-[var(--text-primary)] opacity-60 hover:opacity-100 transition-opacity duration-300"
                 >
                     ← BACK TO PROJECTS
                 </Link>
             </div>
 
-            {/* Hero Image */}
-            <section className="mobile-page-padding md:px-[5vw] pt-5 pb-4 md:pb-12 w-full">
-                <div className="hero-image-container w-full h-[65vh] relative overflow-hidden rounded-2xl bg-[rgba(144,26,23,0.02)] shadow-sm">
-                    <Image 
-                        src={activeImage || data.img} 
-                        alt={data.title} 
-                        fill 
-                        priority 
-                        quality={100}
-                        style={{ objectFit: 'cover' }} 
-                        sizes="(max-width: 768px) 100vw, 95vw"
-                        className={`transition-opacity duration-300 ease-in-out ${isTransitioning ? 'opacity-0' : 'opacity-100'}`}
-                    />
-                </div>
-            </section>
-
-            {/* Main Content Layout */}
-            <div className="mobile-page-padding md:px-[5vw] flex flex-col lg:flex-row gap-12 lg:gap-24 w-full items-start pt-4 md:pt-20">
+            {/* Main Content Layout with spacing on the left side aligning with header/nav */}
+            <div className="pl-[5vw] pr-[5vw] flex flex-col lg:flex-row gap-12 lg:gap-16 w-full items-start pt-6">
                 
-                {/* Gallery carousel column */}
-                <div className="w-full lg:w-[65%] flex flex-col">
-                    <div className="gallery-counter">
-                        {currentSlide} / {data.gallery ? data.gallery.length : 3}
-                    </div>
-                    <div 
-                        ref={carouselRef}
-                        onScroll={handleScroll}
-                        className="mobile-gallery-carousel grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-5"
-                    >
-                        {data.gallery ? (
-                            data.gallery.map((imgSrc, index) => {
-                                const isActive = imgSrc === (activeImage || data.img);
-                                return (
-                                    <div 
-                                        key={index} 
-                                        onClick={() => handleThumbnailClick(imgSrc)}
-                                        className={`mobile-gallery-item aspect-[4/5] overflow-hidden relative rounded-xl transition-all duration-300 shadow-sm cursor-pointer ${isActive ? 'border-2 border-[var(--accent-maroon)] opacity-100 scale-[1.02]' : 'bg-[rgba(144,26,23,0.02)] opacity-60 hover:opacity-100'}`}
-                                    >
-                                        <Image 
-                                            src={imgSrc} 
-                                            alt={`${data.title} view ${index + 1}`} 
-                                            fill 
-                                            quality={95}
-                                            style={{ objectFit: 'cover' }} 
-                                            sizes="(max-width: 768px) 85vw, 33vw" 
-                                        />
-                                    </div>
-                                );
-                            })
-                        ) : (
-                            [1, 2, 3].map((item) => (
-                                <div 
-                                    key={item} 
-                                    className="mobile-gallery-item aspect-[4/5] bg-[rgba(144,26,23,0.02)] flex items-center justify-center text-[var(--text-secondary)] text-xs rounded-xl"
+                {/* Left Column: Image Gallery area */}
+                <div className="w-full lg:w-[63%] flex flex-col gap-5">
+                    
+                    {/* Main Active Image Box with navigation arrows */}
+                    <div className="w-full relative aspect-[16/10] overflow-hidden rounded-xl bg-white shadow-sm group" style={{ backgroundColor: '#ffffff' }}>
+                        <Image 
+                            src={activeImage || data.img} 
+                            alt={data.title} 
+                            fill 
+                            priority 
+                            quality={100}
+                            style={{ objectFit: 'contain', backgroundColor: '#ffffff' }} 
+                            sizes="(max-width: 768px) 100vw, 65vw"
+                            className="transition-opacity duration-200 ease-in-out"
+                        />
+                        
+                        {/* Carousel Arrows */}
+                        {images.length > 1 && (
+                            <>
+                                <button 
+                                    onClick={handlePrev}
+                                    className="carousel-arrow absolute left-4 top-1/2 -translate-y-1/2 text-white w-10 h-10 rounded-full flex items-center justify-center z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                                    aria-label="Previous image"
                                 >
-                                    IMAGE PLACEHOLDER
-                                </div>
-                            ))
+                                    <svg className="w-5 h-5 stroke-current fill-none" viewBox="0 0 24 24" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                        <polyline points="15 18 9 12 15 6"></polyline>
+                                    </svg>
+                                </button>
+                                <button 
+                                    onClick={handleNext}
+                                    className="carousel-arrow absolute right-4 top-1/2 -translate-y-1/2 text-white w-10 h-10 rounded-full flex items-center justify-center z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                                    aria-label="Next image"
+                                >
+                                    <svg className="w-5 h-5 stroke-current fill-none" viewBox="0 0 24 24" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                        <polyline points="9 18 15 12 9 6"></polyline>
+                                    </svg>
+                                </button>
+                            </>
                         )}
                     </div>
+
+                    {/* Horizontal Thumbnail row */}
+                    {images.length > 1 && (
+                        <div className="w-full overflow-x-auto py-1 hide-scrollbar">
+                            <div className="flex gap-3">
+                                {images.map((imgSrc, index) => {
+                                    const isActive = imgSrc === (activeImage || data.img);
+                                    return (
+                                        <button 
+                                            key={index} 
+                                            onClick={() => handleThumbnailClick(imgSrc)}
+                                            className={`flex-shrink-0 w-24 aspect-[4/3] overflow-hidden relative rounded-lg transition-all duration-300 ${isActive ? 'ring-2 ring-[var(--accent-maroon)] opacity-100 scale-95' : 'opacity-65 hover:opacity-100'}`}
+                                            aria-label={`View image ${index + 1}`}
+                                        >
+                                            <Image 
+                                                src={imgSrc} 
+                                                alt={`${data.title} view ${index + 1}`} 
+                                                fill 
+                                                quality={80}
+                                                style={{ objectFit: 'cover' }} 
+                                                sizes="96px" 
+                                            />
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    )}
                 </div>
 
-                {/* Info panel */}
-                <div className="w-full lg:w-[30%] lg:sticky lg:top-[14vh] flex flex-col self-start mobile-info-section">
+                {/* Right Column: Project details (Title, Specs, Concept) */}
+                <div className="w-full lg:w-[32%] flex flex-col gap-6 lg:sticky lg:top-[12vh]">
                     
-                    {/* ── Project Title ── */}
-                    <div className="mobile-section-block flex flex-col gap-2 border-b border-[rgba(144,26,23,0.08)] pb-6 pt-8 md:pt-4">
-                        <span className="mobile-eyebrow text-[0.8rem] font-semibold tracking-[0.15em] text-[var(--text-secondary)] uppercase section-label">
-                            Project
-                        </span>
-                        <h2 className="mobile-project-title text-[2.2rem] md:text-[2.6rem] font-light tracking-wider text-[var(--text-primary)] m-0 leading-tight uppercase animate-title-reveal">
+                    {/* Project Title */}
+                    <div>
+                        <h1 className="text-[2.2rem] font-light tracking-wide text-[var(--text-primary)] m-0 leading-tight">
                             {data.title}
-                        </h2>
+                        </h1>
                     </div>
 
-                    {/* ── Concept Overview ── */}
-                    <ScrollReveal>
-                        <div className="mobile-section-block flex flex-col gap-3">
-                            <span className="mobile-eyebrow text-[0.8rem] font-semibold tracking-[0.15em] text-[var(--text-secondary)] uppercase section-label">
-                                Concept Overview
-                            </span>
-                            <p className="mobile-concept-text text-[1rem] md:text-[1.2rem] font-light leading-relaxed text-[var(--text-primary)] m-0">
-                                {sentences.map((sentence, idx) => (
-                                    <span key={idx} className="concept-sentence-wrapper">
-                                        <span 
-                                            className="concept-sentence" 
-                                            style={{ transitionDelay: `${idx * 150}ms` }}
-                                        >
-                                            {sentence}{' '}
-                                        </span>
-                                    </span>
-                                ))}
-                            </p>
+                    {/* Specifications List */}
+                    {data.specs && (
+                        <div className="flex flex-col gap-3 py-5 border-y border-[rgba(144,26,23,0.08)]">
+                            {Object.entries(data.specs).map(([key, val]) => (
+                                <div key={key} className="flex text-[0.92rem] font-light tracking-wide text-[var(--text-primary)]">
+                                    <span className="w-32 flex-shrink-0 opacity-60 uppercase text-[0.72rem] font-semibold tracking-widest">{key}</span>
+                                    <span className="mr-3 opacity-60">:</span>
+                                    <span className="opacity-90">{val}</span>
+                                </div>
+                            ))}
                         </div>
-                    </ScrollReveal>
+                    )}
 
-                    {/* ── Specifications ── */}
-                    <ScrollReveal>
-                        <div className="mobile-section-block flex flex-col gap-1">
-                            <span className="mobile-eyebrow text-[0.8rem] font-semibold tracking-[0.15em] text-[var(--text-secondary)] uppercase section-label mb-1">
-                                Specifications
-                            </span>
-
-                            {/* Desktop layout: side-by-side */}
-                            {data.specs ? (
-                                <div className="flex flex-col gap-3 mt-1">
-                                    {Object.entries(data.specs).map(([key, val], idx) => (
-                                        <div 
-                                            key={key} 
-                                            className="desktop-spec-row spec-row spec-divider flex justify-between gap-4 pb-2.5 text-[0.95rem] md:text-[1rem] font-normal tracking-wide text-[var(--text-primary)]"
-                                            style={{ transitionDelay: `${idx * 150}ms` }}
-                                        >
-                                            <span className="opacity-60 uppercase text-[0.75rem] font-semibold tracking-wider flex-shrink-0">{key}</span>
-                                            <span className="font-light spec-value text-right leading-snug">{val}</span>
-                                        </div>
-                                    ))}
-                                </div>
-                            ) : (
-                                <div className="desktop-spec-row text-[0.95rem] md:text-[1.05rem] font-medium tracking-widest text-[var(--text-primary)] uppercase opacity-90 spec-row">
-                                    {data.meta}
-                                </div>
-                            )}
-
-                            {/* Mobile layout: label above value (stacked) */}
-                            {data.specs ? (
-                                <div className="mobile-specs-list hidden flex-col">
-                                    {Object.entries(data.specs).map(([key, val]) => (
-                                        <div key={key} className="mobile-spec-row">
-                                            <span className="mobile-spec-label">{key}</span>
-                                            <span className="mobile-spec-value text-[var(--text-primary)]">{val}</span>
-                                        </div>
-                                    ))}
-                                </div>
-                            ) : (
-                                <div className="mobile-specs-list hidden">
-                                    <div className="mobile-spec-row">
-                                        <span className="mobile-spec-label">Category</span>
-                                        <span className="mobile-spec-value text-[var(--text-primary)]">{data.meta}</span>
-                                    </div>
-                                </div>
-                            )}
-                        </div>
-                    </ScrollReveal>
+                    <div className="flex flex-col gap-4 text-[0.98rem] leading-relaxed font-light text-[var(--text-primary)] opacity-85">
+                        {data.concept ? data.concept.split(/\n\n/).map((paragraph, index) => {
+                            if (!paragraph.trim()) return null;
+                            return <p key={index} className="m-0 text-justify" style={{ textAlign: 'justify', textJustify: 'inter-word' }}>{paragraph.trim()}</p>;
+                        }) : null}
+                    </div>
                 </div>
 
             </div>
