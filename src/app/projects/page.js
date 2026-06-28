@@ -388,10 +388,10 @@ export default function ProjectsPage() {
             <main style={{ paddingTop: '15vh' }} className="w-full flex flex-col items-center">
                 {/* Portfolio Grid */}
                 <div className="portfolio-container w-[90%] max-w-[1400px] mx-auto pb-24 md:pb-[15vh] mt-10 md:mt-0">
-                    <div className="portfolio-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-16 md:gap-y-20 gap-x-6 md:gap-x-8 w-full items-start">
+                    <div className="portfolio-grid flex flex-wrap justify-center gap-y-16 md:gap-y-20 gap-x-6 md:gap-x-8 w-full items-start">
                         {projects.map((project) => {
                             return (
-                                <div className="project-card-wrapper w-full" key={project.id}>
+                                <div className="project-card-wrapper w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-22px)]" key={project.id}>
                                     <Link 
                                         href={`/projects/${project.id}`} 
                                         className="custom-project-card flex flex-col w-full group no-underline cursor-pointer p-2 md:p-4 hover:bg-[rgba(144,26,23,0.02)] rounded-2xl transition-all duration-500"
