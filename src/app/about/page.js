@@ -172,14 +172,17 @@ export default function AboutPage() {
                 </section>
 
                 {/* Centered Footer & Quote Section */}
-                <section className="w-full min-h-[70vh] flex flex-col justify-center items-center pb-10 pt-[15vh]">
-                    <div className="w-full max-w-[800px] mx-auto text-center px-6 flex flex-col items-center gap-4 mb-24">
-                        <blockquote className="text-[1.4rem] md:text-[1.8rem] font-light italic leading-relaxed text-[var(--text-primary)] font-serif max-w-[700px]">
+                <section className="w-full min-h-[70vh] flex flex-col justify-between items-center pb-10 pt-[15vh]">
+                    <div className="flex-grow flex flex-col items-center justify-center text-center px-6 mt-10">
+                        <blockquote className="text-[1.4rem] md:text-[1.8rem] font-light italic leading-relaxed text-[var(--text-primary)] font-serif max-w-[700px] mb-4">
                             "Architecture should speak of its time and place, but yearn for timelessness."
                         </blockquote>
-                        <cite className="text-[0.95rem] tracking-[0.2em] font-medium text-[var(--text-secondary)] not-italic uppercase mt-2">
+                        <cite className="text-[0.95rem] tracking-[0.2em] font-medium text-[var(--text-secondary)] not-italic uppercase mb-16">
                             — Frank Gehry
                         </cite>
+                        <Link href="/contact" style={{ textDecoration: 'none' }}>
+                            <h2 className="footer-title">Let&apos;s Design.</h2>
+                        </Link>
                     </div>
 
                     <footer className="px-4 md:px-[8vw] max-w-[1400px] mx-auto w-full flex flex-col md:flex-row justify-between items-center gap-5 pt-16 mt-24 border-t border-[rgba(144,26,23,0.06)]">
