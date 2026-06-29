@@ -1,26 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import Image from "next/image";
-
-const projectData = [
-    {
-        title: "Culina Apex",
-        concept: "Brutalist minimalism harmonized with natural light and geometric flow.",
-        img: "/images/slide1.webp"
-    },
-    {
-        title: "Social Void",
-        concept: "A central hearth sculpted from warm cedar, textured slate, and refined steel.",
-        img: "/images/slide2.webp"
-    },
-    {
-        title: "Tropical Retreat",
-        concept: "Seamless outdoor integration framed by lush foliage and premium organic textiles.",
-        img: "/images/slide3.webp"
-    }
-];
 
 const panelImages = [
     ["/images/slide1.webp", "/images/slideshow/1.3.webp"],
@@ -29,7 +11,6 @@ const panelImages = [
 ];
 
 export default function HeroSlider() {
-    const [hoveredIndex, setHoveredIndex] = useState(null);
     const [isMobile, setIsMobile] = useState(false);
     const [currentImageIndices, setCurrentImageIndices] = useState([0, 0, 0]);
 
@@ -81,32 +62,16 @@ export default function HeroSlider() {
                 borderRadius: "4px"
             }}
         >
-            {/* 3 Split Interactive Panels */}
+            {/* 3 Split Panels */}
             {panelImages.map((images, index) => {
-                const isHovered = hoveredIndex === index;
-                const isAnyHovered = hoveredIndex !== null;
-
-                // Responsive flex width / height calculations
-                const getFlexValue = () => {
-                    if (isMobile) return 1;
-                    if (isHovered) return 1.5;
-                    if (isAnyHovered) return 0.75;
-                    return 1;
-                };
-
                 return (
-                    <motion.div
+                    <div
                         key={index}
-                        onMouseEnter={() => !isMobile && setHoveredIndex(index)}
-                        onMouseLeave={() => !isMobile && setHoveredIndex(null)}
-                        onTouchStart={() => isMobile && setHoveredIndex(index === hoveredIndex ? null : index)}
                         style={{
                             position: "relative",
-                            flex: getFlexValue(),
+                            flex: 1,
                             height: isMobile ? "33.33%" : "100%",
-                            overflow: "hidden",
-                            cursor: "pointer",
-                            transition: "flex 0.6s cubic-bezier(0.16, 1, 0.3, 1), height 0.6s cubic-bezier(0.16, 1, 0.3, 1)"
+                            overflow: "hidden"
                         }}
                     >
                         {/* Ken Burns Breathing Image */}
@@ -117,12 +82,7 @@ export default function HeroSlider() {
                                 position: "absolute",
                                 width: "100%",
                                 height: "100%",
-                                transition: "filter 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)",
-                                filter: isHovered 
-                                    ? "blur(0px) brightness(1.05)" 
-                                    : isAnyHovered 
-                                        ? "blur(2px) brightness(0.6)" 
-                                        : "blur(0px) brightness(0.9)"
+                                filter: "blur(0px) brightness(0.9)"
                             }}
                         >
                             {images.map((imgSrc, imgIdx) => {
@@ -164,19 +124,14 @@ export default function HeroSlider() {
                                 width: "100%",
                                 height: "100%",
                                 background: "linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0.75) 100%)",
-                                transition: "opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1)",
-                                opacity: isHovered ? 0.3 : isAnyHovered ? 0.8 : 0.5,
+                                opacity: 0.5,
                                 pointerEvents: "none",
                                 zIndex: 1
                             }}
                         />
-
-
-                    </motion.div>
+                    </div>
                 );
             })}
-
-
         </div>
     );
 }
