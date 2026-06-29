@@ -312,10 +312,13 @@ export default function ServicesPage() {
 
                 {/* Minimalist Copyright & Socials Bottom */}
                 <footer 
-                    className="px-4 md:px-[5vw] max-w-[1500px] mx-auto w-full flex flex-col items-center gap-6 border-t border-[rgba(144,26,23,0.06)]"
+                    className="px-4 md:px-[5vw] max-w-[1500px] mx-auto w-full flex flex-col md:flex-row justify-between items-center gap-6 border-t border-[rgba(144,26,23,0.06)]"
                     style={{ marginTop: '80px', paddingTop: '40px', paddingBottom: '60px' }}
                 >
-                    <div className="flex gap-6 items-center">
+                    <div className="text-[0.8rem] opacity-40 tracking-wider order-2 md:order-1">
+                        © 2023 URBANTROP ARCHITECTURE
+                    </div>
+                    <div className="flex gap-6 items-center order-1 md:order-2">
                         <a 
                             href="https://www.instagram.com/urbantrop_architects?igsh=MW11eHJ5YmtoZmEwZg==" 
                             target="_blank" 
@@ -366,9 +369,6 @@ export default function ServicesPage() {
                               <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
                             </svg>
                         </a>
-                    </div>
-                    <div className="text-[0.8rem] opacity-40 tracking-wider">
-                        © 2023 URBANTROP ARCHITECTURE
                     </div>
                 </footer>
 
