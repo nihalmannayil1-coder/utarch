@@ -161,7 +161,7 @@ export default function Home() {
 
             <main>
                 {/* Hero Section */}
-                <section id="hero" className="hero" style={{ height: '100vh', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFFFFF' }}>
+                <section id="hero" className="hero" style={{ height: '100vh', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'transparent' }}>
                     <HeroSlider />
                 </section>
 
@@ -192,18 +192,24 @@ export default function Home() {
                 </section>
 
                 {/* Footer */}
-                <footer className="footer">
-                    <Link href="/contact" style={{ textDecoration: 'none' }}>
-                        <h2 className="footer-title">Let&apos;s Design.</h2>
-                    </Link>
-                    <a href="mailto:urbantroparchitects@gmail.com" className="footer-email">
-                        urbantroparchitects@gmail.com
-                    </a>
-                    <div className="footer-bottom" style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem' }}>
-                        <a href="tel:+917356518438" className="footer-email" style={{ paddingBottom: 0 }}>
+                <footer className="footer" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', paddingTop: '15vh', paddingBottom: '5vh', height: '100vh' }}>
+                    <div className="flex flex-col items-center justify-center flex-grow">
+                        <Link href="/contact" style={{ textDecoration: 'none' }}>
+                            <h2 className="footer-title">Let&apos;s Design.</h2>
+                        </Link>
+                        <a href="mailto:urbantroparchitects@gmail.com" className="footer-email">
+                            urbantroparchitects@gmail.com
+                        </a>
+                        <a href="tel:+917356518438" className="footer-email" style={{ paddingBottom: 0, marginTop: '1rem' }}>
                             +91 7356518438
                         </a>
-                        <div className="flex gap-6 items-center mt-6">
+                    </div>
+                    
+                    <div className="w-[90%] max-w-[1400px] mx-auto flex flex-col md:flex-row justify-between items-center gap-5 border-t border-[rgba(144,26,23,0.08)] pt-6 w-full">
+                        <div className="text-[0.8rem] opacity-75 tracking-wider order-2 md:order-1">
+                            <span>© 2023 URBANTROP ARCHITECTURE</span>
+                        </div>
+                        <div className="flex gap-6 items-center order-1 md:order-2">
                             <a 
                                 href="https://www.instagram.com/urbantrop_architects?igsh=MW11eHJ5YmtoZmEwZg==" 
                                 target="_blank" 
@@ -254,9 +260,6 @@ export default function Home() {
                                     <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
                                 </svg>
                             </a>
-                        </div>
-                        <div className="flex flex-col md:flex-row gap-2 md:gap-8 mt-6 items-center text-center text-[0.8rem] md:text-[0.9rem] opacity-75 tracking-wider">
-                            <span>© 2023 URBANTROP ARCHITECTURE</span>
                         </div>
                     </div>
                 </footer>

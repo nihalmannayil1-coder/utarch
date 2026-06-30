@@ -82,15 +82,18 @@ export default function PageTransition() {
         >
             <div 
                 ref={textRef}
-                className="preloader-text flex flex-col items-center justify-center text-center" 
+                className="logo" 
                 style={{ 
-                    textTransform: 'lowercase', 
-                    letterSpacing: 'normal',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    textAlign: 'center',
                     marginBottom: '2rem'
                 }}
             >
-                <span className="font-medium tracking-[0.05em] text-[1.8rem] leading-none mb-1" style={{ color: 'var(--text-primary)' }}>urbantrop</span>
-                <span className="font-light text-[0.95rem] tracking-[0.05em] leading-none" style={{ color: 'var(--text-primary)' }}>architecture.</span>
+                <span className="logo-brand" style={{ color: 'var(--text-primary)' }}>urbantrop</span>
+                <span className="logo-sub" style={{ color: 'var(--text-primary)' }}>architecture.</span>
             </div>
             <div className="progress-bar-container">
                 <div 
