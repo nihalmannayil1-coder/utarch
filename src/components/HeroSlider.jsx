@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 
 const panelImages = [
-    ["/images/slide1.webp", "/images/slideshow/1.3.webp"],
+    ["/images/replacement.jpg", "/images/slideshow/1.3.webp"],
     ["/images/slide2.webp", "/images/slideshow/3.3.webp"],
     ["/images/slide3.webp", "/images/slideshow/_DSC7115.webp"]
 ];
@@ -89,7 +89,7 @@ export default function HeroSlider() {
                                 const isActive = currentImageIndices[index] === imgIdx;
                                 return (
                                     <motion.div
-                                        key={imgSrc}
+                                        key={`${imgSrc}-${imgIdx}`}
                                         initial={{ opacity: imgIdx === 0 ? 1 : 0 }}
                                         animate={{ opacity: isActive ? 1 : 0 }}
                                         transition={{ duration: 1.5, ease: "easeInOut" }}
