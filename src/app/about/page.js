@@ -97,17 +97,17 @@ export default function AboutPage() {
             <main style={{ paddingTop: '18vh', paddingBottom: '5vh' }} className="flex flex-col gap-20 md:gap-32 w-full overflow-x-hidden">
                 
                 {/* About Intro Section */}
-                <section className="px-4 md:px-[8vw] max-w-[1400px] mx-auto w-full grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 md:gap-16 items-start lg:pl-[6vw]">
-                    <div className="about-title-reveal flex lg:justify-end">
-                        <h1 className="text-[clamp(3.5rem,7vw,7.5rem)] font-light leading-[0.95] text-[var(--text-primary)] tracking-wide uppercase ml-[15vw] md:ml-[20vw] lg:ml-0 lg:mr-4">
+                <section className="px-4 md:px-[8vw] max-w-[1400px] mx-auto w-full flex flex-col items-center justify-center text-center gap-8 pt-16">
+                    <div className="about-title-reveal flex justify-center w-full">
+                        <h1 className="text-[clamp(3.5rem,7vw,7.5rem)] font-light leading-[0.95] text-[var(--text-primary)] tracking-wide uppercase text-center">
                             About
                         </h1>
                     </div>
-                    <div className="about-intro-text flex flex-col gap-6 text-[1.1rem] md:text-[1.2rem] font-light leading-[1.8] text-[var(--text-secondary)] opacity-90 max-w-[850px] lg:pl-[6vw] lg:pr-[4vw]">
-                        <p>
+                    <div className="about-intro-text flex flex-col gap-6 max-w-[850px] mx-auto text-justify text-[1.1rem] md:text-[1.2rem] font-light leading-[1.8] text-[var(--text-secondary)] opacity-90">
+                        <p className="text-justify" style={{ textAlign: 'justify', textJustify: 'inter-word' }}>
                             Urbantrop Architecture is a multidisciplinary design practice based in Kerala, India. Our work spans architecture, interiors, landscape design, and built environments, driven by a commitment to creating meaningful spaces that enrich everyday life.
                         </p>
-                        <p>
+                        <p className="text-justify" style={{ textAlign: 'justify', textJustify: 'inter-word' }}>
                             At Urbantrop, we believe architecture is a thoughtful response to people, place, and purpose. Every project begins with a deep understanding of its context, culture, climate, and the aspirations of those who inhabit it. We approach design as a collaborative journey, balancing creativity with practicality to deliver spaces that are functional, enduring, and distinctive.
                         </p>
                     </div>
