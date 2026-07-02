@@ -64,13 +64,11 @@ export default function Contact() {
                         
                         <div className="contact-info flex flex-col gap-8 items-center md:items-start text-center md:text-left justify-center pr-8 md:pr-16 pl-8 md:pl-0">
                             <div>
-                                <p style={{ textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--text-secondary)', fontSize: '0.8rem', marginBottom: '0.5rem' }}>General Inquiries</p>
-                                <a href="mailto:nihal@urbantroparchitecture.com" className="footer-email">nihal@urbantroparchitecture.com</a>
-                            </div>
-
-                            <div>
-                                <p style={{ textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--text-secondary)', fontSize: '0.8rem', marginBottom: '0.5rem' }}>Careers</p>
-                                <a href="mailto:careers@urbantroparchitecture.com" className="footer-email">careers@urbantroparchitecture.com</a>
+                                <p style={{ textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--text-secondary)', fontSize: '0.8rem', marginBottom: '0.5rem' }}>Any Enquiries ?</p>
+                                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                                    <a href="mailto:nihal@urbantroparchitecture.com" className="footer-email">nihal@urbantroparchitecture.com</a>
+                                    <a href="mailto:careers@urbantroparchitecture.com" className="footer-email">careers@urbantroparchitecture.com</a>
+                                </div>
                             </div>
 
                             <div style={{ lineHeight: 1.8 }}>
