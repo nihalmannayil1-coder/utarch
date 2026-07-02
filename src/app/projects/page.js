@@ -286,11 +286,12 @@ export default function ProjectsPage() {
                     transform: scale(1.05) translate3d(0, 0, 0);
                 }
                 .project-title-arrow {
-                    display: inline-block;
+                    position: absolute;
+                    left: 100%;
+                    margin-left: 0.4rem;
                     opacity: 0;
                     transform: translateX(-6px);
                     transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1), transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
-                    margin-left: 0.5rem;
                     font-weight: 300;
                 }
                 .custom-project-card:hover .project-title-arrow {
@@ -421,7 +422,7 @@ export default function ProjectsPage() {
                                         </div>
                                         <div className="flex flex-col items-center text-center gap-3 mt-6">
                                             <div className="desktop-title-meta flex flex-col items-center text-center gap-2">
-                                                <h2 className="text-[1.3rem] font-medium text-[var(--text-primary)] uppercase tracking-wide transition-colors duration-300 flex items-center justify-center">
+                                                <h2 className="text-[1.3rem] font-medium text-[var(--text-primary)] uppercase tracking-wide transition-colors duration-300 relative inline-flex items-center justify-center">
                                                     {project.title}
                                                     <span className="project-title-arrow">→</span>
                                                 </h2>
