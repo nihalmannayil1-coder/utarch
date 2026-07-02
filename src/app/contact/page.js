@@ -57,7 +57,7 @@ export default function Contact() {
                     <div className="w-full grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-12 md:gap-20 items-center" style={{ zIndex: 1 }}>
                         <div className="flex flex-col items-center md:items-start text-center md:text-left justify-center w-full pl-8 md:pl-16 pr-8 md:pr-0">
                             <h1 className="hero-title contact-title" style={{ fontSize: 'clamp(2.5rem, 5.5vw, 5.5rem)', lineHeight: 1.05, marginBottom: 0 }}>
-                                <span className="line"><span className="word">Let's</span></span>
+                                <span className="line"><span className="word">Let&apos;s</span></span>
                                 <span className="line"><span className="word">Collaborate.</span></span>
                             </h1>
                         </div>
