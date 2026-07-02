@@ -114,18 +114,18 @@ export default function AboutPage() {
                 </section>
 
                 {/* Philosophy Section */}
-                <section className="philosophy-section px-4 md:px-[8vw] max-w-[1400px] mx-auto w-full grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 md:gap-16 items-start pt-16 lg:pl-[6vw]">
-                    <div className="flex lg:justify-end">
-                        <h2 className="text-[clamp(1.8rem,3vw,3.4rem)] font-light leading-[0.95] text-[var(--text-primary)] tracking-wide uppercase ml-[15vw] md:ml-[20vw] lg:ml-0 lg:-mr-[70px] lg:text-right whitespace-nowrap">
+                <section className="philosophy-section px-4 md:px-[8vw] max-w-[1400px] mx-auto w-full flex flex-col items-center justify-center text-center gap-8 pt-16">
+                    <div className="flex justify-center w-full">
+                        <h2 className="text-[clamp(1.8rem,3vw,3.4rem)] font-light leading-[0.95] text-[var(--text-primary)] tracking-wide uppercase text-center">
                             Our Philosophy
                         </h2>
                     </div>
-                    <div className="flex flex-col gap-6 max-w-[850px] lg:pl-[6vw] lg:pr-[4vw]">
-                        <div className="flex flex-col gap-6 text-[1.1rem] md:text-[1.2rem] font-light leading-[1.8] text-[var(--text-secondary)] opacity-90">
-                            <p>
+                    <div className="flex flex-col gap-6 max-w-[850px] mx-auto">
+                        <div className="flex flex-col gap-6 text-[1.1rem] md:text-[1.2rem] font-light leading-[1.8] text-[var(--text-secondary)] opacity-90 text-justify">
+                            <p className="text-justify" style={{ textAlign: 'justify', textJustify: 'inter-word' }}>
                                 Our design philosophy embraces simplicity, attention to detail, and a strong connection between the built environment and its surroundings. Whether designing a residence, commercial space, hospitality project, or institutional development, we strive to create architecture that is contemporary yet timeless, expressive yet responsible.
                             </p>
-                            <p>
+                            <p className="text-justify" style={{ textAlign: 'justify', textJustify: 'inter-word' }}>
                                 For us, architecture is more than the creation of buildings—it is the shaping of experiences, relationships, and environments that inspire people and stand the test of time.
                             </p>
                         </div>
