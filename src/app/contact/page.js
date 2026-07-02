@@ -53,26 +53,28 @@ export default function Contact() {
             <Navbar />
 
             <main style={{ paddingTop: '20vh', flexGrow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                <section className="w-full flex-grow flex flex-col justify-center items-center px-4 md:px-[5vw]">
-                    <div className="hero-content" style={{ zIndex: 1, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                        <h1 className="hero-title contact-title text-center" style={{ fontSize: 'clamp(2.5rem, 6vw, 6rem)', marginBottom: '3rem' }}>
-                            <span className="line"><span className="word">Let's</span></span>
-                            <span className="line"><span className="word">Collaborate.</span></span>
-                        </h1>
+                <section className="w-full flex-grow flex items-center justify-center px-4 md:px-[8vw] max-w-[1400px] mx-auto">
+                    <div className="w-full grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-12 md:gap-20 items-center" style={{ zIndex: 1 }}>
+                        <div className="flex flex-col items-center md:items-start text-center md:text-left justify-center w-full pl-8 md:pl-16 pr-8 md:pr-0">
+                            <h1 className="hero-title contact-title" style={{ fontSize: 'clamp(2.5rem, 5.5vw, 5.5rem)', lineHeight: 1.05, marginBottom: 0 }}>
+                                <span className="line"><span className="word">Let's</span></span>
+                                <span className="line"><span className="word">Collaborate.</span></span>
+                            </h1>
+                        </div>
                         
-                        <div className="contact-info" style={{ display: 'flex', flexDirection: 'column', gap: '2rem', alignItems: 'center' }}>
-                            <div style={{ textAlign: 'center' }}>
+                        <div className="contact-info flex flex-col gap-8 items-center md:items-start text-center md:text-left justify-center pr-8 md:pr-16 pl-8 md:pl-0">
+                            <div>
                                 <p style={{ textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--text-secondary)', fontSize: '0.8rem', marginBottom: '0.5rem' }}>General Inquiries</p>
                                 <a href="mailto:nihal@urbantroparchitecture.com" className="footer-email">nihal@urbantroparchitecture.com</a>
                             </div>
 
-                            <div style={{ textAlign: 'center' }}>
+                            <div>
                                 <p style={{ textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--text-secondary)', fontSize: '0.8rem', marginBottom: '0.5rem' }}>Careers</p>
                                 <a href="mailto:careers@urbantroparchitecture.com" className="footer-email">careers@urbantroparchitecture.com</a>
                             </div>
 
-                            <div style={{ marginTop: '1rem', textAlign: 'center', color: 'var(--text-secondary)', fontWeight: 300, lineHeight: 1.8 }}>
-                                <p style={{ textTransform: 'uppercase', letterSpacing: '0.2em', fontSize: '0.8rem', marginBottom: '0.5rem' }}>Direct Line</p>
+                            <div style={{ lineHeight: 1.8 }}>
+                                <p style={{ textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--text-secondary)', fontSize: '0.8rem', marginBottom: '0.5rem' }}>Direct Line</p>
                                 <a href="tel:+916283506040" className="footer-email" style={{ paddingBottom: 0 }}>
                                     +91 6283506040
                                 </a>
