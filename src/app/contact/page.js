@@ -63,13 +63,18 @@ export default function Contact() {
                         <div className="contact-info" style={{ display: 'flex', flexDirection: 'column', gap: '2rem', alignItems: 'center' }}>
                             <div style={{ textAlign: 'center' }}>
                                 <p style={{ textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--text-secondary)', fontSize: '0.8rem', marginBottom: '0.5rem' }}>General Inquiries</p>
-                                <a href="mailto:urbantroparchitects@gmail.com" className="footer-email">urbantroparchitects@gmail.com</a>
+                                <a href="mailto:nihal@urbantroparchitecture.com" className="footer-email">nihal@urbantroparchitecture.com</a>
+                            </div>
+
+                            <div style={{ textAlign: 'center' }}>
+                                <p style={{ textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--text-secondary)', fontSize: '0.8rem', marginBottom: '0.5rem' }}>Careers</p>
+                                <a href="mailto:careers@urbantroparchitecture.com" className="footer-email">careers@urbantroparchitecture.com</a>
                             </div>
 
                             <div style={{ marginTop: '1rem', textAlign: 'center', color: 'var(--text-secondary)', fontWeight: 300, lineHeight: 1.8 }}>
                                 <p style={{ textTransform: 'uppercase', letterSpacing: '0.2em', fontSize: '0.8rem', marginBottom: '0.5rem' }}>Direct Line</p>
-                                <a href="tel:+917356518438" className="footer-email" style={{ paddingBottom: 0 }}>
-                                    +91 7356518438
+                                <a href="tel:+916283506040" className="footer-email" style={{ paddingBottom: 0 }}>
+                                    +91 6283506040
                                 </a>
                             </div>
                         </div>
@@ -108,7 +113,7 @@ export default function Contact() {
                             </svg>
                         </a>
                         <a 
-                            href="https://wa.me/917356518438" 
+                            href="https://wa.me/916283506040" 
                             target="_blank" 
                             rel="noopener noreferrer" 
                             className="text-[var(--text-primary)] opacity-60 hover:opacity-100 hover:scale-110 transition-all duration-300"

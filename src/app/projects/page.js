@@ -444,11 +444,11 @@ export default function ProjectsPage() {
                         <Link href="/contact" style={{ textDecoration: 'none' }}>
                             <h2 className="footer-title">Let&apos;s Design.</h2>
                         </Link>
-                        <a href="mailto:urbantroparchitects@gmail.com" className="footer-email">
-                            urbantroparchitects@gmail.com
+                        <a href="mailto:nihal@urbantroparchitecture.com" className="footer-email">
+                            nihal@urbantroparchitecture.com
                         </a>
-                        <a href="tel:+917356518438" className="footer-email" style={{ paddingBottom: 0, marginTop: '1rem' }}>
-                            +91 7356518438
+                        <a href="tel:+916283506040" className="footer-email" style={{ paddingBottom: 0, marginTop: '1rem' }}>
+                            +91 6283506040
                         </a>
                     </div>
                     
@@ -484,7 +484,7 @@ export default function ProjectsPage() {
                                 </svg>
                             </a>
                             <a 
-                                href="https://wa.me/917356518438" 
+                                href="https://wa.me/916283506040" 
                                 target="_blank" 
                                 rel="noopener noreferrer" 
                                 className="text-[var(--text-primary)] opacity-60 hover:opacity-100 hover:scale-110 transition-all duration-300"

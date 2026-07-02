@@ -346,7 +346,7 @@ export default function ServicesPage() {
                             </svg>
                         </a>
                         <a 
-                            href="https://wa.me/917356518438" 
+                            href="https://wa.me/916283506040" 
                             target="_blank" 
                             rel="noopener noreferrer" 
                             className="text-[var(--text-primary)] opacity-60 hover:opacity-100 hover:scale-110 transition-all duration-300"
