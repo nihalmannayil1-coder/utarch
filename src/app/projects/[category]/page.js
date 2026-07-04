@@ -750,7 +750,7 @@ export default function CategoryPage({ params }) {
                     <div className="flex flex-col gap-4 text-[0.98rem] leading-relaxed font-light text-[var(--text-primary)] opacity-85">
                         {data.concept ? data.concept.split(/\n\n/).map((paragraph, index) => {
                             if (!paragraph.trim()) return null;
-                            return <p key={index} className="m-0 text-justify" style={{ textAlign: 'justify', textJustify: 'inter-word' }}>{paragraph.trim()}</p>;
+                            return <p key={index} className="m-0 text-justify lg:text-left">{paragraph.trim()}</p>;
                         }) : null}
                     </div>
                 </div>
