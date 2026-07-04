@@ -6,6 +6,9 @@ import PageTransition from "@/components/PageTransition";
 export const metadata = {
   title: "URBAN TROP | Architecture & Design",
   description: "Premium architectural portfolio showcasing modern, luxury, and minimalist design.",
+  icons: {
+    icon: "/favicon.ico?v=2",
+  },
 };
 
 export default function RootLayout({ children }) {
