@@ -6,8 +6,8 @@ import Image from "next/image";
 
 const panelImages = [
     ["/images/replacement.jpg", "/images/slideshow/1.3.webp"],
-    ["/images/slide2.webp", "/images/slideshow/3.3.webp"],
-    ["/images/slide3.webp", "/images/slideshow/_DSC7115.webp"]
+    ["/images/slide2.webp", "/images/2.jpg"],
+    ["/images/slide3.webp", "/images/7.jpg"]
 ];
 
 export default function HeroSlider() {
