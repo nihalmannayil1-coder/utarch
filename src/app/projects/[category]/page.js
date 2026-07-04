@@ -641,8 +641,6 @@ export default function CategoryPage({ params }) {
                 }
                 @media (max-width: 768px) {
                     .project-description {
-                        padding-left: 24px;
-                        padding-right: 24px;
                         margin-top: 20px;
                         font-size: 15px;
                         line-height: 1.8;
@@ -741,7 +739,7 @@ export default function CategoryPage({ params }) {
                 </div>
 
                 {/* Right Column: Project details (Title, Specs, Concept) */}
-                <div className="w-full lg:w-[32%] flex flex-col gap-6 lg:sticky lg:top-[12vh] px-6 lg:px-0">
+                <div className="w-full lg:w-[32%] flex flex-col gap-6 lg:sticky lg:top-[12vh] pl-10 pr-6 lg:px-0">
                     
                     {/* Project Title */}
                     <div>
