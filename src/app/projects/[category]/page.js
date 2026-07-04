@@ -725,11 +725,11 @@ export default function CategoryPage({ params }) {
                 </div>
 
                 {/* Right Column: Project details (Title, Specs, Concept) */}
-                <div className="w-full lg:w-[32%] flex flex-col gap-6 lg:sticky lg:top-[12vh]">
+                <div className="w-full lg:w-[32%] flex flex-col gap-6 lg:sticky lg:top-[12vh] px-6 lg:px-0">
                     
                     {/* Project Title */}
                     <div>
-                        <h1 className="text-[2.2rem] font-light tracking-wide text-[var(--text-primary)] m-0 leading-tight">
+                        <h1 className="text-[2.2rem] font-light tracking-wide text-[var(--text-primary)] m-0 leading-tight text-justify lg:text-left">
                             {data.title}
                         </h1>
                     </div>
@@ -738,7 +738,7 @@ export default function CategoryPage({ params }) {
                     {data.specs && (
                         <div className="flex flex-col gap-3 py-5 border-y border-[rgba(144,26,23,0.08)]">
                             {Object.entries(data.specs).map(([key, val]) => (
-                                <div key={key} className="flex text-[0.92rem] font-light tracking-wide text-[var(--text-primary)]">
+                                <div key={key} className="flex text-[0.92rem] font-light tracking-wide text-[var(--text-primary)] text-justify lg:text-left">
                                     <span className="w-32 flex-shrink-0 opacity-60 uppercase text-[0.72rem] font-semibold tracking-widest">{key}</span>
                                     <span className="mr-3 opacity-60">:</span>
                                     <span className="opacity-90">{val}</span>
