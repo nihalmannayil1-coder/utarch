@@ -749,13 +749,13 @@ export default function CategoryPage({ params }) {
 
                     {/* Specifications List */}
                     {data.specs && (
-                        <div className="flex flex-col gap-3 py-5 border-y border-[rgba(144,26,23,0.08)]" style={{ paddingLeft: '1.5rem' }}>
+                        <div className="grid grid-cols-[auto_auto_1fr] gap-x-3 gap-y-3 py-5 border-y border-[rgba(144,26,23,0.08)]" style={{ paddingLeft: '1.5rem' }}>
                             {Object.entries(data.specs).map(([key, val]) => (
-                                <div key={key} className="flex text-[0.92rem] font-light tracking-wide text-[var(--text-primary)] text-left">
-                                    <span className="w-28 lg:w-32 flex-shrink-0 opacity-60 uppercase text-[0.72rem] font-semibold tracking-widest">{key}</span>
-                                    <span className="mr-3 opacity-60">:</span>
-                                    <span className="opacity-90">{val}</span>
-                                </div>
+                                <React.Fragment key={key}>
+                                    <div className="flex items-start opacity-60 uppercase text-[0.72rem] font-semibold tracking-widest pt-1">{key}</div>
+                                    <div className="flex items-start opacity-60 pt-[2px]">:</div>
+                                    <div className="opacity-90 text-[0.92rem] font-light tracking-wide text-[var(--text-primary)]">{val}</div>
+                                </React.Fragment>
                             ))}
                         </div>
                     )}
