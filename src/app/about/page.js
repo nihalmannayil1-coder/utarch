@@ -96,43 +96,49 @@ export default function AboutPage() {
 
             <main style={{ paddingTop: '18vh', paddingBottom: '5vh' }} className="flex flex-col gap-20 md:gap-32 w-full overflow-x-hidden">
                 
-                {/* About Intro Section */}
-                <section className="px-4 md:px-[8vw] max-w-[1400px] mx-auto w-full flex flex-col items-center justify-center gap-8 pt-16">
-                    <div className="w-full max-w-[850px] mx-auto flex flex-col gap-8">
-                        <div className="about-title-reveal flex justify-start w-full">
-                            <h1 className="text-[clamp(4.5rem,9vw,9.5rem)] font-light leading-[0.95] text-[var(--text-primary)] tracking-wide uppercase text-left">
-                                About
-                            </h1>
+                <div className="flex flex-col gap-10 md:gap-16 w-full">
+                    {/* About Intro Section */}
+                    <section className="px-4 md:px-[8vw] max-w-[1400px] mx-auto w-full">
+                        <div className="grid grid-cols-1 md:grid-cols-12 w-full">
+                            <div className="md:col-start-3 md:col-span-10 lg:col-start-3 lg:col-span-9 flex flex-col gap-8">
+                                <div className="about-title-reveal flex justify-start w-full">
+                                    <h1 className="text-[clamp(2.5rem,4vw,4.5rem)] font-light leading-[0.95] text-[var(--text-primary)] tracking-wide uppercase text-left">
+                                        About
+                                    </h1>
+                                </div>
+                                <div className="about-intro-text flex flex-col gap-6 text-justify text-[1.1rem] md:text-[1.2rem] font-light leading-[1.8] text-[var(--text-secondary)] opacity-90">
+                                    <p className="text-justify" style={{ textAlign: 'justify', textJustify: 'inter-word' }}>
+                                        Urbantrop Architecture is a multidisciplinary design practice based in Kerala, India. Our work spans architecture, interiors, landscape design, and built environments, driven by a commitment to creating meaningful spaces that enrich everyday life.
+                                    </p>
+                                    <p className="text-justify" style={{ textAlign: 'justify', textJustify: 'inter-word' }}>
+                                        At Urbantrop, we believe architecture is a thoughtful response to people, place, and purpose. Every project begins with a deep understanding of its context, culture, climate, and the aspirations of those who inhabit it. We approach design as a collaborative journey, balancing creativity with practicality to deliver spaces that are functional, enduring, and distinctive.
+                                    </p>
+                                </div>
+                            </div>
                         </div>
-                        <div className="about-intro-text flex flex-col gap-6 text-justify text-[1.1rem] md:text-[1.2rem] font-light leading-[1.8] text-[var(--text-secondary)] opacity-90">
-                            <p className="text-justify" style={{ textAlign: 'justify', textJustify: 'inter-word' }}>
-                                Urbantrop Architecture is a multidisciplinary design practice based in Kerala, India. Our work spans architecture, interiors, landscape design, and built environments, driven by a commitment to creating meaningful spaces that enrich everyday life.
-                            </p>
-                            <p className="text-justify" style={{ textAlign: 'justify', textJustify: 'inter-word' }}>
-                                At Urbantrop, we believe architecture is a thoughtful response to people, place, and purpose. Every project begins with a deep understanding of its context, culture, climate, and the aspirations of those who inhabit it. We approach design as a collaborative journey, balancing creativity with practicality to deliver spaces that are functional, enduring, and distinctive.
-                            </p>
-                        </div>
-                    </div>
-                </section>
+                    </section>
 
-                {/* Philosophy Section */}
-                <section className="philosophy-section px-4 md:px-[8vw] max-w-[1400px] mx-auto w-full flex flex-col items-center justify-center gap-8 pt-16">
-                    <div className="w-full max-w-[850px] mx-auto flex flex-col gap-8">
-                        <div className="flex justify-start w-full">
-                            <h2 className="text-[clamp(3.5rem,6vw,6.5rem)] font-light leading-[0.95] text-[var(--text-primary)] tracking-wide uppercase text-left">
-                                Our Philosophy
-                            </h2>
+                    {/* Philosophy Section */}
+                    <section className="philosophy-section px-4 md:px-[8vw] max-w-[1400px] mx-auto w-full">
+                        <div className="grid grid-cols-1 md:grid-cols-12 w-full">
+                            <div className="md:col-start-3 md:col-span-10 lg:col-start-3 lg:col-span-9 flex flex-col gap-8">
+                                <div className="flex justify-start w-full">
+                                    <h2 className="text-[clamp(2.5rem,4vw,4.5rem)] font-light leading-[0.95] text-[var(--text-primary)] tracking-wide uppercase text-left">
+                                        Our Philosophy
+                                    </h2>
+                                </div>
+                                <div className="flex flex-col gap-6 text-[1.1rem] md:text-[1.2rem] font-light leading-[1.8] text-[var(--text-secondary)] opacity-90 text-justify">
+                                    <p className="text-justify" style={{ textAlign: 'justify', textJustify: 'inter-word' }}>
+                                        Our design philosophy embraces simplicity, attention to detail, and a strong connection between the built environment and its surroundings. Whether designing a residence, commercial space, hospitality project, or institutional development, we strive to create architecture that is contemporary yet timeless, expressive yet responsible.
+                                    </p>
+                                    <p className="text-justify" style={{ textAlign: 'justify', textJustify: 'inter-word' }}>
+                                        For us, architecture is more than the creation of buildings—it is the shaping of experiences, relationships, and environments that inspire people and stand the test of time.
+                                    </p>
+                                </div>
+                            </div>
                         </div>
-                        <div className="flex flex-col gap-6 text-[1.1rem] md:text-[1.2rem] font-light leading-[1.8] text-[var(--text-secondary)] opacity-90 text-justify">
-                            <p className="text-justify" style={{ textAlign: 'justify', textJustify: 'inter-word' }}>
-                                Our design philosophy embraces simplicity, attention to detail, and a strong connection between the built environment and its surroundings. Whether designing a residence, commercial space, hospitality project, or institutional development, we strive to create architecture that is contemporary yet timeless, expressive yet responsible.
-                            </p>
-                            <p className="text-justify" style={{ textAlign: 'justify', textJustify: 'inter-word' }}>
-                                For us, architecture is more than the creation of buildings—it is the shaping of experiences, relationships, and environments that inspire people and stand the test of time.
-                            </p>
-                        </div>
-                    </div>
-                </section>
+                    </section>
+                </div>
 
                 {/* Immersive Circular Gallery Section */}
                 <section className="carousel-section w-full flex flex-col items-center border-t border-[rgba(144,26,23,0.12)] pt-16">
