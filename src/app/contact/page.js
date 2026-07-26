@@ -53,27 +53,52 @@ export default function Contact() {
             <Navbar />
 
             <main style={{ paddingTop: '20vh', flexGrow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                <section className="w-full flex-grow flex items-center justify-center px-4 md:px-[8vw] max-w-[1400px] mx-auto">
-                    <div className="w-full grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-12 md:gap-20 items-center" style={{ zIndex: 1 }}>
-                        <div className="flex flex-col items-center md:items-start text-center md:text-left justify-center w-full pl-8 md:pl-16 pr-8 md:pr-0">
-                            <h1 className="hero-title contact-title" style={{ fontSize: 'clamp(2.5rem, 5.5vw, 5.5rem)', lineHeight: 1.05, marginBottom: 0 }}>
-                                <span className="line"><span className="word">Let&apos;s</span></span>
-                                <span className="line"><span className="word">Collaborate.</span></span>
+                <section className="w-full flex-grow flex items-center justify-center px-4 max-w-[1400px] mx-auto mt-10 md:mt-0">
+                    <div className="w-full flex flex-col items-center justify-center" style={{ zIndex: 1 }}>
+                        <div className="flex flex-col items-center text-center justify-center w-full mb-10">
+                            <h1 className="hero-title contact-title flex flex-col items-center" style={{ fontSize: 'clamp(2.5rem, 5.5vw, 5.5rem)', lineHeight: 1.05, marginBottom: '2rem' }}>
+                                <span className="line" style={{ overflow: 'hidden' }}><span className="word" style={{ display: 'inline-block' }}>LET&apos;S</span></span>
+                                <span className="line" style={{ overflow: 'hidden' }}><span className="word" style={{ display: 'inline-block' }}>COLLABORATE.</span></span>
                             </h1>
+                            
+                            <div className="w-20 h-[2px] bg-[var(--text-primary)] opacity-80 mt-2"></div>
                         </div>
                         
-                        <div className="contact-info flex flex-col gap-8 items-center md:items-start text-center md:text-left justify-center pr-8 md:pr-16 pl-8 md:pl-0">
-                            <div>
-                                <p style={{ textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--text-secondary)', fontSize: '0.8rem', marginBottom: '0.5rem' }}>Any Enquiries ?</p>
-                                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                                    <a href="mailto:nihal@urbantroparchitecture.com" className="footer-email">nihal@urbantroparchitecture.com</a>
-                                    <a href="mailto:careers@urbantroparchitecture.com" className="footer-email">careers@urbantroparchitecture.com</a>
+                        <div className="contact-info flex flex-col w-full max-w-[500px]">
+                            {/* Row 1 */}
+                            <div className="flex items-center w-full py-4 gap-8">
+                                <div className="w-10 h-10 rounded-full border border-[var(--text-primary)] flex items-center justify-center flex-shrink-0">
+                                    <svg className="w-4 h-4 stroke-[var(--text-primary)] fill-none" viewBox="0 0 24 24" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                                        <rect x="3" y="5" width="18" height="14" rx="2" ry="2"></rect>
+                                        <polyline points="3 7 12 13 21 7"></polyline>
+                                    </svg>
                                 </div>
+                                <a href="mailto:urbantroparchitecture@gmail.com" className="text-[var(--text-primary)] text-[1rem] tracking-wide hover:opacity-70 transition-opacity">urbantroparchitecture@gmail.com</a>
+                            </div>
+                            
+                            <div className="w-full h-[1px] bg-[rgba(144,26,23,0.15)]"></div>
+
+                            {/* Row 2 */}
+                            <div className="flex items-center w-full py-4 gap-8">
+                                <div className="w-10 h-10 rounded-full border border-[var(--text-primary)] flex items-center justify-center flex-shrink-0">
+                                    <svg className="w-4 h-4 stroke-[var(--text-primary)] fill-none" viewBox="0 0 24 24" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                                        <rect x="3" y="5" width="18" height="14" rx="2" ry="2"></rect>
+                                        <polyline points="3 7 12 13 21 7"></polyline>
+                                    </svg>
+                                </div>
+                                <a href="mailto:careers@urbantroparchitecture.com" className="text-[var(--text-primary)] text-[1rem] tracking-wide hover:opacity-70 transition-opacity">careers@urbantroparchitecture.com</a>
                             </div>
 
-                            <div style={{ lineHeight: 1.8 }}>
-                                <p style={{ textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--text-secondary)', fontSize: '0.8rem', marginBottom: '0.5rem' }}>Direct Line</p>
-                                <a href="tel:+916283506040" className="footer-email" style={{ paddingBottom: 0 }}>
+                            <div className="w-full h-[1px] bg-[rgba(144,26,23,0.15)]"></div>
+
+                            {/* Row 3 */}
+                            <div className="flex items-center w-full py-4 gap-8">
+                                <div className="w-10 h-10 rounded-full border border-[var(--text-primary)] flex items-center justify-center flex-shrink-0">
+                                    <svg className="w-4 h-4 stroke-[var(--text-primary)] fill-none" viewBox="0 0 24 24" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                    </svg>
+                                </div>
+                                <a href="tel:+916283506040" className="text-[var(--text-primary)] text-[1rem] tracking-wide hover:opacity-70 transition-opacity">
                                     +91 6283506040
                                 </a>
                             </div>

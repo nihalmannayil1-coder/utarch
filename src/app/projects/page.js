@@ -420,9 +420,9 @@ export default function ProjectsPage() {
                                                 <span className="mobile-category">{project.meta}</span>
                                             </div>
                                         </div>
-                                        <div className="flex flex-col items-center text-center gap-3 mt-6">
-                                            <div className="desktop-title-meta flex flex-col items-center text-center gap-2">
-                                                <h2 className="text-[1.3rem] font-medium text-[var(--text-primary)] uppercase tracking-wide transition-colors duration-300 relative inline-flex items-center justify-center">
+                                        <div className="flex flex-col items-start text-left gap-3 mt-6">
+                                            <div className="desktop-title-meta flex flex-col items-start text-left gap-2">
+                                                <h2 className="text-[1.3rem] font-medium text-[var(--text-primary)] uppercase tracking-wide transition-colors duration-300 relative inline-flex items-center justify-start">
                                                     {project.title}
                                                     <span className="project-title-arrow">→</span>
                                                 </h2>
