@@ -1,15 +1,24 @@
 import Link from "next/link";
 
-export default function Footer() {
+export default function Footer({ hideTitle = false }) {
     return (
-        <footer className="footer w-full" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', paddingTop: '15vh', paddingBottom: '5vh', height: '100vh' }}>
-            <div className="flex flex-col items-center justify-center flex-grow">
-                <Link href="/contact" style={{ textDecoration: 'none' }}>
-                    <h2 className="footer-title">Let&apos;s Design.</h2>
-                </Link>
-            </div>
+        <footer className="footer w-full" style={{ 
+            display: 'flex', 
+            flexDirection: 'column', 
+            justifyContent: hideTitle ? 'center' : 'space-between', 
+            paddingTop: hideTitle ? '0' : '15vh', 
+            paddingBottom: '5vh', 
+            height: hideTitle ? 'auto' : '100vh' 
+        }}>
+            {!hideTitle && (
+                <div className="flex flex-col items-center justify-center flex-grow">
+                    <Link href="/contact" style={{ textDecoration: 'none' }}>
+                        <h2 className="footer-title">Let&apos;s Design.</h2>
+                    </Link>
+                </div>
+            )}
             
-            <div className="w-[90%] max-w-[1400px] mx-auto flex flex-col md:flex-row justify-between items-center gap-5 border-t border-[rgba(144,26,23,0.08)] pt-6 w-full pb-6">
+            <div className={`w-[90%] max-w-[1400px] mx-auto flex flex-col md:flex-row justify-between items-center gap-5 border-t border-[rgba(144,26,23,0.08)] pt-6 w-full pb-6 ${hideTitle ? 'mt-8' : ''}`}>
                 <div className="text-[0.8rem] opacity-75 tracking-wider order-2 md:order-1">
                     <span>© 2023 URBANTROP ARCHITECTURE</span>
                 </div>
