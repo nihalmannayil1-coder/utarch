@@ -183,14 +183,14 @@ export default function ProjectsPage() {
             title: 'Maison Blanche',
             concept: 'Maison Blanche is a modern classical residence that combines timeless elegance with contemporary living. Defined by its clean white façade, balanced proportions, decorative detailing, and expansive glazing, the design creates a bright and welcoming atmosphere. Thoughtfully integrated with landscaped surroundings, the residence offers a refined architectural expression that emphasizes comfort, sophistication, and a strong connection between indoor and outdoor spaces.',
             meta: 'Residential Architecture',
-            img: '/images/maison-blanche/1.webp'
+            img: '/images/maison-blanche/4.webp'
         },
         {
             id: 'vm-tower',
             title: 'VM Tower',
             concept: 'VM Tower represents a seamless synthesis of contemporary architectural design and functional versatility.',
             meta: 'Mixed-Use Commercial',
-            img: '/images/vm-tower/_DSC7115.webp'
+            img: '/images/vm-tower/_DSC7310.webp'
         },
         {
             id: 'mewa',
