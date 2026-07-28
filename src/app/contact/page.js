@@ -72,11 +72,12 @@ export default function Contact() {
                         <div className="contact-info flex flex-col gap-6 items-center text-center w-full mt-8 md:mt-10">
                             <div>
                                 <p style={{ textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--text-secondary)', fontSize: '0.8rem', marginBottom: '0.25rem' }}>Any Enquiries ?</p>
+                                <a href="mailto:urbantroparchitecture@gmail.com" className="footer-email">urbantroparchitecture@gmail.com</a>
+                            </div>
 
-                                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                                    <a href="mailto:urbantroparchitecture@gmail.com" className="footer-email">urbantroparchitecture@gmail.com</a>
-                                    <a href="mailto:careers@urbantroparchitecture.com" className="footer-email">careers@urbantroparchitecture.com</a>
-                                </div>
+                            <div>
+                                <p style={{ textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--text-secondary)', fontSize: '0.8rem', marginBottom: '0.25rem' }}>For Careers</p>
+                                <a href="mailto:careers@urbantroparchitecture.com" className="footer-email">careers@urbantroparchitecture.com</a>
                             </div>
 
                             <div style={{ lineHeight: 1.8 }}>
