@@ -432,12 +432,11 @@ export default function CategoryPage({ params }) {
                 'Location': 'Ajman, Uae',
                 'Area': '2600 SQFT'
             },
-            img: '/images/siraj-residence/1.webp',
+            img: '/images/siraj-residence/1.png',
             gallery: [
-                '/images/siraj-residence/1.webp',
-                '/images/siraj-residence/2.webp',
-                '/images/siraj-residence/3.webp',
-                '/images/siraj-residence/4.webp'
+                '/images/siraj-residence/1.png',
+                '/images/siraj-residence/2.png',
+                '/images/siraj-residence/3.png'
             ]
         },
         'the-grid': {

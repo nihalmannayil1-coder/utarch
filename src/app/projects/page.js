@@ -141,7 +141,7 @@ export default function ProjectsPage() {
             title: 'Sand & Slit',
             concept: 'The residence is defined by its striking, monolithic upper volume clad in a warm, sandy-toned stone that mirrors the regional desert landscape. This geometric block features a dramatic cantilever, which cleverly serves a dual purpose: maximizing the internal footprint of the upper level while providing a natural, shaded carport below.',
             meta: 'Residential',
-            img: '/images/siraj-residence/1.webp'
+            img: '/images/siraj-residence/1.png'
         },
         {
             id: 'white-field-homes',
