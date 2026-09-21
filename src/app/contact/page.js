@@ -84,8 +84,8 @@ export default function Contact() {
 
                             <div style={{ lineHeight: 1.8 }}>
                                 <p style={{ textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--text-secondary)', fontSize: '0.8rem', marginBottom: '0.25rem' }}>Direct Line</p>
-                                <a href="tel:+916283506040" className="footer-email" style={{ paddingBottom: 0 }}>
-                                    +91 6283506040
+                                <a href="tel:+916238506040" className="footer-email" style={{ paddingBottom: 0 }}>
+                                    +91 6238506040
                                 </a>
                             </div>
                         </div>
