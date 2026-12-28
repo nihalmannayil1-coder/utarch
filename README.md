@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# URBAN TROP | Architecture & Design
+
+Portfolio website for **URBAN TROP**, an architecture and design studio.
+
+## Tech Stack
+
+- **Framework:** [Next.js 16](https://nextjs.org/) (App Router, Turbopack)
+- **UI Library:** [React 19](https://react.dev/) with React Compiler enabled
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/postcss`)
+- **Animations & Smooth Scroll:**
+  - [GSAP](https://gsap.com/) (`gsap`, `@gsap/react`, `ScrollTrigger`)
+  - [Framer Motion](https://www.framer.com/motion/)
+  - [Lenis](https://lenis.darkroom.engineering/)
+  - [SplitType](https://github.com/lukePeavey/split-type)
+- **3D & WebGL:**
+  - [Three.js](https://threejs.org/) (`@react-three/fiber`, `@react-three/drei`)
+  - [OGL](https://github.com/oframe/ogl)
+- **Image Optimization:** `next/image` with `sharp`
+- **SEO:** Next.js App Router `sitemap.js` (`/sitemap.xml`) and `robots.js` (`/robots.txt`)
+- **Linting & Tooling:** ESLint (`eslint-config-next`), TypeScript support
+
+## Project Structure
+
+```text
+├── public/
+│   ├── images/           # Project & portfolio imagery (.webp)
+│   ├── services-icons/   # Service category icons
+│   └── videos/           # Showroom media
+├── src/
+│   ├── app/
+│   │   ├── about/        # Studio & about page
+│   │   ├── contact/      # Contact & social links page
+│   │   ├── gallery/      # Visual gallery page
+│   │   ├── projects/     # Projects index & dynamic [category] pages
+│   │   ├── services/     # Services page
+│   │   ├── layout.js     # Root layout & metadata
+│   │   ├── page.js       # Home page
+│   │   ├── robots.js     # Robots.txt generator
+│   │   └── sitemap.js    # Sitemap.xml generator
+│   └── components/       # Reusable UI, navigation, transitions & 3D/WebGL components
+├── next.config.ts        # Next.js configuration
+└── package.json          # Dependencies and scripts
+```
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build & Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run build
+npm start
+```

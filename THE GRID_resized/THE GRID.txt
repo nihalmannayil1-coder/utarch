@@ -1,7 +1,0 @@
-PROJECT NAME : THE GRID
-PROJECT TYPE : APARTMENT
-STATUS       : ONGOING
-LOCATION     : PERINTHELMANNA, KERALA
-AREA         : 16581 SQFT
-
-The Grid is a contemporary residential development designed to explore the intersection of structural modularity and climate-responsive living. The project’s core philosophy is anchored in a rigorous, geometric grid that organizes the primary facade into distinct, readable volumes. By extruding these white, cuboid frames, the architecture creates deep, sheltered balcony spaces that extend the interior living environment outward while providing essential solar shading for the residents.

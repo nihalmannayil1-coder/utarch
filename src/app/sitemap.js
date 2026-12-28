@@ -1,4 +1,4 @@
-const BASE_URL = "https://urbantroparchitecture.com";
+const BASE_URL = "https://www.urbantroparchitecture.com";
 
 const PROJECT_SLUGS = [
   "vihaara",
